@@ -16,9 +16,13 @@ simulation for scientific research/
     ├── run.py、batch.py           计算准备、WarpX 加载与运行
     ├── loading.py                 位置、权重与速度分布
     ├── rotated.py                 同时旋转初始平衡与外场
-    ├── induction.py、early.py     初始电场旋度及十组短时验证
+    ├── induction.py、early.py     磁场推进的初始电场旋度及十组短时验证
+    ├── source_terms.py            离散力平衡与密度差分项分解
+    ├── response*.py               相反符号的小密度扰动与响应分析
     ├── preserve.py、data.py       输出核验及保留范围
     ├── measure.py、compare4.py    三维方位分解及对比
+    ├── status.py、audit4.py       运行状态、实际输入和文件检查
+    ├── plots4.py                  分析图重绘
     ├── runs/<算例名>/             每组输入、运行版本、日志、三维场
     │   ├── fields/                0、400、800、1200、1600 ns 的完整原始输出
     │   ├── cubes/                 其他时刻的三维磁场与电荷密度
@@ -55,6 +59,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 # 纯静态检查
 & $py v4/rotated.py
 & $py v4/induction.py
+& $py v4/source_terms.py
 
 # 重新做 10 组 2 ns 的起步验证，会更新对应的分析文件
 & $py v4/early.py
@@ -63,6 +68,8 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/preserve.py --verify smooth64
 & $py v4/measure.py smooth96_1600 hill96_1600 smooth64
 & $py v4/compare4.py
+& $py v4/status.py
+& $py v4/audit4.py --deep
 ```
 
 正式三维试验使用 `& $py v4/batch.py smooth64` 等命令。脚本拒绝覆盖原有算例。重算应在另一个完整工程目录中运行，保留旧的基准输入和 Git 历史，使用全新的 `v4/runs/`。前三版输入由原程序和回调加载。第四版同样需要回调来设置粒子、场和外加补偿电流，单独运行 inputs 无法复现。
@@ -75,4 +82,4 @@ $env:OMP_DYNAMIC = 'FALSE'
 - 取坐标轴与 FRC 对齐的柱坐标系，将磁场投影到径向、环向和轴向后沿方位角作傅里叶分解。主积分取半径 0.40 m 的球，轴向、径向、方位各用 64、32、128 个点。checks.csv 使用 96、48、192 个点并额外检查 2.5 cm 平滑。
 - ring4_mT 及 ring4_deg 用原始网格直接求和，避免依赖柱坐标插值。采用以中平面半径 0.34 m 附近为主的有限宽度权重。角度标示其中一个波峰的位置，按 90° 为周期。幅度很小时不解释方向。
 - modes.npz 保存逐帧第四分量的复数系数。pairs.csv 以各自第三版为参照，cosine 保留相位差，overlap 允许整体转动，shift_deg 为能使两者最接近的方位差。接近 1 的 cosine 表示空间分布和方位均相似，不能只看绝对幅度。
-- 起步磁场变化率取负的初始电场旋度。它由交错网格上的实际加载电场重新差分，再与第一步推进后的三维场比较，没有将这一估算当作后续动力学模型。
+- 起步磁场变化率取磁场子步电场的负旋度。用于推进粒子的电场包含电子压强梯度。WarpX 26.10 的[磁场子步](https://github.com/BLAST-WarpX/warpx/blob/26.10/Source/FieldSolver/FiniteDifferenceSolver/HybridPICModel/HybridPICModel.cpp#L2734-L2743)向[电场计算](https://github.com/BLAST-WarpX/warpx/blob/26.10/Source/FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp#L1218-L1232)传入 solve_for_Faraday=true，后者在这个分支省去电子压强项。first_steps.csv 中 ratio、cosine 分别是实测与磁场子步预测的振幅比和相似度，带 ion_push 的列保留了使用粒子推进电场时的对照值。

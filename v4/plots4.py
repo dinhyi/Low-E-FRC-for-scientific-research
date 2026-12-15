@@ -29,7 +29,7 @@ def save(fig,path,note):
 
 def initial():
     fig,a = frame("01     起步检查","初始电场会产生每圈四次起伏的磁场变化",
-        "按法拉第定律对实际加载的电场求旋度。两组 64³ 短时计算检验第 1 ns 的预测，96³ 长算例检验这一分布能保留多久。")
+        "按法拉第定律对磁场子步的电场求旋度。两套 64³ 短时计算检验第 1 ns 的预测，96³ 长算例检验这一分布能保留多久。")
     induction = rows(OUT/"induction.csv")
     early = rows(OUT/"first_steps.csv")
     pairs = rows(OUT/"pairs.csv")
@@ -48,7 +48,7 @@ def initial():
         rate = float(next(r["dB4_pct_us"] for r in sel if r["cells"]=="96"))
         a[3].plot(t,t*rate,"--",color=color,lw=1.5)
     a[0].set(ylim=(0,.25),xticks=[64,80,96,112],xlabel="每轴网格数")
-    a[1].set(ylim=(.998,.9999),xticks=np.arange(5),xticklabels=["参照","半步长","换种子","原始速度对","改变位置"],
+    a[1].set(ylim=(.9988,1.0001),xticks=np.arange(5),xticklabels=["参照","半步长","换种子","原始速度对","改变位置"],
              xlabel="每项仅调整一个因素")
     a[1].ticklabel_format(style="plain",axis="y",useOffset=False)
     a[2].set(xlim=(0,1.6),ylim=(-.17,1.02),xlabel="时间（µs）")
@@ -61,5 +61,67 @@ def initial():
     save(fig,"induction","相似度为两组三维复数分量归一化内积的实部，保留相位。右下虚线只表示假定变化率不变的结果，实际磁场在继续调整。")
 
 
+def grid():
+    fig,a = frame("02     网格加密","改变格距后，磁场的四次起伏如何演化？",
+           "两组各自固定物理尺寸、每格 64 个宏粒子、主步长 1 ns 和四个磁子步。下排检查另一种平滑宽度和密度变化。")
+    colors = ["#9e3a22","#ca821c",TEAL,BLUE]
+    scores = rows(OUT/"comparison.csv")
+    for index,(p,label,color) in enumerate(PROFILES):
+        by_grid = sorted([r for r in scores if r["profile"]==p and r["factor"] in ("grid","v3")],
+                         key=lambda r:float(r["grid"]))
+        for r in by_grid:
+            data = rows(OUT/r["case"]/"history.csv")
+            n = int(r["grid"])
+            a[index].plot(series(data,"time_ns")*.001,series(data,"B4_pct"),
+                          lw=2,color=colors[[64,80,96,112].index(n)],label=f"{n}³")
+        a[index].set_title(label+" · n = 4 磁场变化幅度（%）",loc="left",pad=10)
+        a[index].set(xlim=(0,1.6),ylim=(0,None),xlabel="时间（µs）")
+        a[index].legend(ncol=2,loc="upper left")
+        for k,ls in (("B4_end_pct","-"),("B4_end25_pct","--")):
+            a[2].plot(series(by_grid,"grid"),series(by_grid,k),marker="o",color=color,ls=ls,lw=2,
+                      label=label+("   5 cm" if ls=="-" else "   2.5 cm"))
+        a[3].plot(series(by_grid,"grid"),series(by_grid,"N4_pct"),"o-",color=color,lw=2,label=label)
+    ymax = max(ax.get_ylim()[1] for ax in a[:2])
+    for ax in a[:2]:
+        ax.set_ylim(0,1.05*ymax)
+    for i,title in enumerate(["末帧 n = 4 磁场变化 · 两种平滑宽度（%）","末帧 n = 4 密度变化 · 5 cm 平滑（%）"],2):
+        a[i].set_title(title,loc="left",pad=10)
+        a[i].set(ylim=(0,a[i].get_ylim()[1]*1.28),xticks=[64,80,96,112],xlabel="每轴网格数")
+        a[i].legend(loc="upper right",ncol=2)
+    save(fig,"grid","幅度按各自的初始场归一化。网格加密保持每格粒子数不变，总粒子数随之增加。不同平滑宽度只用于诊断，不改变求解。")
+
+
+def direction(n):
+    fig,a = frame("03     改变网格方向","转动整套平衡，检查每圈起伏次数是否改变",
+             f"两列使用同一套平滑平衡和同一组随机数，均为 {n}³。左列沿网格轴，右列沿立方体体对角线，外场随平衡一起转动。")
+    titles = ["沿网格轴","沿体对角线"]
+    for i,tail in enumerate(("","_body")):
+        name = f"smooth{n}"+tail if n!=96 or tail else "smooth96_1600"
+        data = rows(OUT/name/"history.csv")
+        time = series(data,"time_ns")*.001
+        for m,color in [(3,BLUE),(4,ORANGE),(5,MUTED)]:
+            a[i].plot(time,series(data,f"B{m}_pct"),color=color,lw=2,label=f"n = {m}")
+        a[i].set_title(titles[i]+" · 磁场变化幅度（%）",loc="left",pad=11)
+        a[i].set(xlim=(0,1.6),xlabel="时间（µs）")
+        a[i].legend(ncol=3,loc="upper left")
+        modes = np.arange(1,10)
+        values = [float(data[-1][f"B{k}_pct"]) for k in modes]
+        bars = a[2+i].bar(modes,values,width=.64,color=[{3:BLUE,4:ORANGE}.get(k,"#8dabb0") for k in modes])
+        a[2+i].bar_label(bars,padding=4,fmt="%.2f",color=MUTED,fontsize=9.3)
+        a[2+i].set_title(titles[i]+" · 1.60 µs 时各分量的幅度（%）",loc="left",pad=11)
+        a[2+i].set(xticks=modes,xlabel="方位模数 n")
+    upper = 1.13*max(ax.get_ylim()[1] for ax in a)
+    for ax in a:
+        ax.set_ylim(0,upper)
+    save(fig,f"direction{n}","每组在自身的物理轴周围分解三个磁场分量。此处同时改变了物理轴相对网格和周期边界的方向，尚需区分两者。")
+
+
 if __name__=="__main__":
-    initial()
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--figures",nargs="+",default=["initial"])
+    args=cli.parse_args()
+    for key in args.figures:
+        if key.startswith("direction"):
+            direction(int(key[9:]))
+        else:
+            {"initial":initial,"grid":grid}[key]()
