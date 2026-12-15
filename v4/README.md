@@ -1,0 +1,78 @@
+# 第四轮　FRC 中每圈四次的磁场扰动
+
+[试验设计](PLAN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)
+
+本轮在原工程同一 Git 仓库的 `v4/` 内开发。原有 `study/`、`v2/` 与 `v3/` 不参与写入。全部命令从 `simulation for scientific research` 运行。程序读取旧版本通用函数和已验证的两个基准组。
+
+```text
+simulation for scientific research/
+├── README.md                     工程入口
+├── study/                        第一轮
+├── v2/                           宏粒子数与动理学初态
+├── v3/                           无扰动平衡的两组 96³ 基准
+└── v4/
+    ├── README.md、PLAN.md         目录、试验设计和复核步骤
+    ├── cases4.py、extensions.py   基本参数与独立方向对照
+    ├── run.py、batch.py           计算准备、WarpX 加载与运行
+    ├── loading.py                 位置、权重与速度分布
+    ├── rotated.py                 同时旋转初始平衡与外场
+    ├── induction.py、early.py     初始电场旋度及十组短时验证
+    ├── preserve.py、data.py       输出核验及保留范围
+    ├── measure.py、compare4.py    三维方位分解及对比
+    ├── runs/<算例名>/             每组输入、运行版本、日志、三维场
+    │   ├── fields/                0、400、800、1200、1600 ns 的完整原始输出
+    │   ├── cubes/                 其他时刻的三维磁场与电荷密度
+    │   └── complete.json          原始输出核验与 SHA-256 记录
+    ├── analysis/
+    │   ├── replay.json            对照第三版两组已有的三维结果
+    │   ├── induction.csv、.npz    初始磁场变化率和空间分量
+    │   ├── first_steps.csv、.json 十组短时试验
+    │   ├── comparison.csv         每组结果
+    │   ├── pairs.csv              逐时刻配对对比
+    │   └── <算例名>/              history.csv、checks.csv、modes.npz
+    ├── fig/                       分析图
+    └── tmp/                       运行时临时数据
+```
+
+## 运行环境
+
+采用 [第三轮同一环境](../v3/README.md)，Windows CPU 双精度、PyWarpX 26.10。主试验默认十个线程，实际线程数在每组 execution.json 中。对照检查还用到 psutil。
+
+```powershell
+$py = 'F:/miniconda3/envs/warpx-env/python.exe'
+$env:PATH = 'F:/miniconda3/envs/warpx-env/Library/bin;F:/miniconda3/envs/warpx-env;' + $env:PATH
+$env:PYTHONUTF8 = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '10'
+$env:OMP_WAIT_POLICY = 'PASSIVE'
+$env:OMP_DYNAMIC = 'FALSE'
+```
+
+## 复核与重算
+
+```powershell
+# 纯静态检查
+& $py v4/rotated.py
+& $py v4/induction.py
+
+# 重新做 10 组 2 ns 的起步验证，会更新对应的分析文件
+& $py v4/early.py
+
+# 从已保留的三维场重新计算方位模，示例
+& $py v4/preserve.py --verify smooth64
+& $py v4/measure.py smooth96_1600 hill96_1600 smooth64
+& $py v4/compare4.py
+```
+
+正式三维试验使用 `& $py v4/batch.py smooth64` 等命令。脚本拒绝覆盖原有算例。重算应在另一个完整工程目录中运行，保留旧的基准输入和 Git 历史，使用全新的 `v4/runs/`。前三版输入由原程序和回调加载。第四版同样需要回调来设置粒子、场和外加补偿电流，单独运行 inputs 无法复现。
+
+每个算例都按 20 ns 间隔输出全部 9 个网格量。程序核验全时序后，保留 5 个时刻的原始全域文件。另外 76 帧只保留中心立方体的 Bx、By、Bz、rho，按原有双精度和网格位置存储，不做插值。立方体半宽至少为 0.60 m 加一个插值余量，覆盖半径 0.40 m 球内的 5 cm 高斯平滑及其四倍标准差范围。每帧重新读取后与原始三维数据逐点比较。第三版两套基准仍保留完整的 81 帧。大文件保存在本机，Git 只保存代码、图表、方位分量、报告及校验记录。
+
+## 如何读指标
+
+- history.csv 的 B4_pct 为磁场相对于第 0 帧变化的第四个方位分量，以本组初始磁场的二范数为分母。B4_absolute_pct 为该时刻磁场本身的第四分量。B4_share_pct 表示该分量在所有磁场变化平方积分中的比例。三者分母和含义有区别。
+- 取坐标轴与 FRC 对齐的柱坐标系，将磁场投影到径向、环向和轴向后沿方位角作傅里叶分解。主积分取半径 0.40 m 的球，轴向、径向、方位各用 64、32、128 个点。checks.csv 使用 96、48、192 个点并额外检查 2.5 cm 平滑。
+- ring4_mT 及 ring4_deg 用原始网格直接求和，避免依赖柱坐标插值。采用以中平面半径 0.34 m 附近为主的有限宽度权重。角度标示其中一个波峰的位置，按 90° 为周期。幅度很小时不解释方向。
+- modes.npz 保存逐帧第四分量的复数系数。pairs.csv 以各自第三版为参照，cosine 保留相位差，overlap 允许整体转动，shift_deg 为能使两者最接近的方位差。接近 1 的 cosine 表示空间分布和方位均相似，不能只看绝对幅度。
+- 起步磁场变化率取负的初始电场旋度。它由交错网格上的实际加载电场重新差分，再与第一步推进后的三维场比较，没有将这一估算当作后续动力学模型。
