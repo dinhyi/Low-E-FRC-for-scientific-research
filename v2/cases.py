@@ -33,5 +33,7 @@ def plan():
     for n in (96, 112):
         name = f"grid{n}_p16_s17"
         jobs[name] = (control(name, n, 16, 120, 4), "paired")
+    name = "grid96_p64_s17_matched"
+    jobs[name] = (control(name, 96, 64, 120, 4), "matched")
     return jobs
 
