@@ -1,0 +1,35 @@
+"""Fixed comparisons. Keep the v1.0.0 code and its original output paths intact."""
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parent
+RUNS = HERE / "runs"
+sys.path.insert(0, str(BASE))
+from experiment import Case
+
+
+def control(name, n, ppc, duration, substeps, seed=17):
+    if ppc % 16:
+        raise ValueError("Eight positions per cell and opposite pairs are required")
+    return Case(name=name, cells=n, pairs=ppc//16, seed=seed, duration_ns=duration,
+                sample_ns=20, dt_ns=1.0, sub=substeps, balance="poisson")
+
+
+# The new loader has the same six-dimensional units and particle count as paired.
+def plan():
+    jobs = {}
+    for seed in (17, 53):
+        for ppc in (32, 64):
+            if seed == 53 and ppc == 32:
+                continue
+            name = f"grid40_p{ppc}_s{seed}"
+            jobs[name] = (control(name, 40, ppc, 1600, 2, seed), "paired")
+            if ppc == 64:
+                name += "_matched"
+                jobs[name] = (control(name, 40, ppc, 1600, 2, seed), "matched")
+    for n in (96, 112):
+        name = f"grid{n}_p16_s17"
+        jobs[name] = (control(name, n, 16, 120, 4), "paired")
+    return jobs
+
