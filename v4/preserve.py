@@ -2,7 +2,8 @@
 import argparse
 import shutil
 import numpy as np
-from cases4 import plan, RUNS, ROOT
+from cases4 import RUNS, ROOT
+from extensions import plan
 from data import (KEY_NS,WAVES,VARIABLES,inspect_log,raw_frame,region,records,read,
                   write_csv,write_json,cube,file_hash)
 from pathlib import Path

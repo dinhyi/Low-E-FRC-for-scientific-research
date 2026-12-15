@@ -2,7 +2,8 @@
 import argparse
 import numpy as np
 from scipy.ndimage import gaussian_filter, map_coordinates
-from cases4 import plan, OUT
+from cases4 import OUT
+from extensions import plan, rotation as trial_rotation
 from data import cube, directory, read, write_csv
 from azimuth import CylindricalSamples, verify_projection
 from diagnose import shape, geometry
@@ -40,6 +41,8 @@ class FieldSpace:
         x,y,z = np.ix_(axis,axis,axis)
         radius2 = x*x+y*y+z*z
         self.sphere = radius2 < .4**2
+        if rotation is not None:
+            x,y,z = np.einsum("ji,j...->i...",rotation,np.stack(np.broadcast_arrays(x,y,z)))
         rr = x*x+y*y
         # Independent direct projection on the original grid. A broad annular
         # bell near the outer plasma at the equator avoids sharp radial cuts.
@@ -87,6 +90,8 @@ def angle_and_size(value):
 
 
 def analyze(trial, rotation=None):
+    if rotation is None:
+        rotation = trial_rotation(trial)
     folder = directory(trial)
     if read(folder/"complete.json").get("name")!=trial.name:
         raise ValueError("Unverified run")
@@ -110,7 +115,8 @@ def analyze(trial, rotation=None):
             cartB = np.linalg.norm(ref[:3,ix])
             init4 = np.fft.rfft(refB,axis=-1,norm="forward")[...,4]
             init_amp = 100*np.sqrt(2*squared(init4,space.weights)/normB)
-            direct0 = np.sum(space.bell*initial[2])
+            normal = np.array([0.,0.,1.]) if rotation is None else rotation[:,2]
+            direct0 = sum(a*np.sum(space.bell*v) for a,v in zip(normal,initial[:3]) if a!=0)
         filtered = smooth(data,space.d,50) if ns else ref
         b = space.magnetic(filtered[:3])
         deltaB = b-refB
@@ -121,8 +127,8 @@ def analyze(trial, rotation=None):
         maps.append(c4)
         density_maps.append(d4[0])
         diff = data-initial
-        # Independent raw-grid estimator only applied to the laboratory z axis.
-        direct = np.sum(space.bell*diff[2])
+        # Axial component relative to the equilibrium's direction, on the raw mesh.
+        direct = sum(a*np.sum(space.bell*v) for a,v in zip(normal,diff[:3]) if a!=0)
         amplitude,direction = angle_and_size(direct)
         row = dict(case=trial.name,time_ns=ns,
                    init4_pct=init_amp,B4_absolute_pct=100*np.sqrt(2*squared(stateB,space.weights)/normB),

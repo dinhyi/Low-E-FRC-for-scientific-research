@@ -4,7 +4,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-from cases4 import HERE, ROOT, OUT, plan
+from cases4 import HERE, ROOT, OUT
+from extensions import plan
 from data import write_csv,write_json,read,directory
 from measure import squared
 
@@ -73,7 +74,7 @@ def legacy_checks(data):
 def summarize(data,ref,induction):
     t = data.trial
     tag = getattr(t,"orientation","z")
-    initial = induction[f"{t.profile}_{t.cells}_{tag}"]
+    initial = induction[f"{t.profile}_{t.cells}_{tag}"] if tag=="z" else None
     amp = series(data.table,"B4_pct")
     checks = [r for r in data.checks if r["sigma_mm"]=="50"]
     check_diff = max(abs(float(r["B4_pct"])-amp[int(r["time_ns"])//20]) for r in checks)
