@@ -2,7 +2,7 @@
 
 [返回工程说明](README.md)　·　[输入和输出核验记录](analysis/audit.json)　·　[分因素比较](analysis/factor_effects.csv)
 
-收录已结束、完成三维数据检查且已复算方位分量的 15 组第四版计算，共 24,000 个主步，保留 11.35 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
+收录已结束、完成三维数据检查且已复算方位分量的 17 组第四版计算，共 27,200 个主步，保留 12.23 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
 
 单击算例名查看输入、网格和源文件散列。单击幅度查看每帧的结果，单击运行版本号查看对应运行记录。格距用 mm，主步长和单个磁场子步的单位均为 ns。末帧幅度指相对初始场的第四方位分量，诊断平滑宽度 5 cm。
 
@@ -24,6 +24,8 @@
 | [smooth64_sin_minus](runs/smooth64_sin_minus/parameters.json) | 密度微扰 −1% · 正弦 | 64³ | 25.00 | 64 | 1 / 0.25 | [5.2559%](analysis/smooth64_sin_minus/history.csv) | 8 | [fd2116c](runs/smooth64_sin_minus/execution.json) |
 | [smooth64_cos_plus](runs/smooth64_cos_plus/parameters.json) | 密度微扰 +1% · 余弦 | 64³ | 25.00 | 64 | 1 / 0.25 | [5.0684%](analysis/smooth64_cos_plus/history.csv) | 8 | [fd2116c](runs/smooth64_cos_plus/execution.json) |
 | [smooth64_cos_minus](runs/smooth64_cos_minus/parameters.json) | 密度微扰 −1% · 余弦 | 64³ | 25.00 | 64 | 1 / 0.25 | [5.1484%](analysis/smooth64_cos_minus/history.csv) | 8 | [a9d33eb](runs/smooth64_cos_minus/execution.json) |
+| [smooth64_sin_half_plus](runs/smooth64_sin_half_plus/parameters.json) | 密度微扰 +0.5% · 正弦 | 64³ | 25.00 | 64 | 1 / 0.25 | [5.0297%](analysis/smooth64_sin_half_plus/history.csv) | 8 | [a9d33eb](runs/smooth64_sin_half_plus/execution.json) |
+| [smooth64_sin_half_minus](runs/smooth64_sin_half_minus/parameters.json) | 密度微扰 −0.5% · 正弦 | 64³ | 25.00 | 64 | 1 / 0.25 | [5.2043%](analysis/smooth64_sin_half_minus/history.csv) | 8 | [4171869](runs/smooth64_sin_half_minus/execution.json) |
 
 ## Hill 基准
 
