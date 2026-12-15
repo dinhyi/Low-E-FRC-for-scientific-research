@@ -56,6 +56,33 @@ def response(trial):
     return result,db,dn,ref.w
 
 
+def grid_comparison(fields):
+    """Compare odd fields per unit of the measured, smoothed initial density change."""
+    records = []
+    for wave in ("sin","cos"):
+        coarse = ("smooth64",wave,.01)
+        fine = ("smooth80",wave,.01)
+        if not all(key in fields for key in (coarse,fine)):
+            continue
+        b1,n1,w = fields[coarse]
+        b2,n2,w2 = fields[fine]
+        np.testing.assert_array_equal(w,w2)
+        coarse_scale = np.sqrt(squared(n1[0],w))
+        fine_scale = np.sqrt(squared(n2[0],w))
+        # Same cylindrical volume, same units. Retain phase in the difference.
+        ratio = coarse_scale/fine_scale
+        for j in range(len(b1)):
+            nc = overlap(n1[j],n2[j]*ratio,w)
+            bc = overlap(b1[j],b2[j]*ratio,w) if j else {}
+            records.append(dict(phase=wave,input_pct=1.,time_ns=20*j,
+                  initial_density_norm_80_over_64=1./ratio,
+                  N_change_pct=nc["relative_difference_pct"],N_cosine=nc["cosine"],
+                  N_angle_deg=nc["shift_deg"],
+                  B_change_pct=bc.get("relative_difference_pct"),B_cosine=bc.get("cosine"),
+                  B_angle_deg=bc.get("shift_deg")))
+    return records
+
+
 def compare():
     table,phases,fields = [],[],{}
     scales = []
@@ -99,6 +126,9 @@ def compare():
         write_csv(OUT/"response_phases.csv",phases)
     if scales:
         write_csv(OUT/"response_scales.csv",scales)
+    grids = grid_comparison(fields)
+    if grids:
+        write_csv(OUT/"response_grids.csv",grids)
 
 
 if __name__=="__main__":

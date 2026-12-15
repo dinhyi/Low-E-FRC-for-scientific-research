@@ -3,7 +3,7 @@ import argparse
 import numpy as np
 from cases4 import OUT
 from compare4 import rows,series
-from plots4 import frame,save,TEAL,ORANGE,BLUE,MUTED,INK,PROFILES
+from plots4 import frame,save,TEAL,ORANGE,BLUE,MUTED,INK,PROFILES,GRID,heading,plt
 
 SPECS = {
     "time":(
@@ -33,6 +33,51 @@ SPECS = {
 def label_axis(ax,title):
     ax.set_title(title,loc="left",pad=10)
     ax.set(xlim=(0,1.6),xlabel="时间（µs）")
+
+
+def summary():
+    """Use the same reference for all rows to make sign and magnitude comparable."""
+    controls = [
+        ("112","网格从 96³ 加密到 112³"),
+        ("_half_2","只把主步长减半"),
+        ("_half","主步和磁场子步同时减半"),
+        ("_seed53","速度抽样换为种子 53"),
+        ("_seed101","速度抽样换为种子 101"),
+        ("_paired","保留速度配对，取消矩校正"),
+        ("_spread","规则放宽格内间距"),
+        ("_jitter","随机放宽格内间距"),
+    ]
+    data = {r["case"]:float(r["B4_end_pct"]) for r in rows(OUT/"comparison.csv")}
+    effects = {p: [100*(data[p+tag]/data[p+"96_1600"]-1) for tag,label in controls]
+               for p,_,_ in PROFILES}
+    values = np.array(list(effects.values()))
+    lo = min(-.5,values.min())
+    hi = max(.5,values.max())
+    pad = (hi-lo)*.23
+    fig,axes = plt.subplots(1,2,figsize=(14.2,8.65))
+    heading(fig,"静态 FRC    /    第四轮     主要对照","分别改变一项设置，四次起伏变了多少？",
+        "比较 1.60 µs 时的磁场第四分量。每列都以原来的 96³、每格 64 个宏粒子、主步长 1 ns、速度种子 17 为基准。")
+    fig.subplots_adjust(left=.255,right=.956,top=.696,bottom=.167,wspace=.12)
+    y = np.arange(len(controls))
+    for j,(ax,(p,label,color)) in enumerate(zip(axes,PROFILES)):
+        ax.set_title(label+f'    ·    基准幅度 {data[p+"96_1600"]:.3f}%',loc="left",pad=14)
+        ax.set(xlim=(lo-pad,hi+pad),ylim=(len(y)-.45,-.55),xlabel="相对基准的变化（%）",yticks=y)
+        ax.set_yticklabels([label for _,label in controls] if j==0 else [])
+        ax.tick_params(axis="y",pad=11,length=0,labelsize=11.4)
+        ax.spines["left"].set_visible(False)
+        ax.set_axisbelow(True)
+        ax.grid(axis="x",color=GRID,lw=.7,ls=":")
+        for row in (.5,2.5,4.5):
+            ax.axhline(row,color=GRID,lw=.85)
+        ax.axvline(0,lw=1.05,color=MUTED)
+        for k,value in enumerate(effects[p]):
+            ax.plot([0,value],[k,k],lw=3.1,color=color,solid_capstyle="round")
+            ax.plot(value,k,"o",ms=6.5,color=color)
+            positive = value>=0
+            ax.annotate(f"{value:+.2f}%",(value,k),xytext=(9 if positive else -9,0),
+                        ha="left" if positive else "right",va="center",textcoords="offset points",
+                        fontsize=10.3,color=INK)
+    save(fig,"summary","负值表示比基准弱，正值表示比基准强。网格组固定每格粒子数，粒子总数随之变化。改变粒子间距时重算权重，保持初始电荷沉积一致。")
 
 
 def control(key):
@@ -150,7 +195,9 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("figures",nargs="+")
     for key in parser.parse_args().figures:
-        if key=="scales":
+        if key=="summary":
+            summary()
+        elif key=="scales":
             scales()
         elif key.startswith("boundary_"):
             boundary(key.split("_")[1])

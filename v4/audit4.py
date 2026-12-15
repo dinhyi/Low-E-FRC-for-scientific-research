@@ -4,6 +4,7 @@ from dataclasses import asdict
 import subprocess
 import hashlib
 import argparse
+import json
 import re
 import sys
 import numpy as np
@@ -42,6 +43,31 @@ def time_steps(directory,t):
             raise ArithmeticError(f"Magnetic substep differs at step {j//2+1} in {t.name}")
     return dict(steps=n,magnetic_substeps=n*t.sub,dt_B_ns=t.dt_ns/t.sub,
                 rejected_substeps=0,warnings_at_end="No recorded warnings." not in text.split("[ THE END ]")[-1])
+
+
+def required_names():
+    """The two v3 references and the actual v4 matrix, excluding unused presets."""
+    main = {p+tail for p in ("smooth","hill") for tail in (
+        "96_1600","64","80","112","_half","_half_2","_seed53","_seed101",
+        "_paired","_jitter","_spread","64_body","64_same_particles")}
+    extra = {"smooth80_body","smooth64_wide","smooth64_body_wide"}
+    probes = {"smooth"+n+"_"+phase+size+"_"+sign
+              for n,size in (("64",""),("80",""),("64","_half"),("64","_double"))
+              for phase in ("sin","cos") for sign in ("plus","minus")}
+    matrix = main | extra | probes
+    if len(matrix)!=45 or not matrix.issubset(plan()):
+        raise AssertionError("Inconsistent production and diagnostic plans")
+    return matrix
+
+
+def check_registered_files():
+    """Compare immutable archive receipts with their copies under version control."""
+    saved = json.loads(subprocess.check_output(["git","show","HEAD:v4/analysis/audit.json"],cwd=ROOT))
+    if saved["reference_archive_sha256"]!=file_hash(ROOT/"v3"/"analysis"/"archive.json"):
+        raise ValueError("v3 registration changed")
+    for name,record in saved["runs"].items():
+        if file_hash(RUNS/name/"complete.json")!=record["sha256_receipt"]:
+            raise ValueError("Previously registered receipt changed for "+name)
 
 
 def audit(t, deep=False):
@@ -148,9 +174,12 @@ def audit(t, deep=False):
 
 
 def audit_all(deep,strict):
+    if strict:
+        check_registered_files()
     if deep and strict:
         subprocess.run([sys.executable,str(ROOT/"v3"/"archive.py")],cwd=ROOT,check=True)
     records = {}
+    verified = set()
     for t in plan().values():
         path = directory(t)
         if not path.is_dir():
@@ -160,6 +189,7 @@ def audit_all(deep,strict):
                 raise ValueError("Unfinished: "+t.name)
             continue
         result = audit(t,deep)
+        verified.add(t.name)
         if result is not None:
             records[t.name] = result
         print(t.name,"checks passed",flush=True)
@@ -168,9 +198,7 @@ def audit_all(deep,strict):
         actual = {p.name for p in RUNS.iterdir() if p.is_dir()}
         if cases!=actual:
             raise ValueError(actual-cases)
-        missing = [p+n for p in ("smooth","hill") for n in
-                   ("64","80","112","_half","_seed53","_seed101","_paired","_jitter","64_body","_half_2")
-                   if p+n not in cases]
+        missing = sorted(required_names()-verified)
         if missing:
             raise ValueError(missing)
     write_json(OUT/"audit.json",dict(all_files_read=deep,verified_v3_archive=deep and strict,
