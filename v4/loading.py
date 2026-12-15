@@ -7,7 +7,7 @@ from velocity import RADIAL, match, matched_protons
 from hill import MP, Q, Hill
 
 
-def change_sites(slab, spatial_rng):
+def change_sites(slab, spatial_rng, fixed_low=None):
     """Two independent sites per coordinate, one on either side of 1/4 and 3/4.
 
     Preserve all eight trilinear nodal weights cell by cell. The inward/outward
@@ -18,8 +18,14 @@ def change_sites(slab, spatial_rng):
     positions = []
     for i in range(3):
         # Widths differ between cells and between axes, independent of velocities.
-        low = spatial_rng.uniform(0.02, 0.25, shape)
-        high = spatial_rng.uniform(0.75, 0.98, shape)
+        if fixed_low is None:
+            low = spatial_rng.uniform(0.02, 0.25, shape)
+            high = spatial_rng.uniform(0.75, 0.98, shape)
+        else:
+            if not 0.<fixed_low<=.25:
+                raise ValueError("Site must bracket the reference positions")
+            low = np.full(shape,fixed_low)
+            high = np.full(shape,1.-fixed_low)
         left = (high-0.25)/(high-low)
         right = (high-0.75)/(high-low)
         axis = 2*i+1
@@ -44,7 +50,7 @@ def inject_particles(pc, trial, density):
         return add_protons(pc,case,density)
     if trial.method == "matched" and case.cells == 96:
         return matched_protons(pc,case,density)
-    if case.pairs != 4 or trial.method not in ("matched","jitter"):
+    if case.pairs != 4 or trial.method not in ("matched","jitter","spread"):
         raise ValueError(trial)
     n = case.cells
     model = Hill()
@@ -62,8 +68,8 @@ def inject_particles(pc, trial, density):
         raw = np.empty(slab.shape+(case.pairs,3))
         for k in range(3):
             raw[...,k] = rng.standard_normal(raw.shape[:-1])
-        if trial.method == "jitter":
-            slab,sites = change_sites(slab,spatial_rng)
+        if trial.method in ("jitter","spread"):
+            slab,sites = change_sites(slab,spatial_rng,getattr(trial,"fixed_low",None))
             indices = np.ix_(np.arange(i,i+len(slab))//2, np.arange(2*n)//2, np.arange(2*n)//2)
             grids = [(index+site)*dx-model.half_box for index,site in zip(indices,sites)]
         else:

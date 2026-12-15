@@ -12,9 +12,17 @@ class Direction(Trial):
     orientation: str = "body"
 
 
+@dataclass(frozen=True)
+class Spread(Trial):
+    method: str = "spread"
+    fixed_low: float = .135
+
+
 def plan():
     tests = controls()
     for profile in ("smooth","hill"):
+        name = profile+"_spread"
+        tests[name] = Spread(name,profile,"spacing")
         for n in (64,80,96):
             name = f"{profile}{n}_body"
             tests[name] = Direction(name,profile,"orientation",cells=n)
