@@ -32,6 +32,7 @@ simulation for scientific research/
     ├── status.py、audit4.py       运行状态、实际输入和文件检查
     ├── interpolation.py           独立重建方位分量，改变插值和采样角
     ├── evolution.py               分时段计算相对增速和空间分布变化
+    ├── natural_modes.py           顺带记录无外加扰动时的倾角与密度二阶矩
     ├── plots4.py、control_plots.py 分析图重绘
     ├── sections.py                保留各次起伏的横截面和整圈曲线
     ├── runs/<算例名>/             每组输入、运行版本、日志、三维场
@@ -93,6 +94,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/response_analysis.py
 & $py v4/interpolation.py
 & $py v4/evolution.py
+& $py v4/natural_modes.py
 & $py v4/sections.py --profile smooth --n 64
 & $py v4/plots4.py --figures initial direction64
 & $py v4/status.py
@@ -113,3 +115,4 @@ $env:OMP_DYNAMIC = 'FALSE'
 - 起步磁场变化率取磁场子步电场的负旋度。用于推进粒子的电场包含电子压强梯度。WarpX 26.10 的[磁场子步](https://github.com/BLAST-WarpX/warpx/blob/26.10/Source/FieldSolver/FiniteDifferenceSolver/HybridPICModel/HybridPICModel.cpp#L2734-L2743)向[电场计算](https://github.com/BLAST-WarpX/warpx/blob/26.10/Source/FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp#L1218-L1232)传入 solve_for_Faraday=true，后者在这个分支省去电子压强项。first_steps.csv 中 ratio、cosine 分别是实测与磁场子步预测的振幅比和相似度，带 ion_push 的列保留了使用粒子推进电场时的对照值。
 - time_windows.csv 按每个时间段的端点振幅比取自然对数再除以时间段长度。空间形状的比较同时保留实内积和复内积模长。后者允许整体转动。shape_fraction_pct 是每帧等权、先归一再作奇异值分解后，第一种空间形状占平方范数的比例。
 - interpolation.csv 使用独立坐标构造，比较方位起点移动半个采样间距以及改用三次样条插值的影响。section_*.csv 中的轴向磁场值均已扣除初始磁场及差场在同圆周上的平均值。
+- natural_moments.csv 存储无外加扰动网格组、种子组在半径 0.44 m 球内扣除背景后的密度矩。先扣除质心位移。若 C 是密度加权的空间协方差，椭圆度指标为 |Cxx − Cyy + 2i Cxy| / (Cxx + Cyy)，表中 n2_abs 为无量纲值，history.csv 中 ellipse_pct 为其百分数。倾角取最小主轴与初始轴的夹角。同时保存轴向反对称的一次分量和二次分量的实部、虚部。角度不能单独证明旋转模。

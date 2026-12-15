@@ -61,6 +61,33 @@ def initial():
     save(fig,"induction","相似度为两组三维复数分量归一化内积的实部，保留相位。右下虚线只表示假定变化率不变的结果，实际磁场在继续调整。")
 
 
+def refine():
+    from matplotlib.ticker import FixedLocator,FuncFormatter,NullFormatter
+    data = rows(OUT/"refine_induction.csv")
+    fig,axes = plt.subplots(1,2,figsize=(14.2,6.75))
+    heading(fig,"静态 FRC    /    第四轮     初始网格加密","格距越小，初始磁场的四次起伏增长得越慢",
+        "初始磁场变化率由加载时的离散磁力和密度直接计算。所有点均为静态计算，未做 512³ 粒子时间推进。")
+    fig.subplots_adjust(left=.079,right=.96,top=.68,bottom=.19,wspace=.22)
+    for ax,sigma in zip(axes,[50,25]):
+        for p,label,color in PROFILES:
+            sel = [r for r in data if r["profile"]==p and int(r["nz"])==96 and float(r["sigma_mm"])==sigma]
+            x,y = series(sel,"dx_mm"),series(sel,"n4_pct_per_us")
+            ax.loglog(x,y,marker="o",label=label,color=color,lw=2.1,ms=5)
+        ax.set_title(f"诊断平滑宽度 {sigma/10:g} cm · 初始变化率（% / µs）",loc="left",pad=13)
+        ax.axvline(1600/112,color=MUTED,lw=1,ls="--")
+        ax.set_xlim(27.5,2.85)
+        ax.set_xlabel("格距（mm）")
+        ax.xaxis.set_major_locator(FixedLocator([25,20,14.286,10,7.143,5,3.125]))
+        ax.yaxis.set_major_locator(FixedLocator([.005,.01,.02,.05,.1,.2,.5,1]))
+        for axis in (ax.xaxis,ax.yaxis):
+            axis.set_major_formatter(FuncFormatter(lambda a,_: f"{a:g}"))
+            axis.set_minor_formatter(NullFormatter())
+        ax.set_ylim(.004,1.)
+        ax.grid(axis="y",color=GRID,lw=.8)
+        ax.legend(loc="upper right")
+    save(fig,"refinement","横、纵轴均为对数刻度。虚线标出 112³ 对应的格距。右侧更密的网格用于研究起步时的离散误差，不能推知 1.6 µs 的结果。")
+
+
 def grid():
     fig,a = frame("02     网格加密","改变格距后，磁场的四次起伏如何演化？",
            "两组各自固定物理尺寸、每格 64 个宏粒子、主步长 1 ns 和四个磁子步。下排检查另一种平滑宽度和密度变化。")
@@ -124,4 +151,4 @@ if __name__=="__main__":
         if key.startswith("direction"):
             direction(int(key[9:]))
         else:
-            {"initial":initial,"grid":grid}[key]()
+            {"initial":initial,"grid":grid,"refine":refine}[key]()
