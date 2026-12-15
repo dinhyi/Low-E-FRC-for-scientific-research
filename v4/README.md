@@ -18,6 +18,7 @@ simulation for scientific research/
     ├── run.py、batch.py           计算准备、WarpX 加载与运行
     ├── loading.py                 位置、权重与速度分布
     ├── position_audit.py          逐格检查各顶点的电荷沉积与权重变化
+    ├── loading_state.py           读取实际初始电磁场、离子温度和总动能
     ├── check_loading.py           额外对照的加载与短时推进检查
     ├── thread_check.py            不同线程数下的逐点复算
     ├── rotated.py                 同时旋转初始平衡与外场
@@ -53,6 +54,7 @@ simulation for scientific research/
     │   ├── natural_moments.csv    倾角和密度矩的自然变化
     │   ├── moving_axis.csv        固定轴与跟随密度主轴两种测量的差异
     │   ├── position_check.csv     位置变化与电荷、速度、权重的逐格复核
+    │   ├── loading_state.csv      逐单元比较初态及计算期间离子动能变化
     │   ├── time_windows.csv       每一时间段的相对增速与空间分布
     │   ├── refine_induction.csv   不同格距的初始变化率
     │   ├── interpolation.csv      对真实场改变取样起点及插值阶数
@@ -106,6 +108,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/evolution.py
 & $py v4/natural_modes.py
 & $py v4/moving_axis.py
+& $py v4/loading_state.py
 & $py v4/sections.py --profile smooth --n 64
 & $py v4/sections.py --profile smooth --n 80
 & $py v4/sections.py --profile hill --n 64
