@@ -1,0 +1,34 @@
+# 第四轮三维算例目录
+
+[返回工程说明](README.md)　·　[输入和输出核验记录](analysis/audit.json)　·　[分因素比较](analysis/factor_effects.csv)
+
+收录已结束、完成三维数据检查且已复算方位分量的 5 组第四版计算，共 8,000 个主步，保留 2.57 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
+
+单击算例名查看输入、网格和源文件散列。单击幅度查看每帧的结果，单击运行版本号查看对应运行记录。格距用 mm，主步长和单个磁场子步的单位均为 ns。末帧幅度指相对初始场的第四方位分量，诊断平滑宽度 5 cm。
+
+带 wide 的对照在原 64³ 网格外补充背景，保持 25 mm 格距，实际总网格为 80³。参数文件中 trial.method 和 loading.json 确定实际加载方式。继承的 case.loading 字段仅描述底层正反速度配对。
+
+## 平滑平衡
+
+| 算例 | 对照内容 | 网格 | 格距 | 每格宏粒子 | 主步 / 磁步 | 末帧幅度 | 线程 | 运行版本 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| [smooth96_1600](../v3/runs/smooth96_1600/parameters.json) | 第三版基准 | 96³ | 16.67 | 64 | 1 / 0.25 | [3.6156%](analysis/smooth96_1600/history.csv) | 10 | [0af14b1](../v3/analysis/archive.json) |
+| [smooth64](runs/smooth64/parameters.json) | 网格加密对照 | 64³ | 25.00 | 64 | 1 / 0.25 | [5.1124%](analysis/smooth64/history.csv) | 10 | [ddb7ae8](runs/smooth64/execution.json) |
+| [smooth80](runs/smooth80/parameters.json) | 网格加密对照 | 80³ | 20.00 | 64 | 1 / 0.25 | [4.0403%](analysis/smooth80/history.csv) | 10 | [d2f1b6b](runs/smooth80/execution.json) |
+| [smooth64_body](runs/smooth64_body/parameters.json) | 平衡轴转向体对角线 | 64³ | 25.00 | 64 | 1 / 0.25 | [0.3967%](analysis/smooth64_body/history.csv) | 6 | [1612085](runs/smooth64_body/execution.json) |
+
+## Hill 基准
+
+| 算例 | 对照内容 | 网格 | 格距 | 每格宏粒子 | 主步 / 磁步 | 末帧幅度 | 线程 | 运行版本 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| [hill96_1600](../v3/runs/hill96_1600/parameters.json) | 第三版基准 | 96³ | 16.67 | 64 | 1 / 0.25 | [1.9711%](analysis/hill96_1600/history.csv) | 10 | [0af14b1](../v3/analysis/archive.json) |
+| [hill64](runs/hill64/parameters.json) | 网格加密对照 | 64³ | 25.00 | 64 | 1 / 0.25 | [3.7437%](analysis/hill64/history.csv) | 10 | [ef9cdba](runs/hill64/execution.json) |
+| [hill64_body](runs/hill64_body/parameters.json) | 平衡轴转向体对角线 | 64³ | 25.00 | 64 | 1 / 0.25 | [0.4426%](analysis/hill64_body/history.csv) | 6 | [d2f1b6b](runs/hill64_body/execution.json) |
+
+## 其他复核
+
+- [十组 2 ns 起步试验](analysis/first_steps.csv)与[实际加载记录](analysis/first_steps.json)。
+- [附加加载与不同线程的短试验](analysis/loading_checks/)。
+- [实际磁场子步和空间离散项的推导](ORIGIN.md)。
+
+短试验只保留校验结果，不计入本表的完整演化次数。原始数据由本机保存，Git 中的相对路径需要配合同一份本地工程使用。

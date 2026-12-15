@@ -1,6 +1,6 @@
 # 第四轮　FRC 中每圈四次的磁场扰动
 
-[试验设计](PLAN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)
+[算例目录](RUNS.md)　·　[试验设计](PLAN.md)　·　[起步误差](ORIGIN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)
 
 本轮在原工程同一 Git 仓库的 `v4/` 内开发。原有 `study/`、`v2/` 与 `v3/` 不参与写入。全部命令从 `simulation for scientific research` 运行。程序读取旧版本通用函数和已验证的两个基准组。
 
@@ -12,6 +12,8 @@ simulation for scientific research/
 ├── v3/                           无扰动平衡的两组 96³ 基准
 └── v4/
     ├── README.md、PLAN.md         目录、试验设计和复核步骤
+    ├── RUNS.md、register.py       实际运行过的算例、对应文件与版本
+    ├── ORIGIN.md                  起步时的离散误差与验证
     ├── cases4.py、extensions.py   基本参数与独立方向对照
     ├── run.py、batch.py           计算准备、WarpX 加载与运行
     ├── loading.py                 位置、权重与速度分布
@@ -21,6 +23,7 @@ simulation for scientific research/
     ├── wide.py                    保持格距不变，移远周期边界
     ├── fixed_particles.py         使用 96³ 的粒子样本推进 64³ 网格
     ├── induction.py、early.py     磁场推进的初始电场旋度及十组短时验证
+    ├── refine_induction.py        初始变化率的细网格验证
     ├── source_terms.py            离散力平衡与密度差分项分解
     ├── response*.py               相反符号的小密度扰动与响应分析
     ├── preserve.py、data.py       输出核验及保留范围
@@ -72,6 +75,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/rotated.py
 & $py v4/induction.py
 & $py v4/source_terms.py
+& $py v4/refine_induction.py
 & $py v4/wide.py
 & $py v4/response.py
 & $py v4/fixed_particles.py
@@ -93,6 +97,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/plots4.py --figures initial direction64
 & $py v4/status.py
 & $py v4/audit4.py --deep
+& $py v4/register.py
 ```
 
 正式三维试验使用 `& $py v4/batch.py smooth64` 等命令。脚本拒绝覆盖原有算例。重算应在另一个完整工程目录中运行，保留旧的基准输入和 Git 历史，使用全新的 `v4/runs/`。前三版输入由原程序和回调加载。第四版同样需要回调来设置粒子、场和外加补偿电流，单独运行 inputs 无法复现。
