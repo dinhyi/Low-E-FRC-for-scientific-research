@@ -2,7 +2,7 @@
 
 [返回工程说明](README.md)　·　[输入和输出核验记录](analysis/audit.json)　·　[分因素比较](analysis/factor_effects.csv)
 
-收录已结束、完成三维数据检查且已复算方位分量的 14 组第四版计算，共 22,400 个主步，保留 9.19 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
+收录已结束、完成三维数据检查且已复算方位分量的 15 组第四版计算，共 24,000 个主步，保留 11.35 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
 
 单击算例名查看输入、网格和源文件散列。单击幅度查看每帧的结果，单击运行版本号查看对应运行记录。格距用 mm，主步长和单个磁场子步的单位均为 ns。末帧幅度指相对初始场的第四方位分量，诊断平滑宽度 5 cm。
 
@@ -32,6 +32,7 @@
 | [hill96_1600](../v3/runs/hill96_1600/parameters.json) | 第三版基准 | 96³ | 16.67 | 64 | 1 / 0.25 | [1.9711%](analysis/hill96_1600/history.csv) | 10 | [0af14b1](../v3/analysis/archive.json) |
 | [hill64](runs/hill64/parameters.json) | 网格加密对照 | 64³ | 25.00 | 64 | 1 / 0.25 | [3.7437%](analysis/hill64/history.csv) | 10 | [ef9cdba](runs/hill64/execution.json) |
 | [hill80](runs/hill80/parameters.json) | 网格加密对照 | 80³ | 20.00 | 64 | 1 / 0.25 | [2.5156%](analysis/hill80/history.csv) | 10 | [bb28c3f](runs/hill80/execution.json) |
+| [hill112](runs/hill112/parameters.json) | 网格加密对照 | 112³ | 14.29 | 64 | 1 / 0.25 | [1.5672%](analysis/hill112/history.csv) | 10 | [ea69c13](runs/hill112/execution.json) |
 | [hill64_body](runs/hill64_body/parameters.json) | 平衡轴转向体对角线 | 64³ | 25.00 | 64 | 1 / 0.25 | [0.4426%](analysis/hill64_body/history.csv) | 6 | [d2f1b6b](runs/hill64_body/execution.json) |
 
 ## 其他复核
