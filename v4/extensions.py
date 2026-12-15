@@ -1,7 +1,10 @@
-"""Axis tests. The density, magnetic flux and all external currents turn together."""
+"""Extra tests for grid direction, boundary distance and the response to a small seed."""
 from dataclasses import dataclass
 from cases4 import Trial, plan as controls
 from rotated import basis
+from wide import Wide, wide_trials
+from response import Perturbation, response_tests
+from fixed_particles import fixed_trials
 
 
 @dataclass(frozen=True)
@@ -15,8 +18,12 @@ def plan():
         for n in (64,80,96):
             name = f"{profile}{n}_body"
             tests[name] = Direction(name,profile,"orientation",cells=n)
+    tests.update(wide_trials())
+    tests.update(fixed_trials())
+    tests.update(response_tests())
     return tests
 
 
 def rotation(trial):
-    return basis(trial.orientation) if isinstance(trial,Direction) else None
+    tag = getattr(trial,"orientation","z")
+    return basis(tag) if tag!="z" else None

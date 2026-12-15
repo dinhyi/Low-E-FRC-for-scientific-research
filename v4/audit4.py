@@ -36,6 +36,14 @@ def audit(t, deep=False):
     if set(actual)!=set(ref) or cfg["inputs_sha256"]!=file_hash(d/"inputs"):
         raise ValueError("Unexpected input")
     allowed = {"amr.n_cell","amr.max_grid_size"} if t.cells!=96 else set()
+    if t.factor=="boundary":
+        allowed.update({"geometry.prob_lo","geometry.prob_hi"})
+    half_box = getattr(t,"half_box",.8)
+    for side,sign in (("lo",-1),("hi",1)):
+        if [float(x) for x in actual["geometry.prob_"+side].split()]!=[sign*half_box]*3:
+            raise ValueError("Unplanned box extent")
+    if abs(cfg["dx_m"]-2*half_box/t.cells)>1.e-14:
+        raise ValueError("Unplanned grid spacing")
     if t.dt_ns!=1.:
         allowed.update({"warpx.const_dt","max_step","snapshots.intervals","energy.intervals"})
     if t.sub!=4:
@@ -54,7 +62,8 @@ def audit(t, deep=False):
     if t.factor=="v3":
         legacy_checks(data)
         return
-    if (cfg["trial"]!=asdict(t) or cfg["ppc"]!=64 or cfg["particles"]!=64*t.cells**3 or
+    ppc = getattr(t,"ppc",64)
+    if (cfg["trial"]!=asdict(t) or cfg["ppc"]!=ppc or cfg["particles"]!=ppc*t.cells**3 or
             cfg["parent_inputs_sha256"]!=file_hash(t.parent()/"inputs") or done["verified_frames"]!=81 or
             done["full_ns"]!=list(KEY_NS)):
         raise ValueError("Parameter mismatch")
@@ -72,7 +81,7 @@ def audit(t, deep=False):
         raise ValueError("Incomplete list of checks")
     startup = read(d/"startup.json")
     diags = inspect_log(d,cfg)
-    if (not np.all(diags["count"][:,2]==64*t.cells**3) or startup["max_relative_n_error"]>1.e-10 or
+    if (not np.all(diags["count"][:,2]==ppc*t.cells**3) or startup["max_relative_n_error"]>1.e-10 or
         (series(checks,"max_divB_Tpm")>1.e-8).any() or done["max_weight_drift"]>=1.e-9):
         raise ValueError(t.name)
     archive = dict(revision=source,inputs_delta=diff,trial=asdict(t),model=cfg["model"],
@@ -80,6 +89,33 @@ def audit(t, deep=False):
         raw_files=len(done["files"]),sha256_receipt=file_hash(d/"complete.json"),
         min_density_m3=done["min_ni_m3"],max_divB_Tpm=done["max_divB_Tpm"],
         peak_B_T=done["peak_B_T"],max_weight_drift=done["max_weight_drift"])
+    if t.factor in ("boundary","particle_number"):
+        if t.factor=="boundary":
+            ref = plan()[t.name.removesuffix("_wide")]
+            original_load = read(directory(ref)/"loading.json")
+            if archive["loaded"]["original"]!=original_load:
+                raise ValueError("Interior particle load changed")
+        else:
+            ref = plan()[t.profile+"64"]
+            if archive["loaded"]["sample96"]!=read(t.parent()/"loading.json"):
+                raise ValueError("Fine-grid particle sample changed")
+        x,old = cube(ref,0)
+        y,new = cube(t,0)
+        np.testing.assert_allclose(x,y,rtol=0,atol=2.e-14)
+        archive["B0_max_diff_T"] = float(abs(old[:3]-new[:3]).max())
+        archive["n0_max_relative_diff"] = float(abs(old[3]/new[3]-1).max())
+        if archive["B0_max_diff_T"]>1.e-11 or archive["n0_max_relative_diff"]>1.e-11:
+            raise ValueError("Initial fields changed in common volume")
+    if t.factor=="controlled_n4":
+        probe = read(d/"probe.json")
+        if abs(probe["relative_weight_change"])>1.e-12 or abs(probe["max_fraction"]/t.amplitude-1)>.03:
+            raise ValueError("Density perturbation mismatch")
+        archive["probe"] = probe
+        ref = plan()[t.profile+("96_1600" if t.cells==96 else str(t.cells))]
+        _,old = cube(ref,0)
+        _,new = cube(t,0)
+        if not np.array_equal(old[:3],new[:3]):
+            raise ValueError("Controlled density probe changed initial B")
     if t.cells==96 and not hasattr(t,"orientation") and t.factor!="controlled_n4":
         ref = next(r for r in plan().values() if r.factor=="v3" and r.profile==t.profile)
         _,old = cube(ref,0)

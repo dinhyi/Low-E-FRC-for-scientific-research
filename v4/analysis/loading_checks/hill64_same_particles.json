@@ -1,0 +1,55 @@
+{
+  "trial": {
+    "name": "hill64_same_particles",
+    "profile": "hill",
+    "factor": "particle_number",
+    "cells": 64,
+    "seed": 17,
+    "dt_ns": 1.0,
+    "sub": 4,
+    "method": "matched96",
+    "duration_ns": 2,
+    "sample_ns": 1,
+    "ppc": 216
+  },
+  "inputs_sha256": "e3d9e6d0398c76a5faae839953b6395a5139099abdd2675f52853572073c26ce",
+  "startup": {
+    "max_B_error_T": 0.0,
+    "max_E_error_Vm": 7.275957614183426e-12,
+    "max_relative_n_error": 1.1102230246251565e-14,
+    "max_Ti_error_eV": 175.6872038927512,
+    "rms_Ti_error_eV": 38.90086079850361,
+    "max_divB_Tpm": 8.0629947163402e-15
+  },
+  "loading": {
+    "weight": 1.0397884243309496e+21,
+    "particles": 56623104,
+    "bulk_proper_ms": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "kinetic_eV": 750.0043434982881,
+    "weight_L1_fraction": 0.0031841754163536777,
+    "max_relative_weight_change": 0.2661036146846887,
+    "sample96": {
+      "weight": 1.0397965718846262e+21,
+      "bulk_proper_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kinetic_eV": 749.9999999999997,
+      "particles": 56623104,
+      "radial": [
+        0.01327319,
+        0.00085672
+      ],
+      "m4": 15.008543511962177,
+      "m6": 105.05532687507761,
+      "speed_over_3sigma_pct": 2.9777779170976486,
+      "speed_over_4sigma_pct": 0.10925932992919214
+    }
+  },
+  "maximum_change_Bz_T": 0.00016998162103942782
+}

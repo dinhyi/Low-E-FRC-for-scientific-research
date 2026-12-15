@@ -74,7 +74,8 @@ def legacy_checks(data):
 def summarize(data,ref,induction):
     t = data.trial
     tag = getattr(t,"orientation","z")
-    initial = induction[f"{t.profile}_{t.cells}_{tag}"] if tag=="z" else None
+    n = getattr(t,"reference_cells",t.cells)
+    initial = induction[f"{t.profile}_{n}_{tag}"] if tag=="z" and t.factor!="controlled_n4" else None
     amp = series(data.table,"B4_pct")
     checks = [r for r in data.checks if r["sigma_mm"]=="50"]
     check_diff = max(abs(float(r["B4_pct"])-amp[int(r["time_ns"])//20]) for r in checks)
@@ -85,13 +86,16 @@ def summarize(data,ref,induction):
         # All samples use the same physical cylindrical volume elements.
         pair = overlap(ref.b[j],data.b[j],data.w)
         dion = overlap(ref.n[j],data.n[j],data.w)
-        early = overlap(initial,data.b[j],data.w) if tag=="z" else {}
+        early = overlap(initial,data.b[j],data.w) if initial is not None else {}
         cross.append(dict(case=t.name,time_ns=int(ns),amp_ratio=amp[j]/denom[j],**pair,
                           density_cosine=dion["cosine"],density_shift_deg=dion["shift_deg"],
                           initial_derivative_cosine=early.get("cosine"),
                           initial_derivative_overlap=early.get("overlap")))
     result = dict(case=t.name,profile=t.profile,factor=t.factor,grid=t.cells,dt_ns=t.dt_ns,
+                  ppc=getattr(t,"ppc",64),particles=t.cells**3*getattr(t,"ppc",64),
                   substeps=t.sub,seed=t.seed,method=t.method,orientation=tag,
+                  dx_mm=2000*getattr(t,"half_box",.8)/t.cells,
+                  half_box_m=getattr(t,"half_box",.8),reference=ref.trial.name,
                   B4_initial_pct=float(data.table[0]["init4_pct"]),
                   B4_20ns_pct=amp[1],B4_400ns_pct=amp[20],B4_800ns_pct=amp[40],
                   B4_1200ns_pct=amp[60],B4_end_pct=amp[-1],B4_end25_pct=float(narrow[-1]["B4_pct"]),

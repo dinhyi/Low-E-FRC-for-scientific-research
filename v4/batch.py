@@ -1,5 +1,5 @@
 """Serial local production with validated, per-run temporary space under v4/tmp."""
-import argparse
+import hashlib
 from pathlib import Path
 import os
 import shutil
@@ -12,6 +12,9 @@ import psutil
 
 from cases4 import HERE, ROOT, RUNS
 from extensions import Direction, plan, rotation
+from wide import Wide, extend, inject_wide
+from response import Perturbation, seed
+from fixed_particles import FixedParticles, inject_fixed, check_start
 from rotated import arrays
 from equilibrium import Smooth, Hill
 from lattice import install
@@ -22,21 +25,41 @@ from data import write_json, read, region
 
 def config(trial):
     cfg,deck = run.config(trial)
-    cfg["sources"].update({f"v4/{s}.py":run.digest(HERE/(s+".py")) for s in ("batch","extensions","rotated")})
-    if isinstance(trial,Direction):
+    files = ("batch","extensions","rotated","wide","response","fixed_particles","data")
+    cfg["sources"].update({f"v4/{s}.py":run.digest(HERE/(s+".py")) for s in files})
+    if rotation(trial) is not None:
         cfg["model"]["local_to_lab"] = rotation(trial).tolist()
+    if isinstance(trial,FixedParticles):
+        cfg["ppc"] = trial.ppc
+        cfg["particles"] = trial.cells**3*trial.ppc
+    if isinstance(trial,Wide):
+        previous = cfg["model"]["half_box"]
+        for label,sign in (("lo",-1),("hi",1)):
+            def line(half):
+                return (f"geometry.prob_{label} =" + f" {sign*half:.1f}"*3).encode("ascii")
+            if deck.count(line(previous))!=1:
+                raise ValueError("Missing box boundary")
+            deck = deck.replace(line(previous),line(trial.half_box))
+        cfg["model"]["half_box"] = trial.half_box
+        cfg["hall_estimate"] *= (previous/trial.half_box)**2
+        cfg["dx_m"] = 2*trial.half_box/trial.cells
+        cfg["inputs_sha256"] = hashlib.sha256(deck).hexdigest()
     return cfg,deck
 
 
 def worker(trial):
     from pywarpx import geometry, callbacks, libwarpx, warpx
-    if config(trial)[0]!=read(Path("parameters.json")):
+    expected,deck = config(trial)
+    if expected!=read(Path("parameters.json")) or deck!=Path("inputs").read_bytes():
         raise ValueError("Unverified run")
     geometry.dims = 3
     if libwarpx.libwarpx_so.Config.have_gpu:
         raise ValueError("Use the validated CPU build")
     print(libwarpx.libwarpx_so.Config,flush=True)
-    if isinstance(trial,Direction):
+    if isinstance(trial,Wide):
+        density,fields,checks = extend(trial)
+        write_json(Path("staggered.json"),checks)
+    elif isinstance(trial,Direction):
         model = Smooth() if trial.profile=="smooth" else Hill()
         density,fields,checks = arrays(model,trial.cells,trial.orientation)
         write_json(Path("staggered.json"),checks)
@@ -47,13 +70,20 @@ def worker(trial):
         density,fields,checks = run.load_arrays(Smooth(),trial.cells)
         write_json(Path("staggered.json"),checks)
 
+    if isinstance(trial,Perturbation):
+        model = Smooth() if trial.profile=="smooth" else Hill()
+        density,fields,checks = seed(trial,model,density,fields)
+        write_json(Path("probe.json"),checks)
+
     def initialize():
         install(warpx,libwarpx,fields)
-        inject_particles(warpx.particles.get("proton"),trial,density)
+        loader = {Wide:inject_wide,FixedParticles:inject_fixed}.get(type(trial),inject_particles)
+        loader(warpx.particles.get("proton"),trial,density)
 
     callbacks.installbeforeInitEsolve(initialize)
     libwarpx.initialize([sys.executable,"inputs"])
-    run.startup(trial,density,fields)
+    check = check_start if isinstance(trial,FixedParticles) else run.startup
+    check(trial,density,fields)
     del density,fields
     warpx.step(-1)
     libwarpx.finalize()
@@ -65,7 +95,7 @@ def launch(trial):
     tmp = HERE/"tmp"
     tmp.mkdir(exist_ok=True)
     scratch = tmp/("frc_v4_"+trial.name+"_"+uuid.uuid4().hex[:12])
-    sl = region(trial.cells)
+    sl = region(trial.cells,getattr(trial,"half_box",.8))
     final_bytes = 5*9*8*trial.cells**3+76*4*8*(sl.stop-sl.start)**3
     budget = cfg["fields_bytes_estimate"] + final_bytes + 6.e9
     if shutil.disk_usage(tmp).free<budget:
@@ -76,7 +106,6 @@ def launch(trial):
     command = ["git","rev-parse","HEAD"]
     stamp = subprocess.check_output(command,cwd=ROOT,text=True).strip()
     for filename,sha in cfg["sources"].items():
-        import hashlib
         if hashlib.sha256(subprocess.check_output(["git","show",stamp+":"+filename],cwd=ROOT)).hexdigest()!=sha:
             raise ValueError("Uncommitted simulation source: "+filename)
     dest.mkdir(parents=True,exist_ok=False)
@@ -94,7 +123,7 @@ def launch(trial):
                   python=sys.executable,returncode=proc.returncode,revision=stamp)
     write_json(dest/"execution.json",result)
     proc.check_returncode()
-    for file in ("loading.json","startup.json","staggered.json","warpx_used_inputs"):
+    for file in ("loading.json","startup.json","staggered.json","probe.json","warpx_used_inputs"):
         if (scratch/file).exists():
             shutil.copy2(scratch/file,dest/file)
     shutil.copytree(scratch/"diags",dest/"diags")

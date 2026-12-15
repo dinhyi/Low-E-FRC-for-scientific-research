@@ -24,13 +24,18 @@ def records(path):
             for p in sorted(path.rglob("*")) if p.is_file()}
 
 
-def region(n):
+def region(n,half_box=.8):
     # Minimum 0.4 m sphere + 4 sigma (0.2 m) for Gaussian filter + trilinear support.
-    dx = 1.6/n
+    dx = 2*half_box/n
     half = int(np.ceil(0.60/dx+1.5))
     if half>n//2:
         raise ValueError("Insufficient guard region")
     return slice(n//2-half,n//2+half)
+
+
+def coordinates(trial):
+    half_box = getattr(trial,"half_box",.8)
+    return (np.arange(trial.cells)+.5)*(2*half_box/trial.cells)-half_box
 
 
 def raw_frame(trial, ns, source, fields=WAVES):
@@ -38,7 +43,7 @@ def raw_frame(trial, ns, source, fields=WAVES):
     path = source/"fields"/f"step{step:06d}"
     i, t, xyz, f = read_plot(path,fields)
     n = trial.cells
-    axis = (np.arange(n)+.5)*(1.6/n)-0.8
+    axis = coordinates(trial)
     if (i!=step or abs(t-ns*1.e-9)>1.e-16 or
         any(a.shape!=(n,) or not np.allclose(a,axis,rtol=1e-12,atol=1e-14) for a in xyz)):
         raise ArithmeticError(str(path))
@@ -46,13 +51,13 @@ def raw_frame(trial, ns, source, fields=WAVES):
 
 
 def cube(trial, ns, source=None):
-    part = region(trial.cells)
+    part = region(trial.cells,getattr(trial,"half_box",.8))
     if source is not None or ns in KEY_NS or trial.factor=="v3":
         axis,f = raw_frame(trial,ns,directory(trial) if source is None else source)
         return axis[part],np.stack([f[key][part,part,part] for key in WAVES])
     path = directory(trial)/"cubes"/f"{ns:04d}.npy"
     data = np.load(path,allow_pickle=False)
-    axis = ((np.arange(trial.cells)+.5)*(1.6/trial.cells)-.8)[part]
+    axis = coordinates(trial)[part]
     if data.shape != (4,)+(axis.size,)*3 or not np.isfinite(data).all() or data.dtype!=np.float64:
         raise ValueError(path)
     return axis,data

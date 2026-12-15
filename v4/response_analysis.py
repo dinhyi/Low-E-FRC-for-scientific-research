@@ -19,7 +19,7 @@ def amplitude(v,weights,scale):
 
 
 def response(trial):
-    name = f"{trial.profile}{trial.cells}"
+    name = trial.profile+("96_1600" if trial.cells==96 else str(trial.cells))
     ref = load(plan()[name])
     # Both signs use one shared reference norm. The initial B is exactly common.
     plus = load(trial)

@@ -28,7 +28,7 @@ def pack(trial,source=None):
     if not np.allclose(diags["count"][:,4],read(dest/"loading.json")["weight"],rtol=2e-10):
         raise ArithmeticError("Wrong deposited population")
     n = trial.cells
-    part = region(n)
+    part = region(n,getattr(trial,"half_box",.8))
     size = part.stop-part.start
     required = 5*9*8*n**3+76*4*8*size**3
     if shutil.disk_usage(dest).free < required+4.e9:

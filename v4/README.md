@@ -15,12 +15,17 @@ simulation for scientific research/
     ├── cases4.py、extensions.py   基本参数与独立方向对照
     ├── run.py、batch.py           计算准备、WarpX 加载与运行
     ├── loading.py                 位置、权重与速度分布
+    ├── check_loading.py           额外对照的加载与短时推进检查
+    ├── thread_check.py            不同线程数下的逐点复算
     ├── rotated.py                 同时旋转初始平衡与外场
+    ├── wide.py                    保持格距不变，移远周期边界
+    ├── fixed_particles.py         使用 96³ 的粒子样本推进 64³ 网格
     ├── induction.py、early.py     磁场推进的初始电场旋度及十组短时验证
     ├── source_terms.py            离散力平衡与密度差分项分解
     ├── response*.py               相反符号的小密度扰动与响应分析
     ├── preserve.py、data.py       输出核验及保留范围
     ├── measure.py、compare4.py    三维方位分解及对比
+    ├── effects.py                 分开比较各因素，估计不同种子的重复性
     ├── status.py、audit4.py       运行状态、实际输入和文件检查
     ├── plots4.py                  分析图重绘
     ├── runs/<算例名>/             每组输入、运行版本、日志、三维场
@@ -33,6 +38,10 @@ simulation for scientific research/
     │   ├── first_steps.csv、.json 十组短时试验
     │   ├── comparison.csv         每组结果
     │   ├── pairs.csv              逐时刻配对对比
+    │   ├── factor_effects.csv     各项对照与自身的参照条件比较
+    │   ├── seed_statistics.csv    三个种子的幅度和复数分量差异
+    │   ├── response*.csv          相反符号的微扰解与方位差
+    │   ├── loading_checks/        额外短试验与线程数对照记录
     │   └── <算例名>/              history.csv、checks.csv、modes.npz
     ├── fig/                       分析图
     └── tmp/                       运行时临时数据
@@ -60,14 +69,20 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/rotated.py
 & $py v4/induction.py
 & $py v4/source_terms.py
+& $py v4/wide.py
+& $py v4/response.py
+& $py v4/fixed_particles.py
 
 # 重新做 10 组 2 ns 的起步验证，会更新对应的分析文件
 & $py v4/early.py
+& $py v4/check_loading.py
 
 # 从已保留的三维场重新计算方位模，示例
 & $py v4/preserve.py --verify smooth64
 & $py v4/measure.py smooth96_1600 hill96_1600 smooth64
 & $py v4/compare4.py
+& $py v4/effects.py
+& $py v4/response_analysis.py
 & $py v4/status.py
 & $py v4/audit4.py --deep
 ```
