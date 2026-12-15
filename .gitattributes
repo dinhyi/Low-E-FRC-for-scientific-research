@@ -1,0 +1,5 @@
+# Keep checksummed scripts byte-identical, including on Windows.
+* -text
+*.png binary
+*.npz binary
+

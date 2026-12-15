@@ -1,0 +1,11 @@
+{
+  "cases": 36,
+  "frames": 1328,
+  "fields_per_frame": 9,
+  "pairs": 10,
+  "max_quadrature_change_pp_at_600_and_1600_ns": 0.4165144910362244,
+  "max_B_yee_error_T": 9.103828801926284e-15,
+  "max_E_yee_error_Vm": 7.275957614183426e-12,
+  "max_weight_relative_drift": 9.658940314238862e-15,
+  "max_divB_Tpm": 3.9553083031051983e-13
+}
