@@ -1,0 +1,29 @@
+{
+  "case": "smooth96_1600",
+  "reference_threads": 10,
+  "new_threads": 8,
+  "checks": [
+    {
+      "time_ns": 0,
+      "identical": false,
+      "max_B_change_T": 0.0,
+      "max_fractional_density_change": 4.440041178735418e-16,
+      "B_relative_norm": 0.0
+    },
+    {
+      "time_ns": 20,
+      "identical": false,
+      "max_B_change_T": 2.220446049250313e-16,
+      "max_fractional_density_change": 4.4327812049743746e-16,
+      "B_relative_norm": 7.676624553528997e-18
+    },
+    {
+      "time_ns": 40,
+      "identical": false,
+      "max_B_change_T": 2.220446049250313e-16,
+      "max_fractional_density_change": 4.483280776844506e-16,
+      "B_relative_norm": 3.632889458872828e-17
+    }
+  ],
+  "inputs_sha256": "c2127d5efc5e3620214f477a6b1f9e503783a434b103449065f53953475dfca4"
+}

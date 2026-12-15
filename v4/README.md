@@ -28,6 +28,7 @@ simulation for scientific research/
     ├── effects.py                 分开比较各因素，估计不同种子的重复性
     ├── status.py、audit4.py       运行状态、实际输入和文件检查
     ├── interpolation.py           独立重建方位分量，改变插值和采样角
+    ├── evolution.py               分时段计算相对增速和空间分布变化
     ├── plots4.py、control_plots.py 分析图重绘
     ├── sections.py                保留各次起伏的横截面和整圈曲线
     ├── runs/<算例名>/             每组输入、运行版本、日志、三维场
@@ -78,6 +79,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 # 重新做 10 组 2 ns 的起步验证，会更新对应的分析文件
 & $py v4/early.py
 & $py v4/check_loading.py
+& $py v4/thread_check.py smooth96_1600 --threads 8
 
 # 从已保留的三维场重新计算方位模，示例
 & $py v4/preserve.py --verify smooth64
@@ -86,6 +88,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/effects.py
 & $py v4/response_analysis.py
 & $py v4/interpolation.py
+& $py v4/evolution.py
 & $py v4/sections.py --profile smooth --n 64
 & $py v4/plots4.py --figures initial direction64
 & $py v4/status.py
@@ -103,3 +106,5 @@ $env:OMP_DYNAMIC = 'FALSE'
 - ring4_mT 及 ring4_deg 用原始网格直接求和，避免依赖柱坐标插值。采用以中平面半径 0.34 m 附近为主的有限宽度权重。角度标示其中一个波峰的位置，按 90° 为周期。幅度很小时不解释方向。
 - modes.npz 保存逐帧第四分量的复数系数。pairs.csv 以各自第三版为参照，cosine 保留相位差，overlap 允许整体转动，shift_deg 为能使两者最接近的方位差。接近 1 的 cosine 表示空间分布和方位均相似，不能只看绝对幅度。
 - 起步磁场变化率取磁场子步电场的负旋度。用于推进粒子的电场包含电子压强梯度。WarpX 26.10 的[磁场子步](https://github.com/BLAST-WarpX/warpx/blob/26.10/Source/FieldSolver/FiniteDifferenceSolver/HybridPICModel/HybridPICModel.cpp#L2734-L2743)向[电场计算](https://github.com/BLAST-WarpX/warpx/blob/26.10/Source/FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp#L1218-L1232)传入 solve_for_Faraday=true，后者在这个分支省去电子压强项。first_steps.csv 中 ratio、cosine 分别是实测与磁场子步预测的振幅比和相似度，带 ion_push 的列保留了使用粒子推进电场时的对照值。
+- time_windows.csv 按每个时间段的端点振幅比取自然对数再除以时间段长度。空间形状的比较同时保留实内积和复内积模长。后者允许整体转动。shape_fraction_pct 是每帧等权、先归一再作奇异值分解后，第一种空间形状占平方范数的比例。
+- interpolation.csv 使用独立坐标构造，比较方位起点移动半个采样间距以及改用三次样条插值的影响。section_*.csv 中的轴向磁场值均已扣除初始磁场及差场在同圆周上的平均值。
