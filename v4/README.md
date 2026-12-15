@@ -17,6 +17,7 @@ simulation for scientific research/
     ├── cases4.py、extensions.py   基本参数与独立方向对照
     ├── run.py、batch.py           计算准备、WarpX 加载与运行
     ├── loading.py                 位置、权重与速度分布
+    ├── position_audit.py          逐格检查各顶点的电荷沉积与权重变化
     ├── check_loading.py           额外对照的加载与短时推进检查
     ├── thread_check.py            不同线程数下的逐点复算
     ├── rotated.py                 同时旋转初始平衡与外场
@@ -85,6 +86,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/wide.py
 & $py v4/response.py
 & $py v4/fixed_particles.py
+& $py v4/position_audit.py
 
 # 重新做 10 组 2 ns 的起步验证，会更新对应的分析文件
 & $py v4/early.py

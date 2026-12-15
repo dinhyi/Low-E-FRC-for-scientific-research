@@ -18,8 +18,9 @@ SPECS = {
         "三次模拟只改变初始速度的随机抽样。初期信号较弱，角度与相似度容易波动。不同种子下可重复出现的扰动也可能来自离散误差。"),
     "loading":(
         "06     粒子加载","位置和速度分别改变后，磁场和密度怎样变化？",
-        "每次只改一项。蓝线使用重新分配权重的位置，橙线取消速度二阶矩和尾部校正。三组初始电荷密度、磁场与电场一致。",
-        [("96_1600","原加载",INK,"-"),("_jitter","改变位置",BLUE,"--"),("_paired","速度只配对",ORANGE,":")],
+        "蓝线和绿线分别随机、规则地增大格内粒子间距。橙线取消速度二阶矩和尾部校正。各组初始电荷密度、磁场和电场一致。",
+        [("96_1600","原加载",INK,"-"),("_jitter","随机位置",BLUE,"--"),
+         ("_spread","规则加宽",TEAL,"-."),("_paired","速度只配对",ORANGE,":")],
         "上、下排分别按初始磁场和密度归一化。改变位置后重新计算粒子权重，所以加权校正后的实际速度与原组略有差异。"),
     "particles":(
         "07     粒子总数","固定粒子位置和速度后再比较网格",
@@ -49,7 +50,8 @@ def control(key):
             elif key!="seeds":
                 a[2+j].plot(time,series(table,"N4_pct"),ls=ls,color=color,lw=2)
         label_axis(a[j],label+" · n = 4 磁场变化（%）")
-        a[j].legend(ncol=1 if key=="particles" else 3,loc="upper left",fontsize=9.5,columnspacing=1.1)
+        columns = {"particles":1,"loading":2}.get(key,3)
+        a[j].legend(ncol=columns,loc="upper left",fontsize=9.5,columnspacing=1.1)
         if key=="seeds":
             from effects import load,plan,overlap,combinations
             tests = [load(plan()[p+name]) for name,*_ in spec]
