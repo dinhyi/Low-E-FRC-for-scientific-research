@@ -4,6 +4,8 @@ from dataclasses import asdict
 import subprocess
 import hashlib
 import argparse
+import re
+import sys
 import numpy as np
 
 from cases4 import HERE, ROOT, OUT, RUNS
@@ -24,6 +26,22 @@ def input_map(location):
             raise ValueError(key)
         pairs[key] = value
     return pairs
+
+
+def time_steps(directory,t):
+    """Read both halves of every step, including any rejected substeps."""
+    text = (directory/"warpx.log").read_text(errors="replace")
+    records = re.findall(r"B-field update (1st|2nd) half: (\d+) accepted, (\d+) rejected substeps "
+                         r"\(dt_sub_final/dt_half = ([\d.eE+-]+), m_substeps = (\d+)\)",text)
+    n = int(round(t.duration_ns/t.dt_ns))
+    if len(records)!=2*n:
+        raise ValueError("Incomplete substep records "+t.name)
+    for j,(half,accepted,rejected,ratio,sub) in enumerate(records):
+        if (half!=("1st","2nd")[j%2] or int(accepted)*2!=t.sub or int(rejected)!=0
+                or float(ratio)!=2/t.sub or int(sub)!=t.sub):
+            raise ArithmeticError(f"Magnetic substep differs at step {j//2+1} in {t.name}")
+    return dict(steps=n,magnetic_substeps=n*t.sub,dt_B_ns=t.dt_ns/t.sub,
+                rejected_substeps=0,warnings_at_end="No recorded warnings." not in text.split("[ THE END ]")[-1])
 
 
 def audit(t, deep=False):
@@ -59,6 +77,7 @@ def audit(t, deep=False):
         or not np.isclose(float(actual["warpx.const_dt"])*1.e9,t.dt_ns,atol=1.e-12)):
         raise ValueError(t)
     data = load(t)
+    actual_times = time_steps(d,t)
     if t.factor=="v3":
         legacy_checks(data)
         return
@@ -86,6 +105,7 @@ def audit(t, deep=False):
         raise ValueError(t.name)
     archive = dict(revision=source,inputs_delta=diff,trial=asdict(t),model=cfg["model"],
         loaded=read(d/"loading.json"),startup=startup,execution=execution,raw_bytes=done["bytes"],
+        time_steps=actual_times,
         raw_files=len(done["files"]),sha256_receipt=file_hash(d/"complete.json"),
         min_density_m3=done["min_ni_m3"],max_divB_Tpm=done["max_divB_Tpm"],
         peak_B_T=done["peak_B_T"],max_weight_drift=done["max_weight_drift"])
@@ -128,6 +148,8 @@ def audit(t, deep=False):
 
 
 def audit_all(deep,strict):
+    if deep and strict:
+        subprocess.run([sys.executable,str(ROOT/"v3"/"archive.py")],cwd=ROOT,check=True)
     records = {}
     for t in plan().values():
         path = directory(t)
@@ -147,11 +169,12 @@ def audit_all(deep,strict):
         if cases!=actual:
             raise ValueError(actual-cases)
         missing = [p+n for p in ("smooth","hill") for n in
-                   ("64","80","112","_half","_seed53","_seed101","_paired","_jitter","64_body")
+                   ("64","80","112","_half","_seed53","_seed101","_paired","_jitter","64_body","_half_2")
                    if p+n not in cases]
         if missing:
             raise ValueError(missing)
-    write_json(OUT/"audit.json",dict(all_files_read=deep,runs=records))
+    write_json(OUT/"audit.json",dict(all_files_read=deep,verified_v3_archive=deep and strict,
+        reference_archive_sha256=file_hash(ROOT/"v3"/"analysis"/"archive.json"),runs=records))
     print("v4 archived",len(records),"jobs",sum(r["raw_bytes"] for r in records.values()),"bytes")
 
 

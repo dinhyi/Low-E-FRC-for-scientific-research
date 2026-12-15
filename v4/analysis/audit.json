@@ -1,5 +1,7 @@
 {
-  "all_files_read": true,
+  "all_files_read": false,
+  "verified_v3_archive": false,
+  "reference_archive_sha256": "3befc20b2e9767a6498697ce074b13bf6670b581b82fb4d256b82828a891eadf",
   "runs": {
     "smooth64": {
       "revision": "ddb7ae8880046e518591a5bc520936771a595606",
@@ -86,6 +88,13 @@
         "revision": "ddb7ae8880046e518591a5bc520936771a595606"
       },
       "raw_bytes": 437491032,
+      "time_steps": {
+        "steps": 1600,
+        "magnetic_substeps": 6400,
+        "dt_B_ns": 0.25,
+        "rejected_substeps": 0,
+        "warnings_at_end": false
+      },
       "raw_files": 114,
       "sha256_receipt": "a1172fef8a94385eb64e90468339dcc9b0b969ac2acde7c2d1df9cd552ebbdae",
       "min_density_m3": 1.6046768156460365e+20,
@@ -170,6 +179,13 @@
         "revision": "ef9cdbac7411b1df58735fe4e27887edbdd5641a"
       },
       "raw_bytes": 437490178,
+      "time_steps": {
+        "steps": 1600,
+        "magnetic_substeps": 6400,
+        "dt_B_ns": 0.25,
+        "rejected_substeps": 0,
+        "warnings_at_end": false
+      },
       "raw_files": 113,
       "sha256_receipt": "aef29d74318c9c4bdb7fd224087a6ce211ec11e4f69997d4ec2aeb7955ee37aa",
       "min_density_m3": 1.6459368361559923e+20,
@@ -280,6 +296,13 @@
         "revision": "1612085f1c121bafa252038674c19147070f42d6"
       },
       "raw_bytes": 437489150,
+      "time_steps": {
+        "steps": 1600,
+        "magnetic_substeps": 6400,
+        "dt_B_ns": 0.25,
+        "rejected_substeps": 0,
+        "warnings_at_end": false
+      },
       "raw_files": 114,
       "sha256_receipt": "6f44e454f1756deb23e40b5c948b295002a36e1093d36385f7521e318ecd1ca3",
       "min_density_m3": 1.65773502438734e+20,

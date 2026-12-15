@@ -27,7 +27,9 @@ simulation for scientific research/
     ├── measure.py、compare4.py    三维方位分解及对比
     ├── effects.py                 分开比较各因素，估计不同种子的重复性
     ├── status.py、audit4.py       运行状态、实际输入和文件检查
-    ├── plots4.py                  分析图重绘
+    ├── interpolation.py           独立重建方位分量，改变插值和采样角
+    ├── plots4.py、control_plots.py 分析图重绘
+    ├── sections.py                保留各次起伏的横截面和整圈曲线
     ├── runs/<算例名>/             每组输入、运行版本、日志、三维场
     │   ├── fields/                0、400、800、1200、1600 ns 的完整原始输出
     │   ├── cubes/                 其他时刻的三维磁场与电荷密度
@@ -83,6 +85,9 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/compare4.py
 & $py v4/effects.py
 & $py v4/response_analysis.py
+& $py v4/interpolation.py
+& $py v4/sections.py --profile smooth --n 64
+& $py v4/plots4.py --figures initial direction64
 & $py v4/status.py
 & $py v4/audit4.py --deep
 ```

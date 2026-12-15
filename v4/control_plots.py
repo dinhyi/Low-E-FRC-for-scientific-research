@@ -1,0 +1,132 @@
+"""Plot control runs directly from their time-resolved field diagnostics."""
+import argparse
+import numpy as np
+from cases4 import OUT
+from compare4 import rows,series
+from plots4 import frame,save,TEAL,ORANGE,BLUE,MUTED,INK,PROFILES
+
+SPECS = {
+    "time":(
+        "04     时间步长","把离子步长和磁场子步分开检查",
+        "上排比较 n = 4 的磁场变化。下排放大相对于原时间步长的差值，正值表示比原来更强。图例依次给出主步长和单个磁子步。",
+        [("96_1600","1 / 0.25 ns",INK,"-"),("_half_2","0.5 / 0.25 ns",ORANGE,"--"),("_half","0.5 / 0.125 ns",TEAL,":")],
+        "每组均为 96³，初始粒子和网格保持不变。差值以百分点表示。磁子步长度来自运行日志中每个主步实际完成的子步数。"),
+    "seeds":(
+        "05     粒子抽样","更换随机数后，四次起伏是否还在相同位置？",
+        "上排比较磁场变化的幅度。下排把三种抽样的复数分量两两比较，保留相位。相似度接近 1 表明波峰的位置和空间分布都接近。",
+        [("96_1600","种子 17",INK,"-"),("_seed53","种子 53",ORANGE,"--"),("_seed101","种子 101",TEAL,":")],
+        "三次模拟只改变初始速度的随机抽样。初期信号较弱，角度与相似度容易波动。不同种子下可重复出现的扰动也可能来自离散误差。"),
+    "loading":(
+        "06     粒子加载","位置和速度分别改变后，磁场和密度怎样变化？",
+        "每次只改一项。蓝线使用重新分配权重的位置，橙线取消速度二阶矩和尾部校正。三组初始电荷密度、磁场与电场一致。",
+        [("96_1600","原加载",INK,"-"),("_jitter","改变位置",BLUE,"--"),("_paired","速度只配对",ORANGE,":")],
+        "上、下排分别按初始磁场和密度归一化。改变位置后重新计算粒子权重，所以加权校正后的实际速度与原组略有差异。"),
+    "particles":(
+        "07     粒子总数","固定粒子位置和速度后再比较网格",
+        "橙线把 96³ 的全部粒子放到粗网格，微调其权重以保持粗网格的初始电荷密度。黑线、绿线分别是原 64³ 和 96³ 结果。",
+        [("64","64³ · 64 个/格",INK,"-"),("64_same_particles","64³ · 216 个/格",ORANGE,"--"),("96_1600","96³ · 64 个/格",TEAL,":")],
+        "后两组各有 56,623,104 个宏粒子，位置和速度逐个相同。温度二阶矩原本在 96³ 上校正，换到粗网格后仍会产生格内温度起伏。"),
+}
+
+
+def label_axis(ax,title):
+    ax.set_title(title,loc="left",pad=10)
+    ax.set(xlim=(0,1.6),xlabel="时间（µs）")
+
+
+def control(key):
+    section,title,subtitle,spec,note = SPECS[key]
+    fig,a = frame(section,title,subtitle)
+    for j,(p,label,_) in enumerate(PROFILES):
+        histories = [rows(OUT/(p+suffix)/"history.csv") for suffix,*_ in spec]
+        time = series(histories[0],"time_ns")*.001
+        for i,((suffix,legend,color,ls),table) in enumerate(zip(spec,histories)):
+            vals = series(table,"B4_pct")
+            a[j].plot(time,vals,color=color,ls=ls,lw=2.3,label=legend)
+            if key=="time":
+                if i>0:
+                    a[2+j].plot(time,vals-series(histories[0],"B4_pct"),ls=ls,color=color,lw=2)
+            elif key!="seeds":
+                a[2+j].plot(time,series(table,"N4_pct"),ls=ls,color=color,lw=2)
+        label_axis(a[j],label+" · n = 4 磁场变化（%）")
+        a[j].legend(ncol=1 if key=="particles" else 3,loc="upper left",fontsize=9.5,columnspacing=1.1)
+        if key=="seeds":
+            from effects import load,plan,overlap,combinations
+            tests = [load(plan()[p+name]) for name,*_ in spec]
+            for (l,r),(_,_,color,ls) in zip(combinations(tests,2),spec):
+                cosine = [overlap(l.b[i],r.b[i],l.w)["cosine"] for i in range(1,len(time))]
+                a[2+j].plot(time[1:],cosine,color=color,ls=ls,lw=2,label=f"{l.trial.seed} 和 {r.trial.seed}")
+            a[2+j].set_ylim(-.1,1.08)
+            a[2+j].legend(ncol=3,loc="lower right",fontsize=9.4,columnspacing=1.1)
+            label_axis(a[2+j],label+" · 三维空间相似度")
+        elif key=="time":
+            label_axis(a[2+j],label+" · 相对 1 ns 组的幅度差（百分点）")
+            a[2+j].axhline(0,color=MUTED,lw=.75)
+            a[2+j].ticklabel_format(style="sci",scilimits=(-3,3),axis="y",useMathText=True)
+        else:
+            label_axis(a[2+j],label+" · n = 4 密度变化（%）")
+    for pair in [a[:2],a[2:]]:
+        ymax = max(ax.get_ylim()[1] for ax in pair)
+        ymin = min(0.,min(ax.get_ylim()[0] for ax in pair))
+        if key=="time" and pair[0] is a[2]:
+            for ax in pair:
+                ax.set_ylim(1.1*ymin,1.1*ymax)
+        elif not (key=="seeds" and pair[0] is a[2]):
+            for ax in pair:
+                ax.set_ylim(0,1.12*ymax)
+    save(fig,key,note)
+
+
+def boundary(p):
+    label = "平滑平衡" if p=="smooth" else "Hill 基准"
+    fig,a = frame("08     周期边界","保持格距不变，把周期边界向外移动 20 cm",
+            label+"   ·   同一批内部粒子、同一 25 mm 格距。仅扩大计算域，新增区域填入背景等离子体。两列在各自平衡轴周围分解。")
+    for j,suffix in enumerate(("","_body")):
+        for k,mode in enumerate((4,3)):
+            ax = a[2*k+j]
+            for tail,legend,color,ls in [("","边界 ±0.8 m",BLUE,"-"),("_wide","边界 ±1.0 m",ORANGE,"--")]:
+                table = rows(OUT/(p+"64"+suffix+tail)/"history.csv")
+                ax.plot(series(table,"time_ns")*.001,series(table,f"B{mode}_pct"),
+                         color=color,ls=ls,lw=2.1,label=legend)
+            label_axis(ax,["沿网格轴","沿体对角线"][j]+f" · n = {mode} 磁场变化（%）")
+            ax.legend(loc="upper left",ncol=2)
+    for pair in (a[:2],a[2:]):
+        maximum = max(ax.get_ylim()[1] for ax in pair)
+        for ax in pair:
+            ax.set_ylim(0,1.2*maximum)
+    save(fig,"boundary_"+p,"两种边界距离均采用周期条件。若同列两条曲线接近，说明在本次距离调整和 1.60 µs 时间内，这项边界变化对所测分量的影响较小。")
+
+
+def response(n):
+    table = rows(OUT/"response.csv")
+    phases = rows(OUT/"response_phases.csv")
+    tag = "smooth"+(str(n) if n!=96 else "96_1600")
+    fig,a = frame("09     主动施加微扰","给密度加上方向相反的四次起伏，观察两次演化的差别",
+            f"平滑平衡   ·   {n}³    局部密度初始增减最多 1%。正负两次模拟的差取一半，可分离出随扰动反号的响应。另将起伏的方位转动 22.5°。")
+    for wave,label,color in [("cos","余弦",TEAL),("sin","正弦",ORANGE)]:
+        data = [r for r in table if r["case"]==tag and r["phase"]==wave]
+        time = series(data,"time_ns")*.001
+        for i,key in enumerate(("N4_gain","B4_response_pct","B4_even_over_response")):
+            a[i].plot(time,series(data,key),label=label,color=color,lw=2)
+    a[0].axhline(1,ls=":",lw=1,color=MUTED)
+    data = [r for r in phases if r["case"]==tag]
+    a[3].plot(series(data,"time_ns")*.001,series(data,"overlap"),color=INK,lw=2)
+    for i,label in enumerate(["密度响应相对初始幅度的倍数","磁场响应占初始磁场的百分比（%）",
+                            "两次平均值偏离无扰动组的幅度 / 磁场响应幅度","两种起伏方向的磁场响应相似度（允许转动）"]):
+        label_axis(a[i],label)
+        a[i].set_ylim(0,1.07 if i==3 else a[i].get_ylim()[1]*1.10)
+        if i<3:
+            a[i].legend(ncol=2,loc="best")
+    save(fig,f"response{n}","左下比值大时，非线性效应或抽样差异可能影响相减结果。右下只比较空间分布，还需单独核对转角。密度扰动包含多种动力学响应。")
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("figures",nargs="+")
+    for key in parser.parse_args().figures:
+        if key.startswith("boundary_"):
+            boundary(key.split("_")[1])
+        elif key.startswith("response"):
+            response(int(key[8:]))
+        else:
+            control(key)
