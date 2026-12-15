@@ -1,0 +1,20 @@
+{
+  "cases": 15,
+  "new_cases": 9,
+  "frames": 647,
+  "new_frames": 457,
+  "variables": [
+    "rho",
+    "Bx",
+    "By",
+    "Bz",
+    "Ex",
+    "Ey",
+    "Ez",
+    "T_proton",
+    "divB"
+  ],
+  "paired_initial_fields_match": true,
+  "max_divB_Tpm": 4.397593400540245e-13,
+  "max_weight_error": 9.769962616701378e-15
+}
