@@ -28,6 +28,8 @@ def plan():
             if ppc == 64:
                 name += "_matched"
                 jobs[name] = (control(name, 40, ppc, 1600, 2, seed), "matched")
+    name = "grid40_p128_s17"
+    jobs[name] = (control(name, 40, 128, 600, 2), "paired")
     for n in (96, 112):
         name = f"grid{n}_p16_s17"
         jobs[name] = (control(name, n, 16, 120, 4), "paired")
