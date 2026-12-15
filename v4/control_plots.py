@@ -120,11 +120,37 @@ def response(n):
     save(fig,f"response{n}","左下比值大时，非线性效应或抽样差异可能影响相减结果。右下只比较空间分布，还需单独核对转角。密度扰动包含多种动力学响应。")
 
 
+def scales():
+    data = rows(OUT/"response_scales.csv")
+    fig,a = frame("11     扰动幅度","初始扰动加倍，磁场和密度响应也会加倍吗？",
+        "在平滑 64³ 平衡上，把每一对正负扰动的差除以两倍的初始扰动幅度。下图给出与 1% 组的相对差异，包含强度、形状和方位。")
+    for i,wave in enumerate(("cos","sin")):
+        for amp,color in ((.5,TEAL),(2.,ORANGE)):
+            sel = [r for r in data if r["case"]=="smooth64" and r["phase"]==wave and float(r["input_pct"])==amp]
+            if not sel:
+                raise ValueError((wave,amp))
+            t = series(sel,"time_ns")/1000
+            for ax,field in [(a[i],"B"),(a[i+2],"N")]:
+                ax.plot(t,series(sel,field+"_normalized_difference_pct"),
+                        color=color,label=f"{amp:g}% 与 1%",lw=2)
+        for j,kind in enumerate(("磁场","密度")):
+            ax = a[i+2*j]
+            label_axis(ax,("余弦" if i==0 else "正弦")+f" · {kind}响应相对差异（%）")
+            ax.legend(loc="upper left",ncol=2)
+    for pair in (a[:2],a[2:]):
+        ymax = 1.06*max(ax.get_ylim()[1] for ax in pair)
+        for ax in pair:
+            ax.set_ylim(0,ymax)
+    save(fig,"response_scales","若响应与初始扰动幅度成正比，归一化后的差异应接近零。当 1% 组的响应很弱时，即使绝对差异很小，相对差异也可能很大。")
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("figures",nargs="+")
     for key in parser.parse_args().figures:
-        if key.startswith("boundary_"):
+        if key=="scales":
+            scales()
+        elif key.startswith("boundary_"):
             boundary(key.split("_")[1])
         elif key.startswith("response"):
             response(int(key[8:]))
