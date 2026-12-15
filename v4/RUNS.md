@@ -2,7 +2,7 @@
 
 [返回工程说明](README.md)　·　[输入和输出核验记录](analysis/audit.json)　·　[分因素比较](analysis/factor_effects.csv)
 
-收录已结束、完成三维数据检查且已复算方位分量的 6 组第四版计算，共 9,600 个主步，保留 3.40 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
+收录已结束、完成三维数据检查且已复算方位分量的 7 组第四版计算，共 11,200 个主步，保留 3.92 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
 
 单击算例名查看输入、网格和源文件散列。单击幅度查看每帧的结果，单击运行版本号查看对应运行记录。格距用 mm，主步长和单个磁场子步的单位均为 ns。末帧幅度指相对初始场的第四方位分量，诊断平滑宽度 5 cm。
 
@@ -16,6 +16,7 @@
 | [smooth64](runs/smooth64/parameters.json) | 网格加密对照 | 64³ | 25.00 | 64 | 1 / 0.25 | [5.1124%](analysis/smooth64/history.csv) | 10 | [ddb7ae8](runs/smooth64/execution.json) |
 | [smooth80](runs/smooth80/parameters.json) | 网格加密对照 | 80³ | 20.00 | 64 | 1 / 0.25 | [4.0403%](analysis/smooth80/history.csv) | 10 | [d2f1b6b](runs/smooth80/execution.json) |
 | [smooth64_body](runs/smooth64_body/parameters.json) | 平衡轴转向体对角线 | 64³ | 25.00 | 64 | 1 / 0.25 | [0.3967%](analysis/smooth64_body/history.csv) | 6 | [1612085](runs/smooth64_body/execution.json) |
+| [smooth64_wide](runs/smooth64_wide/parameters.json) | 网格轴，边界外移 | 80³ | 25.00 | 64 | 1 / 0.25 | [5.1282%](analysis/smooth64_wide/history.csv) | 8 | [01cd6b6](runs/smooth64_wide/execution.json) |
 
 ## Hill 基准
 
