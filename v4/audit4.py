@@ -1,0 +1,127 @@
+"""Independent audit. Pin inputs, solver files and saved fields without rewriting any run."""
+from pathlib import Path
+from dataclasses import asdict
+import subprocess
+import hashlib
+import argparse
+import numpy as np
+
+from cases4 import HERE, ROOT, OUT, RUNS
+from extensions import plan
+from data import directory,read,write_json,write_csv,file_hash,inspect_log,KEY_NS,cube
+from preserve import verify
+from compare4 import load,rows,series,legacy_checks
+
+
+def input_map(location):
+    pairs = {}
+    for ln in (location/"inputs").read_text().splitlines():
+        assignment = ln.partition("#")[0].strip()
+        if not assignment:
+            continue
+        key,value = [x.strip() for x in assignment.split("=",1)]
+        if key in pairs:
+            raise ValueError(key)
+        pairs[key] = value
+    return pairs
+
+
+def audit(t, deep=False):
+    d = directory(t)
+    cfg = read(d/"parameters.json")
+    done = read(d/"complete.json")
+    ref = input_map(t.parent())
+    actual = input_map(d)
+    diff = {k:actual[k] for k in actual if actual[k]!=ref[k]}
+    if set(actual)!=set(ref) or cfg["inputs_sha256"]!=file_hash(d/"inputs"):
+        raise ValueError("Unexpected input")
+    allowed = {"amr.n_cell","amr.max_grid_size"} if t.cells!=96 else set()
+    if t.dt_ns!=1.:
+        allowed.update({"warpx.const_dt","max_step","snapshots.intervals","energy.intervals"})
+    if t.sub!=4:
+        allowed.add("hybrid_pic_model.substeps")
+    if t.seed!=17:
+        allowed.add("warpx.random_seed")
+    if set(diff)!=allowed:
+        raise ValueError((t.name,diff,allowed))
+    if (int(actual["max_step"])*float(actual["warpx.const_dt"])*1.e9-1600)**2 > 1.e-16:
+        raise ValueError(t.name)
+    if (int(actual["hybrid_pic_model.substeps"])!=t.sub or int(actual["warpx.random_seed"])!=t.seed
+        or actual["amr.n_cell"]!=" ".join([str(t.cells)]*3)
+        or not np.isclose(float(actual["warpx.const_dt"])*1.e9,t.dt_ns,atol=1.e-12)):
+        raise ValueError(t)
+    data = load(t)
+    if t.factor=="v3":
+        legacy_checks(data)
+        return
+    if (cfg["trial"]!=asdict(t) or cfg["ppc"]!=64 or cfg["particles"]!=64*t.cells**3 or
+            cfg["parent_inputs_sha256"]!=file_hash(t.parent()/"inputs") or done["verified_frames"]!=81 or
+            done["full_ns"]!=list(KEY_NS)):
+        raise ValueError("Parameter mismatch")
+    if deep:
+        verify(t)
+    execution = read(d/"execution.json")
+    source = execution["revision"]
+    for key,sha in cfg["sources"].items():
+        content = subprocess.check_output(["git","show",source+":"+key],cwd=ROOT)
+        if hashlib.sha256(content).hexdigest()!=sha:
+            raise ValueError((t.name,source,key))
+    checks = rows(d/"checks.csv")
+    actual_steps = np.arange(81)*20/t.dt_ns
+    if not np.array_equal(series(checks,"step"),actual_steps):
+        raise ValueError("Incomplete list of checks")
+    startup = read(d/"startup.json")
+    diags = inspect_log(d,cfg)
+    if (not np.all(diags["count"][:,2]==64*t.cells**3) or startup["max_relative_n_error"]>1.e-10 or
+        (series(checks,"max_divB_Tpm")>1.e-8).any() or done["max_weight_drift"]>=1.e-9):
+        raise ValueError(t.name)
+    archive = dict(revision=source,inputs_delta=diff,trial=asdict(t),model=cfg["model"],
+        loaded=read(d/"loading.json"),startup=startup,execution=execution,raw_bytes=done["bytes"],
+        raw_files=len(done["files"]),sha256_receipt=file_hash(d/"complete.json"),
+        min_density_m3=done["min_ni_m3"],max_divB_Tpm=done["max_divB_Tpm"],
+        peak_B_T=done["peak_B_T"],max_weight_drift=done["max_weight_drift"])
+    if t.cells==96 and not hasattr(t,"orientation") and t.factor!="controlled_n4":
+        ref = next(r for r in plan().values() if r.factor=="v3" and r.profile==t.profile)
+        _,old = cube(ref,0)
+        _,new = cube(t,0)
+        archive["B0_max_diff_T"] = float(abs(old[:3]-new[:3]).max())
+        archive["n0_max_relative_diff"] = float(abs(old[3]/new[3]-1).max())
+        if archive["B0_max_diff_T"]>1.e-13 or archive["n0_max_relative_diff"]>1.e-11:
+            raise ValueError("Incorrect fields at time zero")
+    return archive
+
+
+def audit_all(deep,strict):
+    records = {}
+    for t in plan().values():
+        path = directory(t)
+        if not path.is_dir():
+            continue
+        if not (path/"complete.json").exists() or not (OUT/t.name/"modes.npz").exists():
+            if strict:
+                raise ValueError("Unfinished: "+t.name)
+            continue
+        result = audit(t,deep)
+        if result is not None:
+            records[t.name] = result
+        print(t.name,"checks passed",flush=True)
+    if strict:
+        cases = set(records)
+        actual = {p.name for p in RUNS.iterdir() if p.is_dir()}
+        if cases!=actual:
+            raise ValueError(actual-cases)
+        missing = [p+n for p in ("smooth","hill") for n in
+                   ("64","80","112","_half","_seed53","_seed101","_paired","_jitter","64_body")
+                   if p+n not in cases]
+        if missing:
+            raise ValueError(missing)
+    write_json(OUT/"audit.json",dict(all_files_read=deep,runs=records))
+    print("v4 archived",len(records),"jobs",sum(r["raw_bytes"] for r in records.values()),"bytes")
+
+
+if __name__=="__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--deep",action="store_true")
+    cli.add_argument("--strict",action="store_true")
+    args = cli.parse_args()
+    audit_all(args.deep,args.strict)
