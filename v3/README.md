@@ -21,6 +21,7 @@ simulation for scientific research/
     ├── reference.py、evolve.py         两个独立的 1.6 µs 入口
     ├── status.py、replay.py            进度及旧版 7 帧复现检查
     ├── reduce_run.py、compare.py       逐帧复核和配对比较
+    ├── azimuth.py                     三维磁场变化的方位分解及精度检查
     ├── plots.py、archive.py            画图及原始数据核验
     ├── runs/
     │   ├── hill96_1600/               第二版初态重跑至 1.6 µs
@@ -33,8 +34,13 @@ simulation for scientific research/
     │   ├── replay.json                Hill 重跑和旧版的最大逐点差
     │   ├── history.csv、milestones.csv  时间曲线及关键时刻
     │   ├── field_lines.csv、slices.npz  双向追踪和纵截面
+    │   ├── azimuth.csv、circle.csv      各方位分量占比和中平面圆周磁场
     │   └── verification.json、archive.json  统计和校验清单
-    ├── fig/                           报告配图
+    ├── fig/
+    │   ├── equilibrium.png、mesh.png    压力、磁通和分离面网格
+    │   ├── evolution.png、slices.png    时间演化与三维场纵截面
+    │   ├── shape.png                  倾角、椭圆度与磁力线返回偏移
+    │   └── azimuth.png                四次起伏的幅度和随时间的变化
     ├── logs/                          启动和汇总日志
     └── tmp/                           中途检查，不作为最终数据
 ```
@@ -42,6 +48,18 @@ simulation for scientific research/
 ## 本机复核
 
 在 `simulation for scientific research` 根目录打开 PowerShell。本轮使用已验证的 Windows 三维双精度 CPU 版 PyWarpX，主时间步 1 ns，磁场子步 4 个，每 20 ns 输出 9 个网格量。Python 回调负责加载粒子、交错场和外部电流。单独执行 inputs 不会重现模拟。
+
+两次运行都使用 10 个 OpenMP 线程，未使用 MPI 或 GPU。程序横幅中 WarpX 版本显示为 Unknown，下面的版本号与构建号取自两次运行所用环境的 conda 软件包记录。Python 的 pywarpx 包元数据也给出 26.10。
+
+| 软件包 | 版本 | Windows 构建号 |
+|---|---|---|
+| warpx | 26.10 | `np2py311h4d75259_0` |
+| amrex | 26.10 | `nompi_dp_hd9c6cb1_100` |
+| pyamrex | 26.10 | `nompi_dp_py311hab1c4f4_100` |
+| python | 3.11.10 | `hce54a09_3_cpython` |
+| numpy | 2.4.6 | `py311h65cb7f3_0` |
+| scipy | 1.17.1 | `py311h9c22a71_1` |
+| matplotlib-base | 3.10.6 | `py311h43afe63_0` |
 
 ```powershell
 $py = 'F:/miniconda3/envs/warpx-env/python.exe'
@@ -68,6 +86,7 @@ git log --oneline --decorate -8
 # 已经有三维场时执行
 & $py v3/replay.py
 & $py v3/compare.py
+& $py v3/azimuth.py
 & $py v3/plots.py
 & $py v3/archive.py
 ```

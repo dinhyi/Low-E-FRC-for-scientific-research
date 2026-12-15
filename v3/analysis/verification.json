@@ -1,0 +1,10 @@
+{
+  "frames": 162,
+  "fields_per_frame": 9,
+  "latest_ns": 1600,
+  "tracking_frames": 20,
+  "max_divB_Tpm": 1.623590151211829e-12,
+  "max_particle_weight_drift": 9.658940314238862e-15,
+  "minimum_ni_m3": 1.576185274230396e+20,
+  "trace_changes_on_halving": 0
+}

@@ -135,6 +135,59 @@ def maps():
     save(fig,FIG/"slices.png","横轴 z（m），纵轴 x（m）。取中心两层平均，不做空间平滑。颜色超出色标时饱和。图中显示局部磁场变化，不能直接据此判断磁面是否闭合。")
 
 
+def shape_and_lines():
+    fig, axes = frame("05     形状与三维磁力线", "没有施加扰动时，形状和磁力线偏移了多少？",
+                      "上排取扣除背景后的密度二阶矩。下排从相同的 64 个位置出发，沿正反两个方向各追踪一圈，取偏移较大的一侧。")
+    history = read_rows(OUT/"history.csv")
+    traces = read_rows(OUT/"field_lines.csv")
+    panels = [
+        (history, "tilt_deg", "密度主轴与装置轴的夹角（°）"),
+        (history, "ellipse_pct", "横截面密度的椭圆度（%）"),
+        (traces, "median_mm", "返回位置与起点的距离 · 中位数（mm）"),
+        (traces, "p90_mm", "返回位置与起点的距离 · 第 90 百分位（mm）"),
+    ]
+    for ax, (data, key, title) in zip(axes, panels):
+        for case, label, color in CURVES:
+            rows = [row for row in data if row["case"] == case]
+            values = [float(row[key]) if row[key] else np.nan for row in rows]
+            ax.plot(column(rows, "time_ns")/1e3, values, color=color,
+                    marker="o" if data is traces else None, markersize=4, lw=1.8, label=label)
+        ax.set(xlim=(0, 1.6), ylim=(0, None), xlabel="时间（µs）")
+        ax.set_title(title, loc="left", pad=11)
+        ax.legend(loc="best", ncol=2, fontsize=10)
+    save(fig, FIG/"shape.png", "下排只统计两个方向都再次穿过中平面内侧的起点。能绕行一圈不等于回到原点，也不能据此确定长期约束。")
+
+
+def azimuth():
+    fig, axes = frame("06     方位分解", "末期的磁场变化沿圆周呈四次起伏",
+                      "上排比较各分量的幅度，均以初始磁场为参照。下排给出 1.60 µs 的方位分布。所有面板均采用 5 cm 高斯平滑。")
+    spectrum = read_rows(OUT/"azimuth.csv")
+    circle = read_rows(OUT/"circle.csv")
+    for offset, (case, label, color) in zip((-.19, .19), CURVES):
+        data = [row for row in spectrum
+                if row["case"] == case and row["nz"] == "96" and row["sigma_mm"] == "50"]
+        for ax, mode in zip(axes[:2], (0, 4)):
+            amplitude = column(data, "total_rms_pct")*np.sqrt(column(data, f"n{mode}_share_pct")/100)
+            ax.plot(np.r_[0, column(data, "time_ns")/1000], np.r_[0,amplitude],
+                    "o-", color=color, lw=1.9, markersize=4, label=label)
+            ax.set(xlim=(0,1.6), ylim=(0,3.95), xlabel="时间（µs）")
+        modes = np.arange(9)
+        share = [float(data[-1][f"n{k}_share_pct"]) for k in modes]
+        axes[2].bar(modes+offset, share, width=.37, color=color, label=label)
+        ring = [row for row in circle if row["case"] == case]
+        axes[3].plot(column(ring,"phi_deg"), column(ring,"delta_Bz_mT"), color=color,
+                     lw=1.9, label=label)
+    axes[2].set(xticks=modes, xlabel="方位模数 n", ylim=(0,93))
+    axes[3].set(xlim=(0,360), ylim=(-43,40), xticks=np.arange(0,361,45), xlabel="从 x 轴起算的方位角（°）")
+    axes[3].axhline(0, lw=.8, color=MUTED)
+    for ax, title in zip(axes, [
+            "轴对称分量 n = 0（%）", "每圈四次起伏的分量 n = 4（%）",
+            "各分量占磁场变化平方积分的比例（%）", "中平面半径 0.34 m 处的轴向磁场变化（mT）"]):
+        ax.set_title(title, loc="left", pad=11)
+        ax.legend(loc="upper left", ncol=2, fontsize=10)
+    save(fig, FIG/"azimuth.png", "前三图在半径 0.40 m 的球内对三个磁场分量积分。右下图只展示一条圆周。四次起伏的来源仍需用不同网格和粒子加载复核。")
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--initial",action="store_true")
@@ -144,3 +197,5 @@ if __name__=="__main__":
     if not args.initial:
         evolution()
         maps()
+        shape_and_lines()
+        azimuth()
