@@ -45,11 +45,12 @@ def response(trial):
     result = []
     for j,t in enumerate(ref.t):
         alignment = overlap(ref.b[j],db[j],ref.w) if t else None
-        result.append(dict(case=name,phase=trial.wave,time_ns=int(t),
+        result.append(dict(case=name,phase=trial.wave,input_pct=100*trial.amplitude,time_ns=int(t),
                     B4_ref_pct=bzero[j],B4_response_pct=ab[j],B4_even_pct=eb[j],
                     N4_ref_change_pct=nzero[j],N4_response_pct=an[j],N4_even_pct=en[j],
                     N4_gain=an[j]/an[0],B4_relative_to_input=ab[j]/an[0],
                     B4_even_over_response=eb[j]/ab[j] if ab[j]>0 else None,
+                    N4_even_over_response=en[j]/an[j] if an[j]>0 else None,
                     B4_alignment=alignment["cosine"] if t else None,
                     B4_pattern_overlap=alignment["overlap"] if t else None))
     return result,db,dn,ref.w
@@ -57,6 +58,7 @@ def response(trial):
 
 def compare():
     table,phases,fields = [],[],{}
+    scales = []
     for trial in response_tests().values():
         if trial.sign < 0:
             continue
@@ -68,21 +70,35 @@ def compare():
               "even/B",round(result[-1]["B4_even_over_response"],3))
         table.extend(result)
         name = result[0]["case"]
-        fields[name,trial.wave] = b,n,w
-    names = sorted({key[0] for key in fields})
-    for name in names:
-        if not all((name,q) in fields for q in ("sin","cos")):
+        fields[name,trial.wave,trial.amplitude] = b,n,w
+    for (name,wave,amp),(b,n,w) in fields.items():
+        if amp==.01 or (name,wave,.01) not in fields:
             continue
-        b1,n1,w = fields[name,"cos"]
-        b2,n2,_ = fields[name,"sin"]
+        ref_b,ref_n,_ = fields[name,wave,.01]
+        for j in range(1,len(b)):
+            fit_b = overlap(ref_b[j],b[j]*(.01/amp),w)
+            fit_n = overlap(ref_n[j],n[j]*(.01/amp),w)
+            scales.append(dict(case=name,phase=wave,input_pct=100*amp,time_ns=20*j,
+                B_normalized_difference_pct=fit_b["relative_difference_pct"],
+                B_overlap=fit_b["overlap"],B_angle_deg=fit_b["shift_deg"],
+                N_normalized_difference_pct=fit_n["relative_difference_pct"],
+                N_overlap=fit_n["overlap"],N_angle_deg=fit_n["shift_deg"]))
+    names = sorted({(key[0],key[2]) for key in fields})
+    for name,amp in names:
+        if not all((name,q,amp) in fields for q in ("sin","cos")):
+            continue
+        b1,n1,w = fields[name,"cos",amp]
+        b2,n2,_ = fields[name,"sin",amp]
         for j in range(1,len(b1)):
             pattern = overlap(b1[j],b2[j],w)
-            phases.append(dict(case=name,time_ns=j*20,**pattern,
+            phases.append(dict(case=name,input_pct=100*amp,time_ns=j*20,**pattern,
                            N4_shift_deg=overlap(n1[j],n2[j],w)["shift_deg"]))
     if table:
         write_csv(OUT/"response.csv",table)
     if phases:
         write_csv(OUT/"response_phases.csv",phases)
+    if scales:
+        write_csv(OUT/"response_scales.csv",scales)
 
 
 if __name__=="__main__":

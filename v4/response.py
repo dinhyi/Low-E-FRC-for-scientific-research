@@ -22,6 +22,13 @@ def response_tests():
                 for sign,label in ((1,"plus"),(-1,"minus")):
                     name = f"{p}{n}_{wave}_{label}"
                     cases[name] = Perturbation(name,p,"controlled_n4",cells=n,wave=wave,sign=sign)
+    # Scale the same 64³ density perturbation without changing its support or phase.
+    for amp,tag in ((.005,"half"),(.02,"double")):
+        for wave in ("sin","cos"):
+            for sign,label in ((1,"plus"),(-1,"minus")):
+                name = f"smooth64_{wave}_{tag}_{label}"
+                cases[name] = Perturbation(name,"smooth","controlled_n4",cells=64,wave=wave,
+                                           sign=sign,amplitude=amp)
     return cases
 
 

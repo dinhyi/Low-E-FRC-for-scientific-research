@@ -104,12 +104,12 @@ def response(n):
     fig,a = frame("09     主动施加微扰","给密度加上方向相反的四次起伏，观察两次演化的差别",
             f"平滑平衡   ·   {n}³    局部密度初始增减最多 1%。正负两次模拟的差取一半，可分离出随扰动反号的响应。另将起伏的方位转动 22.5°。")
     for wave,label,color in [("cos","余弦",TEAL),("sin","正弦",ORANGE)]:
-        data = [r for r in table if r["case"]==tag and r["phase"]==wave]
+        data = [r for r in table if r["case"]==tag and r["phase"]==wave and float(r["input_pct"])==1.]
         time = series(data,"time_ns")*.001
         for i,key in enumerate(("N4_gain","B4_response_pct","B4_even_over_response")):
             a[i].plot(time,series(data,key),label=label,color=color,lw=2)
     a[0].axhline(1,ls=":",lw=1,color=MUTED)
-    data = [r for r in phases if r["case"]==tag]
+    data = [r for r in phases if r["case"]==tag and float(r["input_pct"])==1.]
     a[3].plot(series(data,"time_ns")*.001,series(data,"overlap"),color=INK,lw=2)
     for i,label in enumerate(["密度响应相对初始幅度的倍数","磁场响应占初始磁场的百分比（%）",
                             "两次平均值偏离无扰动组的幅度 / 磁场响应幅度","两种起伏方向的磁场响应相似度（允许转动）"]):
