@@ -34,6 +34,7 @@ simulation for scientific research/
     ├── interpolation.py           独立重建方位分量，改变插值和采样角
     ├── evolution.py               分时段计算相对增速和空间分布变化
     ├── natural_modes.py           顺带记录无外加扰动时的倾角与密度二阶矩
+    ├── moving_axis.py             让分解轴随等离子体质心和主轴移动
     ├── plots4.py、control_plots.py 分析图重绘
     ├── sections.py                保留各次起伏的横截面和整圈曲线
     ├── runs/<算例名>/             每组输入、运行版本、日志、三维场
@@ -50,6 +51,8 @@ simulation for scientific research/
     │   ├── seed_statistics.csv    三个种子的幅度和复数分量差异
     │   ├── response*.csv          相反符号的微扰解与方位差
     │   ├── natural_moments.csv    倾角和密度矩的自然变化
+    │   ├── moving_axis.csv        固定轴与跟随密度主轴两种测量的差异
+    │   ├── position_check.csv     位置变化与电荷、速度、权重的逐格复核
     │   ├── time_windows.csv       每一时间段的相对增速与空间分布
     │   ├── refine_induction.csv   不同格距的初始变化率
     │   ├── interpolation.csv      对真实场改变取样起点及插值阶数
@@ -102,6 +105,7 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/interpolation.py
 & $py v4/evolution.py
 & $py v4/natural_modes.py
+& $py v4/moving_axis.py
 & $py v4/sections.py --profile smooth --n 64
 & $py v4/plots4.py --figures initial direction64
 & $py v4/status.py
