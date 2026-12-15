@@ -140,7 +140,7 @@ def direction(n):
     upper = 1.13*max(ax.get_ylim()[1] for ax in a)
     for ax in a:
         ax.set_ylim(0,upper)
-    save(fig,f"direction{n}","每组在自身的物理轴周围分解三个磁场分量。此处同时改变了物理轴相对网格和周期边界的方向，尚需区分两者。")
+    save(fig,f"direction{n}","每组在自身的物理轴周围分解三个磁场分量。此处同时改变了物理轴相对网格和周期边界的方向。边界距离的影响见 25 mm 格距下的独立对照。")
 
 
 if __name__=="__main__":
