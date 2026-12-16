@@ -1,4 +1,7 @@
-# 静态纯氢 FRC 的三维 WarpX 基准模型
+# Low-E-FRC-for-scientific-research
+Low E FRC for scientific research, used as simulation flatform
+
+**静态纯氢 FRC 的三维 WarpX 基准模型**
 
 **当前版本为 v4.0.0。** 日常试验从 [低拉长比 FRC 实验平台](v4/PLATFORM.md) 开始。Hill 80³ 用于快速比较，Hill 112³ 用于检查较小的背景变化。两套基准的初始拉长比均为 1，已有结果可直接复用。完整分析见 [四次方位扰动的来源](v4/REPORT.md)、[实际算例清单](v4/RUNS.md) 和 [文件结构与复核方法](v4/README.md)。
 
