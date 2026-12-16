@@ -1,6 +1,7 @@
 """Locate late field peaks in saved Hill snapshots. Run from the project root."""
 import argparse
 import csv
+import json
 from pathlib import Path
 import sys
 
@@ -15,7 +16,11 @@ def measure(folder, step, model):
     path = folder / "fields" / f"step{step:06d}"
     fields = ("Ex", "Ey", "Ez", "Bx", "By", "Bz", "rho", "T_proton")
     index, t, xyz, data = read_plot(path, fields)
-    if index != step or abs(t - step * 1.e-9) > 1.e-16:
+    # Historical V4 outputs without run metadata were taken at 1 ns.
+    metadata = folder / "parameters.json"
+    cfg = json.loads(metadata.read_text()) if metadata.is_file() else {}
+    dt = cfg.get("dt_s", 1.e-9)
+    if dt not in (5.e-10, 1.e-9) or index != step or not np.isfinite(t) or abs(t - step * dt) > 1.e-16:
         raise ValueError(f"Unexpected step or physical time in {path}")
     x, y, z = np.ix_(*xyz)
     radius = np.sqrt(x*x + y*y + z*z)
@@ -23,7 +28,8 @@ def measure(folder, step, model):
     ni = data["rho"] / Q
     dx = xyz[0][1] - xyz[0][0]
     inside = ni[sphere]
-    row = dict(time_ns=step, cells=len(xyz[0]), sphere_ions=inside.sum()*dx**3,
+    ns = step * (dt * 1.e9)
+    row = dict(time_ns=int(ns) if ns.is_integer() else ns, cells=len(xyz[0]), sphere_ions=inside.sum()*dx**3,
                sphere_Ti_eV=np.average(data["T_proton"][sphere], weights=inside),
                sphere_peak_ni_m3=inside.max(), min_ni_m3=ni.min(),
                below_floor_cells=np.count_nonzero(ni < .5*model.bg))

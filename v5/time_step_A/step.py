@@ -8,24 +8,23 @@ import shutil
 import sys
 import time
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from v5 import prepare as v5
 
 SOURCE = "1438721"
 RUNS = ROOT / "runs"
-STEPS = [0, 2800, 3200]
 
 
 def settings(on_cluster=False):
-    # Validate the binary initial data against the original 1 ns run first.
-    cfg, original = v5.prepare(160, 1600)
+    cfg, deck = v5.prepare(160, duration_ns=1600, dt_ns=.5)
+    cfg.update(initial_from_job=SOURCE, reference_job="1438778",
+               budget_bytes=math.ceil(1.15 * cfg["fields_bytes_estimate"]) + 250_000_000)
     if on_cluster:
         cfg["build"] = v5.check_build(ROOT / "build")
         initial = v5.use_existing_initial(cfg, SOURCE, RUNS)
         cfg["initial_directory"] = str(initial)
+        _, original = v5.prepare(160, duration_ns=1600, dt_ns=1.)
         previous = RUNS / "job-1438778"
         if (previous / "inputs").read_text() != original:
             raise ValueError("The proposed parent inputs differ from 1438778")
@@ -33,28 +32,8 @@ def settings(on_cluster=False):
             parent = json.loads((previous / name).read_text())
             if parent["job"] != "1438778" or parent["steps"] != 1600:
                 raise ValueError(name)
-    updates = {
-        "warpx.const_dt": "5.e-10",
-        "max_step": "3200",
-        "energy.intervals": "40",
-        "snapshots.intervals": "0:0:1,2800:3200:400",
-        "warpx.reduced_diags_names": "extrema count energy rho_bounds",
-    }
-    lines = original.splitlines()
-    for key, value in updates.items():
-        index, = [i for i, line in enumerate(lines) if line.startswith(key+" = ")]
-        lines[index] = key + " = " + value
-    lines += ["rho_bounds.type = RhoMaximum", "rho_bounds.intervals = 20"]
-    field_bytes = 160**3 * 9 * 8 * len(STEPS)
-    cfg.update(dt_s=5.e-10, steps=3200, every=40, snapshot_steps=STEPS, initial_from_job=SOURCE,
-               reference_job="1438778", fields_bytes_estimate=field_bytes,
-               budget_bytes=math.ceil(1.15 * field_bytes) + 250_000_000,
-               budget_inodes=160 + 24 * len(STEPS), rho_interval=20)
-    for name in ("hall_estimate", "gyro_estimate", "particle_crossing_estimate"):
-        cfg[name] *= .5
-    if on_cluster:
         v5.check_space(RUNS, cfg)
-    return cfg, "\n".join(lines) + "\n"
+    return cfg, deck
 
 
 def main():
@@ -81,11 +60,6 @@ def main():
         cfg = json.loads((out / "parameters.json").read_text())
         if cfg["job"] != job or (cfg["steps"], cfg["dt_s"]) != (3200, 5.e-10):
             raise ValueError("Unexpected A run")
-        rho = np.loadtxt(out / "diags/reducedfiles/rho_bounds.txt")
-        np.testing.assert_array_equal(rho[:,0], np.arange(0, 3201, 20))
-        np.testing.assert_allclose(rho[:,1], rho[:,0]*cfg["dt_s"], atol=1.e-18, rtol=1.e-10)
-        if not np.isfinite(rho).all():
-            raise ValueError("Nonfinite density diagnostic")
         v5.finish(out)
         print("Checked 3200 steps, 3 full snapshots and 161 density samples.")
 

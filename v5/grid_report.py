@@ -8,6 +8,7 @@ import numpy as np
 
 from verify import v4
 from data import cube
+from v5.prepare import prepare
 
 
 def measure(trial, times, source):
@@ -45,30 +46,51 @@ def measure(trial, times, source):
         yield row
 
 
-def report(folder):
-    cfg = v4.read(folder / "parameters.json")
-    if cfg["cells"] != 160 or cfg["dt_s"] != 1.e-9 or cfg["substeps"] != 8:
-        raise ValueError("Expected the fixed 160³ case")
-    times = cfg["snapshot_steps"]
-    trial = replace(v4.TRIAL, name="hill160", cells=160, sub=8, duration_ns=cfg["steps"])
+def sampling(cfg):
+    """Check the recorded run and convert WarpX step indices to physical ns."""
+    dt_ns = cfg["dt_s"] * 1.e9
+    expected, _ = prepare(cfg["cells"], cfg["steps"], dt_ns)
+    if (cfg["cells"] != 160 or cfg["substeps"] != expected["substeps"]
+            or cfg["snapshot_steps"] != expected["snapshot_steps"]):
+        raise ValueError("Unexpected 160³ run or snapshot schedule")
+    times = [int(step * dt_ns) for step in cfg["snapshot_steps"]]
+    trial = replace(v4.TRIAL, name="hill160", cells=160, sub=8, dt_ns=dt_ns,
+                    duration_ns=times[-1])
+    return trial, times
+
+
+def write_comparison(out, cfg, times, measurements):
+    """Compare either new field measurements or previously archived grid.csv rows."""
     with (Path(__file__).parent / "reference112.csv").open(encoding="utf-8") as f:
         reference = {int(line["time_ns"]): line for line in csv.DictReader(f)}
     rows = []
-    for row in measure(trial, times, folder):
-        ns = row["time_ns"]
+    for row in measurements:
+        ns = int(row["time_ns"])
+        if row.keys() != reference[ns].keys():
+            raise ValueError(f"Unexpected grid diagnostics at {ns} ns")
         record = dict(time_ns=ns)
         for key, value in row.items():
             if key != "time_ns":
                 ref = float(reference[ns][key])
+                value = float(value)
+                if not np.isfinite(value):
+                    raise ValueError(f"Invalid {key} at {ns} ns")
                 record[key] = value
                 record["v4_" + key] = ref
                 record["delta_" + key] = value - ref
         rows.append(record)
-    out = folder / "results"
+    if [row["time_ns"] for row in rows] != times:
+        raise ValueError("Missing or misordered measurements")
     out.mkdir(exist_ok=True)
     v4.write_csv(out / "grid_comparison.csv", rows)
     v4.write_report(out / "grid_summary.json", dict(cells=160, steps=cfg["steps"],
-                    reference="Windows v4/hill112", times_ns=times, last=rows[-1]))
+                    dt_s=cfg["dt_s"], reference="Windows v4/hill112", times_ns=times, last=rows[-1]))
+
+
+def report(folder):
+    cfg = v4.read(folder / "parameters.json")
+    trial, times = sampling(cfg)
+    write_comparison(folder / "results", cfg, times, measure(trial, times, folder))
 
 
 if __name__ == "__main__":
