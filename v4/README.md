@@ -1,4 +1,6 @@
-# 第四轮　FRC 中每圈四次的磁场扰动
+# 第四轮　低拉长比 FRC 的静态基准和四次方位扰动
+
+**日常使用请先读 [实验平台使用说明](PLATFORM.md)。** 无扰动基准已保存。直接打开[四套基准的结果](analysis/baselines.csv)或查看[基准图](fig/hill112.png)，即可选用已有数据。下方的整批复核方式仅供复现本轮结果。
 
 [研究报告](REPORT.md)　·　[算例目录](RUNS.md)　·　[试验设计](PLAN.md)　·　[起步误差](ORIGIN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)
 
@@ -12,6 +14,8 @@ simulation for scientific research/
 ├── v3/                           无扰动平衡的两组 96³ 基准
 └── v4/
     ├── README.md、PLAN.md         目录、试验设计和复核步骤
+    ├── PLATFORM.md                日常选型、计算成本与可复用的无扰动对照
+    ├── baseline.py、baseline_plot.py 读取基准与绘制 Hill 112³ 的概览
     ├── REPORT.md                  结果、证据与解释范围
     ├── RUNS.md、register.py       实际运行过的算例、对应文件与版本
     ├── ORIGIN.md                  起步时的离散误差与验证
@@ -45,6 +49,8 @@ simulation for scientific research/
     │   ├── cubes/                 其他时刻的三维磁场与电荷密度
     │   └── complete.json          原始输出核验与 SHA-256 记录
     ├── analysis/
+    │   ├── baselines.csv          四套基准的三维磁力线、磁通、形状和耗时
+    │   ├── audit.json             原始数据校验记录及实际运行参数
     │   ├── replay.json            对照第三版两组已有的三维结果
     │   ├── induction.csv、.npz    初始磁场变化率和空间分量
     │   ├── first_steps.csv、.json 十组短时试验
@@ -83,7 +89,17 @@ $env:OMP_WAIT_POLICY = 'PASSIVE'
 $env:OMP_DYNAMIC = 'FALSE'
 ```
 
-## 复核与重算
+## 日常查看和整批复现
+
+以下两个命令读取保存的结果，不运行 WarpX。
+
+~~~powershell
+& $py v4/baseline.py hill80
+& $py v4/baseline.py hill112
+~~~
+
+<details>
+<summary>完整复核步骤。含会重新运行短时模拟的命令，日常试验可以跳过。</summary>
 
 ```powershell
 # 纯静态检查
@@ -117,8 +133,10 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/sections.py --profile smooth --n 64
 & $py v4/sections.py --profile smooth --n 80
 & $py v4/sections.py --profile hill --n 64
-& $py v4/plots4.py --figures initial grid refine direction64 direction80 direction96
-& $py v4/control_plots.py summary time seeds particles loading boundary_smooth response64 response80 response64_body response80_body scales compare_axes
+& $py v4/baseline.py hill112 --refresh
+& $py v4/baseline_plot.py
+& $py v4/plots4.py --figures initial grid refine direction64 direction80
+& $py v4/control_plots.py summary time seeds loading boundary_smooth response64
 & $py v4/status.py
 & $py v4/audit4.py --deep --strict
 & $py v4/register.py
@@ -141,6 +159,8 @@ foreach ($entry in $runs) {
 
 每个算例都按 20 ns 间隔输出全部 9 个网格量。程序核验全时序后，保留 5 个时刻的原始全域文件。另外 76 帧只保留中心立方体的 Bx、By、Bz、rho，按原有双精度和网格位置存储，不做插值。立方体半宽至少为 0.60 m 加一个插值余量，覆盖半径 0.40 m 球内的 5 cm 高斯平滑及其四倍标准差范围。每帧重新读取后与原始三维数据逐点比较。第三版两套基准仍保留完整的 81 帧。大文件保存在本机，Git 只保存代码、图表、方位分量、报告及校验记录。
 
+</details>
+
 ## 如何读指标
 
 - history.csv 的 B4_pct 为磁场相对于第 0 帧变化的第四个方位分量，以本组初始磁场的二范数为分母。B4_absolute_pct 为该时刻磁场本身的第四分量。B4_share_pct 表示该分量在所有磁场变化平方积分中的比例。三者分母和含义有区别。
@@ -152,6 +172,5 @@ foreach ($entry in $runs) {
 - interpolation.csv 使用独立坐标构造，比较方位起点移动半个采样间距以及改用三次样条插值的影响。section_*.csv 中的轴向磁场值均已扣除初始磁场及差场在同圆周上的平均值。
 - natural_moments.csv 存储无外加扰动网格组、种子组在半径 0.44 m 球内扣除背景后的密度矩。先扣除质心位移。若 C 是密度加权的空间协方差，椭圆度指标为 |Cxx − Cyy + 2i Cxy| / (Cxx + Cyy)，表中 n2_abs 为无量纲值，history.csv 中 ellipse_pct 为其百分数。倾角取最小主轴与初始轴的夹角。同时保存轴向反对称的一次分量和二次分量的实部、虚部。角度不能单独证明旋转模。
 - response.csv 比较同一角向分布、符号相反的两次扰动。磁场和密度都使用复数场先相减再求范数。N4_gain 是两次密度场差值的第四分量相对于其初始值的倍数。B4_response_pct 是正负磁场之差的一半相对于无扰动组初始磁场的百分比。B4_even_over_response 分子是两次平均磁场与无扰动组的差，分母是正负磁场差的一半，两者均取第四分量范数。response_phases.csv 比较余弦和正弦两种输入。response_scales.csv 用 1% 试验作参照，比较除以输入幅度后的响应。
-- response_grids.csv 先把两档网格的正负差各除以实际测得的初始密度扰动范数，再用 64³ 为基准，比较 80³ 的完整复数响应，保留相对相位。初始时刻两组磁场变化均为零，因此该行没有磁场比值。
-- response_axes.csv 使用同一归一化方法，对照平衡轴沿网格轴和沿体对角线时的正负响应。两组各自在自己的物理坐标系中，以相同角度、半径和轴向坐标取样。
+- 本轮正式的正负扰动比较只使用平滑 64³ 的已有结果。带不同网格、体对角线的主动微扰及其他备选设置仅做过设计、静态检查或短时加载验证，见 [试验设计与范围](PLAN.md)。
 - audit4.py 的 --deep 逐文件核对 SHA-256。--strict 同时核对实际计算清单和 Git 已登记的原始数据回执。两者一起运行还会复核第三版原始场。计算期间可以不带这两个选项，只登记已经完整测量的算例。
