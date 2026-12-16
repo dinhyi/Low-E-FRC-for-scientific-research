@@ -46,20 +46,14 @@ def time_steps(directory,t):
 
 
 def required_names():
-    """The two v3 references and the actual v4 matrix, excluding unused presets."""
+    """Only executed baselines and comparisons. Optional designs are outside this release."""
     main = {p+tail for p in ("smooth","hill") for tail in (
-        "96_1600","64","80","112","_half","_half_2","_seed53","_seed101",
-        "_paired","_jitter","_spread","64_body","64_same_particles")}
-    extra = {"smooth80_body","smooth64_wide","smooth64_body_wide"}
-    probes = {"smooth"+n+"_"+phase+size+"_"+sign
-              for n,size in (("64",""),("80",""),("64","_half"),("64","_double"))
-              for phase in ("sin","cos") for sign in ("plus","minus")}
-    repeats = {p+s for p in ("hill","smooth") for s in ("_threads8","_jitter2")}
-    axes = {"smooth96_body","hill80_body"}
-    body = {f"smooth{n}_body_{phase}_{sign}" for n in (64,80)
-            for phase in ("cos","sin") for sign in ("plus","minus")}
-    matrix = main | extra | probes | repeats | axes | body
-    if len(matrix)!=59 or not matrix.issubset(plan()):
+        "96_1600","64","80","112","_half","_seed53","_seed101","_paired","_jitter","64_body")}
+    extra = {"smooth_half_2","smooth80_body","smooth64_wide","smooth64_body_wide"}
+    probes = {f"smooth64_{phase}_{sign}" for phase in ("sin","cos","sin_half")
+              for sign in ("plus","minus")}
+    matrix = main | extra | probes
+    if len(matrix)!=30 or not matrix.issubset(plan()):
         raise AssertionError("Inconsistent production and diagnostic plans")
     return matrix
 

@@ -8,7 +8,7 @@ from plots4 import frame,save,TEAL,ORANGE,BLUE,MUTED,INK,PROFILES,GRID,heading,p
 SPECS = {
     "time":(
         "04     时间步长","把离子步长和磁场子步分开检查",
-        "上排比较 n = 4 的磁场变化。下排放大相对于原时间步长的差值，正值表示比原来更强。图例依次给出主步长和单个磁子步。",
+        "上排比较磁场的第四分量，下排放大相对原设置的差值。图例依次给出主步长和单个磁子步。仅平滑组单独改变主步长。",
         [("96_1600","1 / 0.25 ns",INK,"-"),("_half_2","0.5 / 0.25 ns",ORANGE,"--"),("_half","0.5 / 0.125 ns",TEAL,":")],
         "每组均为 96³，初始粒子和网格保持不变。差值以百分点表示。磁子步长度来自运行日志中每个主步实际完成的子步数。"),
     "seeds":(
@@ -18,10 +18,8 @@ SPECS = {
         "同一位置、权重和加载方法，改变速度抽样的随机种子。下排纵轴已放大。初期信号较弱，相似度容易波动。重复出现的扰动也可能来自离散误差。"),
     "loading":(
         "06     粒子加载","位置和速度分别改变后，磁场和密度怎样变化？",
-        "两次随机改变格内位置，并与规则放宽间距作比较。橙线取消速度二阶矩和尾部校正。各组初始电荷密度、磁场和电场一致。",
-        [("96_1600","原加载",INK,"-"),("_jitter","随机位置 1",BLUE,"--"),
-         ("_jitter2","随机位置 2","#7552a2",(0,(4,1,1,1))),
-         ("_spread","规则加宽",TEAL,"-."),("_paired","速度只配对",ORANGE,":")],
+        "蓝线随机改变格内粒子位置和间距，橙线取消速度二阶矩和尾部校正。各组初始电荷密度、磁场和电场一致。",
+        [("96_1600","原加载",INK,"-"),("_jitter","随机位置",BLUE,"--"),("_paired","速度只配对",ORANGE,":")],
         "上、下排分别按初始磁场和密度归一化。改变位置后重新计算粒子权重，所以加权校正后的实际速度与原组略有差异。"),
     "particles":(
         "07     粒子总数","固定粒子位置和速度后再比较网格",
@@ -40,14 +38,11 @@ def summary():
     """Use the same reference for all rows to make sign and magnitude comparable."""
     controls = [
         ("112","网格从 96³ 加密到 112³"),
-        ("_half_2","只把主步长减半"),
         ("_half","主步和磁场子步同时减半"),
         ("_seed53","速度抽样换为种子 53"),
         ("_seed101","速度抽样换为种子 101"),
         ("_paired","保留速度配对，取消矩校正"),
-        ("_spread","规则放宽格内间距"),
-        ("_jitter","随机放宽格内间距"),
-        ("_jitter2","再次随机放宽格内间距"),
+        ("_jitter","改变格内粒子位置和间距"),
     ]
     data = {r["case"]:float(r["B4_end_pct"]) for r in rows(OUT/"comparison.csv")}
     effects = {p: [100*(data[p+tag]/data[p+"96_1600"]-1) for tag,label in controls]
@@ -69,7 +64,7 @@ def summary():
         ax.spines["left"].set_visible(False)
         ax.set_axisbelow(True)
         ax.grid(axis="x",color=GRID,lw=.7,ls=":")
-        for row in (.5,2.5,4.5):
+        for row in (.5,1.5,3.5):
             ax.axhline(row,color=GRID,lw=.85)
         ax.axvline(0,lw=1.05,color=MUTED)
         for k,value in enumerate(effects[p]):
@@ -83,9 +78,10 @@ def summary():
 
 
 def control(key):
-    section,title,subtitle,spec,note = SPECS[key]
+    section,title,subtitle,options,note = SPECS[key]
     fig,a = frame(section,title,subtitle)
     for j,(p,label,_) in enumerate(PROFILES):
+        spec = [entry for entry in options if not (p=="hill" and entry[0]=="_half_2")]
         histories = [rows(OUT/(p+suffix)/"history.csv") for suffix,*_ in spec]
         time = series(histories[0],"time_ns")*.001
         for i,((suffix,legend,color,ls),table) in enumerate(zip(spec,histories)):
@@ -97,7 +93,7 @@ def control(key):
             elif key!="seeds":
                 a[2+j].plot(time,series(table,"N4_pct"),ls=ls,color=color,lw=2)
         label_axis(a[j],label+" · n = 4 磁场变化（%）")
-        columns = {"particles":1,"loading":2}.get(key,3)
+        columns = {"particles":1}.get(key,3)
         a[j].legend(ncol=columns,loc="upper left",fontsize=9.5,columnspacing=1.1)
         if key=="seeds":
             from effects import load,plan,overlap,combinations
