@@ -1,5 +1,7 @@
 # 低拉长比 FRC 实验平台如何使用
 
+[共用物理参数](../README.md#共用物理参数) · [V4 参数与改动](PARAMETERS.md) · [逐组参数表](parameters.csv)
+
 [实验记录](RUNS.md)　·　[第四版的完整分析](REPORT.md)　·　[初始物理模型](../v3/MODEL.md)　·　[文件目录](README.md)
 
 **设计新试验先用 Hill 80³。需要较小的背景扰动时用 Hill 112³。** 这两套平衡的物理尺寸、密度和温度相同，均已从 0 计算到 1.60 µs。在本机 10 个 CPU 线程下，80³ 用时约为 112³ 的 36%。已有的无扰动结果可以直接读取，查看结果不需要再跑 WarpX。
@@ -56,4 +58,4 @@ $py = 'F:/miniconda3/envs/warpx-env/python.exe'
 & $py v4/baseline.py hill112
 ~~~
 
-[112³ 实际输入](runs/hill112/inputs)和[参数记录](runs/hill112/parameters.json)保存在本机。载入初始场、外部补偿电流和宏粒子需要使用本工程的 WarpX 回调。单独运行 inputs 不能重现实验。
+在 GitHub 上可以查看 [Hill 112³ 的初态和运行设置](analysis/audit.json#L1075-L1115)与 [Hill 80³ 的对应记录](analysis/audit.json#L984-L1024)。本机在 `v4/runs/hill112/` 和 `v4/runs/hill80/` 下分别保留 `inputs` 和 `parameters.json`。载入初始场、外部补偿电流和宏粒子需要使用本工程的 WarpX 回调。单独运行 `inputs` 不能重现实验。

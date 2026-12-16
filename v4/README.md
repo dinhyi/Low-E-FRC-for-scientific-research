@@ -1,5 +1,7 @@
 # 第四轮　低拉长比 FRC 的静态基准和四次方位扰动
 
+[共用物理参数](../README.md#共用物理参数) · [V4 参数与改动](PARAMETERS.md) · [28 组新增计算的参数表](parameters.csv) · [V3 两组参照](../v3/parameters.csv)
+
 **日常使用请先读 [实验平台使用说明](PLATFORM.md)。** 无扰动基准已保存。直接打开[四套基准的结果](analysis/baselines.csv)或查看[基准图](fig/hill112.png)，即可选用已有数据。下方的整批复核方式仅供复现本轮结果。
 
 [研究报告](REPORT.md)　·　[算例目录](RUNS.md)　·　[试验设计](PLAN.md)　·　[起步误差](ORIGIN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)

@@ -1,5 +1,7 @@
 # 静态 FRC 研究第二轮　版本与运行说明
 
+[共用物理参数](../README.md#共用物理参数) · [V2 参数与改动](PARAMETERS.md) · [9 组新增计算的参数表](parameters.csv)
+
 [本轮结论](REPORT.md)　·　[第一轮结论](../v1/study/REPORT.md)　·　[逐例参数和源代码版本](analysis/cases.csv)　·　[逐帧数据](analysis/history.csv)
 
 ## 版本和路径

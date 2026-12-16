@@ -1,5 +1,7 @@
 # 第三轮　静态 FRC 实验平台
 
+[共用物理参数](../README.md#共用物理参数) · [V3 参数与改动](PARAMETERS.md) · [两组 96³ 参数表](parameters.csv)
+
 [研究报告](REPORT.md)　·　[平衡方程与边界](MODEL.md)　·　[场数据核验](analysis/verification.json)　·　[上一轮](../v2/REPORT.md)
 
 本轮将连续平衡求解、三维加载、时间推进、结果复核分开。代码在工程根目录的同一个 Git 仓库里，沿用第一、二版的通用函数。运行版本可以通过 `git show 0af14b1:v3/evolve.py` 等命令查看。三维场和较大日志都保留在本机，Git 只保存程序、表格、图、报告及校验清单。

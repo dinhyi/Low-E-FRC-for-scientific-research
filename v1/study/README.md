@@ -1,5 +1,7 @@
 # 静态 FRC 研究版运行说明
 
+[共用物理参数](../../README.md#共用物理参数) · [V1 参数与改动](../PARAMETERS.md) · [逐组参数表](../parameters.csv)
+
 先读 [研究结果](REPORT.md)。本目录保存研究版结果，上一级目录保留原有输入和报告。所有命令在本文件的上一级目录 `simulation for scientific research/v1` 执行。
 
 ## 目录与入口

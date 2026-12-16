@@ -1,4 +1,4 @@
-# V4 的参数与改动
+# V4 · 静态基准与四次方位扰动的来源
 
 [共用物理参数](../README.md#共用物理参数) · [本版 28 组参数表](parameters.csv) · [V3 的两组参照](../v3/parameters.csv) · [完整报告](REPORT.md)
 
