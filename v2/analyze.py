@@ -9,7 +9,7 @@ import subprocess
 import numpy as np
 from scipy.ndimage import gaussian_filter
 
-from cases import BASE, RUNS, plan
+from cases import BASE, V1, RUNS, plan
 from check_velocity import OUT, write
 from hill import Hill, Q
 from plotfile import read_plot
@@ -17,7 +17,7 @@ from plotfile import read_plot
 # The second revision adds the 128-particle control, the third streams the 96^3 load.
 REVISIONS = ("7fe9ed2", "3625abf", "3e75433")
 VARIABLES = "rho Bx By Bz Ex Ey Ez T_proton divB".split()
-OLD = BASE / "study" / "runs"
+OLD = V1 / "study" / "runs"
 
 
 @lru_cache(maxsize=None)
@@ -27,7 +27,11 @@ def file_digest(rev, filename):
 
 
 def identify(cfg):
-    for rev in REVISIONS:
+    revisions = REVISIONS
+    if "v1/hill.py" in cfg["sources"]:
+        # Only the reorganized tree has these versioned paths.
+        revisions = (subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=BASE, text=True).strip(),)
+    for rev in revisions:
         if all(file_digest(rev, p) == h for p, h in cfg["sources"].items()):
             return rev
     raise ValueError("Cannot match all source files to an archived revision")
@@ -58,9 +62,9 @@ def read_case(path):
     else:
         method, rev = "paired", "v1.0.0"
         if file_digest(rev, "study/analysis/manifest.csv") != hashlib.sha256(
-                (BASE/"study"/"analysis"/"manifest.csv").read_bytes()).hexdigest():
+                (V1/"study"/"analysis"/"manifest.csv").read_bytes()).hexdigest():
             raise ValueError("The v1 study manifest differs from the tagged version")
-        with (BASE/"study"/"analysis"/"manifest.csv").open(newline="") as src:
+        with (V1/"study"/"analysis"/"manifest.csv").open(newline="") as src:
             known = {r["name"]:r["inputs_sha256"] for r in csv.DictReader(src)}
         if known[name] != expected:
             raise ValueError(name+": changed reference")

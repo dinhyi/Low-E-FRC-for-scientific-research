@@ -7,10 +7,11 @@
 ```text
 simulation for scientific research/
 ├── README.md                         总入口
-├── hill.py、prepare.py、experiment.py  解析参照和 WarpX 公共设置
-├── balance_scan.py、lattice.py         原有交错网格算子和场写入
-├── plotfile.py、diagnose.py、trace.py  三维场读取、形状和磁力线
-├── study/                            v1.0.0
+├── v1/
+│   ├── hill.py、prepare.py、experiment.py  解析参照和 WarpX 公共设置
+│   ├── balance_scan.py、lattice.py         原有交错网格算子和场写入
+│   ├── plotfile.py、diagnose.py、trace.py  三维场读取、形状和磁力线
+│   └── study/                            第一轮正式算例及分析
 ├── v2/                               v2.0.0，含原 120 ns 参照
 └── v3/
     ├── README.md、MODEL.md、REPORT.md  运行、模型和结果
@@ -95,7 +96,7 @@ git log --oneline --decorate -8
 
 ## 重新计算和版本约定
 
-- 本版已经保留了正式输出。启动器遇到同名目录会拒绝覆盖。需要复算时用独立的工作目录及空的 `v3/runs/`。保留完整 Git 历史及原 `v2/runs/grid96_p64_s17_matched/` 的 inputs、parameters.json 和 loading.json。要做逐帧复现检查还需要原 fields 目录。
-- 启动基准的命令为 `& $py v3/reference.py`。第二版没有粒子重启数据，所以重新从第 0 步出发。基准严格核对第二版源码散列及实际输入，只改总步数。输入中的旧版注释为保持字节一致而保留。
+- 本版已经保留了正式输出。旧数据仍按 `0af14b1` 中的原路径核验。改用 `v1/` 路径后，新算例首次登记时会核对并保存当时的 Git 提交号，以后按该提交号复核。启动器遇到同名目录会拒绝覆盖。需要复算时用独立的工作目录及空的 `v3/runs/`。保留完整 Git 历史及原 `v2/runs/grid96_p64_s17_matched/` 的 inputs、parameters.json 和 loading.json。要做逐帧复现检查还需要原 fields 目录。
+- 启动基准的命令为 `& $py v3/reference.py`。第二版没有粒子重启数据，所以重新从第 0 步出发。基准核对第二版源码散列及实际输入，只改总步数。目录调整涉及的脚本由 [路径变更校验程序](../v2/source_paths.py) 逐一核对调整前后的 SHA-256，原始记录保留不变。输入中的旧版注释为保持字节一致而保留。
 - 平滑组使用 `& $py v3/evolve.py`。它读基准输入和参数以保持设置一致。两组各写自己的目录，不相互读取运行时的粒子或场。平滑组使用的压力函数、磁场和真空调形参数见 `parameters.json` 中的 model。正反配对与速度校正沿用 v2/velocity.py。
 - 进行独立试验时应给新版本分配独立目录、参数和对照名。仅在改变单个受控因素时才能单独归因。本轮两个模型的压力函数、真空调形场、磁通及斜向轮廓均有差异。版本标签记录程序和报告，无法从 Git 单独恢复未纳入版本库的原始场。

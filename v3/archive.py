@@ -15,9 +15,17 @@ def read(p):
     return json.loads(p.read_text(encoding="utf8"))
 
 
-def revision_file(name):
-    content = subprocess.check_output(["git","show",f"{REVISION}:{name}"],cwd=ROOT)
+def revision_file(name, revision=REVISION):
+    content = subprocess.check_output(["git","show",f"{revision}:{name}"],cwd=ROOT)
     return hashlib.sha256(content).hexdigest()
+
+
+def solver_revision(name, sources):
+    if "v1/hill.py" not in sources:
+        return REVISION
+    if RECEIPT.exists():
+        return read(RECEIPT)[name]["solver_revision"]
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
 
 def make_row(name):
@@ -28,8 +36,9 @@ def make_row(name):
     sources = dict(cfg["sources"])
     if "driver_sha256" in cfg:
         sources["v3/reference.py"] = cfg["driver_sha256"]
+    revision = solver_revision(name, sources)
     for filename,expected in sources.items():
-        if revision_file(filename)!=expected:
+        if revision_file(filename, revision)!=expected:
             raise ValueError(f"Source hash differs from run: {filename}")
     files = sorted(p for p in path.rglob("*") if p.is_file())
     digest = hashlib.sha256()
@@ -40,7 +49,7 @@ def make_row(name):
         digest.update(p.relative_to(path).as_posix().encode("utf8")+b"\0"+content.digest())
         size += p.stat().st_size
     return dict(directory=path.relative_to(ROOT).as_posix(),files=len(files),bytes=size,
-                solver_revision=REVISION,sha256=digest.hexdigest(),parameters=cfg,
+                solver_revision=revision,sha256=digest.hexdigest(),parameters=cfg,
                 loader=read(path/"loading.json"),results=read(path/"checks.json"),
                 elapsed_s=read(path/"execution.json")["seconds"])
 

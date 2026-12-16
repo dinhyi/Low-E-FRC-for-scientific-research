@@ -1,10 +1,10 @@
 # Preserve small reproducibility files and analysis. Large WarpX runs stay local.
-/runs/
-/study/runs/
-/study/tmp/
-/study/validation_logs/*
-!/study/validation_logs/README.md
-/study/logs/
+/v1/runs/
+/v1/study/runs/
+/v1/study/tmp/
+/v1/study/validation_logs/*
+!/v1/study/validation_logs/README.md
+/v1/study/logs/
 /v2/runs/
 /v2/logs/
 /v2/tmp/

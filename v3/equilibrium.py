@@ -8,7 +8,7 @@ from scipy.special import eval_legendre
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(ROOT / "v1"))
 from hill import Hill, MU, Q
 from solver import solve, basis, profile, slope
 

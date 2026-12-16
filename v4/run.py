@@ -20,6 +20,7 @@ from balance_scan import _deposit, average
 from plotfile import read_plot
 from hill import MP, Q
 from loading import inject_particles
+from source_paths import verified_sources
 
 
 def read(file):
@@ -33,8 +34,8 @@ def digest(path):
 def sources():
     paths = ["v4/cases4.py","v4/loading.py","v4/run.py",
              "v3/equilibrium.py","v3/mesh.py","v3/solver.py","v2/velocity.py","v2/cases.py",
-             "experiment.py","balance_scan.py","lattice.py","hill.py","plotfile.py",
-             "prepare.py","trace.py","diagnose.py"]
+             "v2/source_paths.py","v1/experiment.py","v1/balance_scan.py","v1/lattice.py",
+             "v1/hill.py","v1/plotfile.py","v1/prepare.py","v1/trace.py","v1/diagnose.py"]
     return {path:digest(ROOT/path) for path in paths}
 
 
@@ -43,9 +44,7 @@ def config(trial):
     cfg = read(base/"parameters.json")
     if digest(base/"inputs") != cfg["inputs_sha256"]:
         raise ValueError("Original inputs changed")
-    for p, expected in cfg["sources"].items():
-        if digest(ROOT/p)!=expected:
-            raise ValueError(p)
+    verified_sources(cfg["sources"])
     if trial.factor=="v3":
         raise ValueError("Use the existing reference")
     n, dt = trial.cells, trial.dt_ns*1e-9

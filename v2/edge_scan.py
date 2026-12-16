@@ -34,7 +34,7 @@ import numpy as np
 from scipy.ndimage import map_coordinates
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / "v1"))
 from balance_scan import HALO, _deposit, cic_density, corrected_density, magnetic_force
 from hill import Hill, Q
 

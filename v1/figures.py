@@ -23,8 +23,8 @@ plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Microsoft Ya
                      "xtick.color":MUTED,"ytick.color":MUTED,"axes.edgecolor":GRID,"axes.titleweight":"bold",
                      "axes.titlesize":14,"axes.titlecolor":INK,"axes.facecolor":PAPER,"figure.facecolor":PAPER,
                      "axes.spines.top":False,"axes.spines.right":False, "legend.frameon":False,"legend.fontsize":10})
-figdir=Path("fig")
-figdir.mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parent
+figdir = ROOT / "fig"
 
 
 def heading(fig,top,title,caption):
@@ -58,7 +58,7 @@ def plot_model(m):
     axis.set(xlabel="轴向位置 z  (m)",ylabel="横向位置 x  (m)",aspect="equal",xlim=(-.5,.5),ylim=(-.5,.5))
     cb=fig.colorbar(im,cax=fig.add_axes([.173,.066,.229,.014]),orientation="horizontal",ticks=[.2,.8,1.4,2.])
     cb.set_label(r"离子密度  ($10^{21}\,\mathrm{m}^{-3}$)",labelpad=0)
-    _,_,xyz,f=read_plot("runs/reference64/fields/step000000",["rho","Bz"])
+    _,_,xyz,f=read_plot(ROOT/"runs/reference64/fields/step000000",["rho","Bz"])
     q=xyz[0]
     select=q>=0
     q=q[select]
@@ -112,7 +112,7 @@ def timeseries(long_run=False):
         ax=fig.add_axes([.076+.475*(i%2),.513-.323*(i//2),.391,.195])
         ax.set_title(title,loc="left",pad=12,fontsize=13)
         for folder,label,color in runs:
-            arr=np.genfromtxt(Path("runs")/folder/"metrics.csv",names=True,delimiter=",")
+            arr=np.genfromtxt(ROOT/"runs"/folder/"metrics.csv",names=True,delimiter=",")
             y=arr[key]
             if i==0:
                 y=100*(y/y[0]-1)
@@ -135,8 +135,9 @@ def timeseries(long_run=False):
 
 
 if __name__=="__main__":
+    figdir.mkdir(exist_ok=True)
     plot_model(Hill())
     timeseries()
-    if Path("runs/hold48/metrics.csv").exists():
+    if (ROOT/"runs/hold48/metrics.csv").exists():
         timeseries(True)
 

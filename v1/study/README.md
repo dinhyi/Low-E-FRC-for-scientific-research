@@ -1,11 +1,11 @@
 # 静态 FRC 研究版运行说明
 
-先读 [研究结果](REPORT.md)。本目录保存研究版结果，上一级目录保留原有输入和报告。所有命令在本文件的上一级目录 `simulation for scientific research` 执行。
+先读 [研究结果](REPORT.md)。本目录保存研究版结果，上一级目录保留原有输入和报告。所有命令在本文件的上一级目录 `simulation for scientific research/v1` 执行。
 
 ## 目录与入口
 
 ```text
-simulation for scientific research/
+simulation for scientific research/v1/
 ├── README.md、RESULTS.md、runs/          原始 Hill 解和首次验证
 ├── hill.py、prepare.py、plotfile.py        解析平衡、参数和读场
 ├── diagnose.py、trace.py                  密度矩、磁通、磁力线

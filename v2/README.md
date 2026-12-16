@@ -1,25 +1,27 @@
 # 静态 FRC 研究第二轮　版本与运行说明
 
-[本轮结论](REPORT.md)　·　[第一轮结论](../study/REPORT.md)　·　[逐例参数和源代码版本](analysis/cases.csv)　·　[逐帧数据](analysis/history.csv)
+[本轮结论](REPORT.md)　·　[第一轮结论](../v1/study/REPORT.md)　·　[逐例参数和源代码版本](analysis/cases.csv)　·　[逐帧数据](analysis/history.csv)
 
 ## 版本和路径
 
-本地 Git 仓库根目录为 `simulation for scientific research`。保留旧路径，原有报告中的相对链接和原始场仍可直接使用。本轮没有复制上一轮的场数据。
+本地 Git 仓库根目录为 `simulation for scientific research`。第一轮程序和数据已移入 `v1/`。本轮直接读取 `v1/study/runs/` 中的 6 组对照，原始三维场只保留一份。
 
 ```text
 simulation for scientific research/
 ├── README.md                          工程入口
-├── hill.py、prepare.py、lattice.py      共用的连续解、输入和交错网格
-├── balance_scan.py、experiment.py       共用的平衡修正、原始速度配对和算例设置
-├── diagnose.py、plotfile.py、trace.py   共用的场读取、物理量及磁力线追踪
-├── runs/、fig/、RESULTS.md             最初的基准
-├── study/                             v1.0.0 的 36 个算例及分析，保持原路径
+├── v1/
+│   ├── hill.py、prepare.py、lattice.py   共用的连续解、输入和交错网格
+│   ├── balance_scan.py、experiment.py    共用的平衡修正、原始速度配对和算例设置
+│   ├── diagnose.py、plotfile.py、trace.py 场读取、物理量及磁力线追踪
+│   ├── runs/、fig/、RESULTS.md          最初的基准
+│   └── study/                          第一轮的 36 个算例及分析
 └── v2/
     ├── README.md、REPORT.md            版本说明和本轮研究报告
     ├── cases.py、start.py              9 个新算例和独立启动入口
     ├── velocity.py、check_velocity.py   速度加载、独立校准及压力张量检查
     ├── edge_scan.py                    分离面局部静态检查
     ├── analyze.py、plots.py            逐帧复核、统计和作图
+    ├── source_paths.py                 核对旧算例记录的源码与当前文件的对应关系
     ├── inventory.py                    逐文件重算本地原始数据校验值
     ├── analysis/
     │   ├── cases.csv、inventory.json    各算例路径、源码、物理设置和文件校验值

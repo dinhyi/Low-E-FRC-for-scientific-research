@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 RUNS = HERE/"runs"
 OUT = HERE/"analysis"
-sys.path[:0] = [str(ROOT/"v3"), str(ROOT/"v2"), str(ROOT)]
+sys.path[:0] = [str(ROOT/"v3"), str(ROOT/"v2"), str(ROOT/"v1")]
 
 from experiment import Case
 

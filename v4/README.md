@@ -4,12 +4,12 @@
 
 [研究报告](REPORT.md)　·　[算例目录](RUNS.md)　·　[试验设计](PLAN.md)　·　[起步误差](ORIGIN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)
 
-本轮在原工程同一 Git 仓库的 `v4/` 内开发。原有 `study/`、`v2/` 与 `v3/` 不参与写入。全部命令从 `simulation for scientific research` 运行。程序读取旧版本通用函数和已验证的两个基准组。
+本轮在原工程同一 Git 仓库的 `v4/` 内开发。本轮只读取 `v1/`、`v2/` 与 `v3/` 中的程序和数据。全部命令从 `simulation for scientific research` 运行。程序读取旧版本通用函数和已验证的两个基准组。
 
 ```text
 simulation for scientific research/
 ├── README.md                     工程入口
-├── study/                        第一轮
+├── v1/                           最初试跑、第一轮研究和共用脚本
 ├── v2/                           宏粒子数与动理学初态
 ├── v3/                           无扰动平衡的两组 96³ 基准
 └── v4/

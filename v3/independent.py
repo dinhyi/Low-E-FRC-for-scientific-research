@@ -22,7 +22,7 @@ from scipy.optimize import minimize_scalar
 
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / "v1"))
 from hill import Hill
 
 # Fixed physical band for comparisons, inherited from the 5.56 mm Hill scale.

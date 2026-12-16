@@ -1,11 +1,12 @@
-"""Fixed comparisons. Keep the v1.0.0 code and its original output paths intact."""
+"""Fixed comparisons. Read the first study from the v1 directory."""
 from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
+V1 = BASE / "v1"
 RUNS = HERE / "runs"
-sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(V1))
 from experiment import Case
 
 

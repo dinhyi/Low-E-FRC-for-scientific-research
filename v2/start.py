@@ -8,7 +8,7 @@ import sys
 import time
 import numpy as np
 
-from cases import HERE, BASE, RUNS, plan
+from cases import HERE, BASE, V1, RUNS, plan
 from experiment import write_json
 from hill import Hill
 from diagnose import diagnose
@@ -16,7 +16,7 @@ from trace import analyze
 
 
 def source_hashes(method):
-    sources = [BASE / (v + ".py") for v in
+    sources = [V1 / (v + ".py") for v in
                ("hill", "balance_scan", "prepare", "lattice", "experiment", "diagnose", "plotfile", "trace")]
     sources += [HERE / "start.py", HERE / "cases.py"]
     if method == "matched":

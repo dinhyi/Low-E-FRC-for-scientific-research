@@ -1,6 +1,6 @@
 # 静态纯氢 FRC　如何减少初始涨落并分辨分离面
 
-**第二轮研究，v2.0.0**　[文件目录和运行方式](README.md)　·　[算例表](analysis/cases.csv)　·　[逐帧结果](analysis/history.csv)　·　[第一轮报告](../study/REPORT.md)
+**第二轮研究，v2.0.0**　[文件目录和运行方式](README.md)　·　[算例表](analysis/cases.csv)　·　[逐帧结果](analysis/history.csv)　·　[第一轮报告](../v1/study/REPORT.md)
 
 本轮只研究无扰动状态。原有的球形 Hill 平衡保持不变，分离面半径 0.40 m，全长 0.80 m，拉长比 1。闭合区解析峰值密度 $2\times10^{21}$ m⁻³，外部背景为峰值的 10%。离子为质子，$T_i=750$ eV，电子等温且 $T_e=150$ eV。周期立方体边长 1.60 m。没有加入离子整体旋转、倾斜或椭圆扰动，也没有新增稳定场。
 

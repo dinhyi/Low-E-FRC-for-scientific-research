@@ -38,7 +38,7 @@
 - [weights_8ppc.csv](weights_8ppc.csv) 给出粒子正性、质量变化、剖面改变量及残差的离散散度。还提供统一用原始压力梯度归一的全域残差，避免不同分母导致误判。
 - 区域字段 box、sphere、inner_fixed、layer_fixed、outer_fixed 分别表示全盒、初始球内、$R<0.35$ m、$|R-0.40|\le0.05$ m 和 $R>0.45$ m。inner_2dx 与 layer_2dx 改用两格宽度。局部相对误差 rel_force_local 按本区梯度归一，外区梯度接近零，故该栏留空。rel_force_global 按全域压力梯度归一，share_force_squared 是该区残差平方占全域的比例。rel_initial_E_global 和 rel_cic_E_global 分别比较解析密度、沉积密度给出的 $T_iG\ln n$ 与欧姆电场，均用全域欧姆电场范数归一。
 
-在工程根目录运行以下命令。脚本只读已有初始场，更新本目录中的表格，不启动 WarpX。第一次运行不指定网格会扫描每轴 40 至 512 格的原始剖面，权重反演默认只到 96 格。
+在 `simulation for scientific research/v1/` 目录运行以下命令。脚本只读已有初始场，更新本目录中的表格，不启动 WarpX。第一次运行不指定网格会扫描每轴 40 至 512 格的原始剖面，权重反演默认只到 96 格。
 
 ```powershell
 $py = 'F:/miniconda3/envs/warpx-env/python.exe'

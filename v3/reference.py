@@ -13,6 +13,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "v2"))
 import start as v2
 from cases import plan
+from source_paths import verified_sources
 from experiment import write_json
 
 ORIGINAL = "grid96_p64_s17_matched"
@@ -30,7 +31,7 @@ def main():
     base = ROOT / "v2" / "runs" / ORIGINAL
     original = json.loads((base / "parameters.json").read_text())
     sources = v2.source_hashes(method)
-    if sources != original["sources"]:
+    if sources != verified_sources(original["sources"]):
         raise RuntimeError("The v2 computation sources have changed")
     case.setup(FOLDER)
     # Preserve all of v2's diagnostic frequencies including the single-step extrema.

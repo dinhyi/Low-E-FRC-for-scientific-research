@@ -30,8 +30,9 @@ def sha(path):
 
 def sources():
     files = ["v3/evolve.py","v3/reference.py","v3/solver.py","v3/equilibrium.py","v3/mesh.py",
-             "v2/velocity.py","v2/cases.py","v2/start.py","experiment.py","prepare.py","hill.py",
-             "lattice.py","balance_scan.py","plotfile.py"]
+             "v2/velocity.py","v2/cases.py","v2/start.py","v2/source_paths.py",
+             "v1/experiment.py","v1/prepare.py","v1/hill.py","v1/lattice.py",
+             "v1/balance_scan.py","v1/plotfile.py"]
     return {key:sha(ROOT/key) for key in files}
 
 
