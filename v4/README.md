@@ -118,13 +118,26 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/sections.py --profile smooth --n 80
 & $py v4/sections.py --profile hill --n 64
 & $py v4/plots4.py --figures initial grid refine direction64 direction80 direction96
-& $py v4/control_plots.py summary time seeds particles loading boundary_smooth response64 response80 response64_body response80_body scales
+& $py v4/control_plots.py summary time seeds particles loading boundary_smooth response64 response80 response64_body response80_body scales compare_axes
 & $py v4/status.py
 & $py v4/audit4.py --deep --strict
 & $py v4/register.py
 ```
 
 正式三维试验使用 `& $py v4/batch.py smooth64` 等命令。脚本拒绝覆盖原有算例。重算应在另一个完整工程目录中运行，保留旧的基准输入和 Git 历史，使用全新的 `v4/runs/`。前三版输入由原程序和回调加载。第四版同样需要回调来设置粒子、场和外加补偿电流，单独运行 inputs 无法复现。
+
+若在独立副本里重算整批，可读取已经核验的第四版清单，按原来每个作业采用的线程数顺序重算。下面的命令会实际启动模拟。请只在准备重算的副本中执行，并将原工程的第三版数据按原目录结构放好。
+
+```powershell
+$runs = (Get-Content -Raw v4/analysis/audit.json | ConvertFrom-Json).runs.PSObject.Properties
+foreach ($entry in $runs) {
+    $env:OMP_NUM_THREADS = [string]$entry.Value.execution.threads
+    & $py -u v4/batch.py $entry.Name
+    if ($LASTEXITCODE -ne 0) { throw "WarpX 停在 $($entry.Name)" }
+}
+```
+
+独立副本的新日志、耗时、运行版本和文件校验值会不同。用 `audit4.py --deep` 核对副本自己的原始数据，再对照两份工程的 `comparison.csv` 和每帧曲线。原工程的 `--strict` 还要求所有回执与 Git 中登记的原件相同。若需逐次复原代码版本，按 [RUNS.md](RUNS.md) 中的运行版本读取求解文件。
 
 每个算例都按 20 ns 间隔输出全部 9 个网格量。程序核验全时序后，保留 5 个时刻的原始全域文件。另外 76 帧只保留中心立方体的 Bx、By、Bz、rho，按原有双精度和网格位置存储，不做插值。立方体半宽至少为 0.60 m 加一个插值余量，覆盖半径 0.40 m 球内的 5 cm 高斯平滑及其四倍标准差范围。每帧重新读取后与原始三维数据逐点比较。第三版两套基准仍保留完整的 81 帧。大文件保存在本机，Git 只保存代码、图表、方位分量、报告及校验记录。
 

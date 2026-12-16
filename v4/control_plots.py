@@ -172,6 +172,32 @@ def response(n,diagonal=False):
     save(fig,tag.replace("smooth","response"),"左下比值大时，非线性效应或抽样差异可能影响相减结果。右下只比较空间分布，还需单独核对转角。密度扰动包含多种动力学响应。")
 
 
+def compare_axes():
+    data = rows(OUT/"response.csv")
+    fig,a = frame("12     改变扰动相对网格的方向","把平衡与初始密度微扰一起转动，比较等离子体的响应",
+        "每组局部密度增减最多 1%。先取正负两次之差的一半，再计算第四分量。实线、虚线分别表示余弦、正弦输入，两者相差 22.5°。")
+    for j,n in enumerate((64,80)):
+        for suffix,color,tag in [("",TEAL,"网格轴"),("_body",ORANGE,"体对角线")]:
+            for phase,style in [("cos","-"),("sin","--")]:
+                table = [r for r in data if r["case"]==f"smooth{n}"+suffix
+                         and r["phase"]==phase and float(r["input_pct"])==1.]
+                if len(table)!=81:
+                    raise ArithmeticError("Missing pair: "+str((n,suffix,phase)))
+                time = series(table,"time_ns")*.001
+                for row,key in enumerate(("N4_gain","B4_response_pct")):
+                    a[j+2*row].plot(time,series(table,key),color=color,ls=style,lw=2.1,
+                        label=tag if phase=="cos" else None)
+        a[j].axhline(1.,ls=":",lw=.9,color=MUTED)
+        label_axis(a[j],f"{n}³ · 密度响应相对初始幅度的倍数")
+        label_axis(a[j+2],f"{n}³ · 磁场响应相对初始磁场的幅度（%）")
+    for pair in (a[:2],a[2:]):
+        maximum = 1.22*max(ax.get_ylim()[1] for ax in pair)
+        for ax in pair:
+            ax.set_ylim(0,maximum)
+            ax.legend(loc="upper left",ncol=2)
+    save(fig,"response_axes","密度响应为 1 表示与初始密度扰动等强。初始时两次磁场完全相同。改变方向后，每组仍以自身的初始平衡轴为准，未对等离子体施加倾斜。")
+
+
 def scales():
     data = rows(OUT/"response_scales.csv")
     fig,a = frame("11     扰动幅度","初始扰动加倍，磁场和密度响应也会加倍吗？",
@@ -202,6 +228,8 @@ if __name__=="__main__":
     for key in parser.parse_args().figures:
         if key=="summary":
             summary()
+        elif key=="compare_axes":
+            compare_axes()
         elif key=="scales":
             scales()
         elif key.startswith("boundary_"):
