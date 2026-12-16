@@ -600,6 +600,95 @@
       "B0_max_diff_T": 0.0,
       "n0_max_relative_diff": 4.440892098500626e-16
     },
+    "smooth_paired": {
+      "revision": "27ebdc157a0be65d59e7a64bd03c1474caf9b447",
+      "inputs_delta": {},
+      "trial": {
+        "name": "smooth_paired",
+        "profile": "smooth",
+        "factor": "velocity",
+        "cells": 96,
+        "seed": 17,
+        "dt_ns": 1.0,
+        "sub": 4,
+        "method": "paired",
+        "duration_ns": 1600,
+        "sample_ns": 20
+      },
+      "model": {
+        "radius": 0.4,
+        "peak": 2e+21,
+        "ti": 750.0,
+        "fraction": 0.1,
+        "screen_start": 0.52,
+        "screen_end": 0.76,
+        "half_box": 0.8,
+        "te_eV": 150.0,
+        "n_bg_m3": 2e+20,
+        "length_m": 0.8,
+        "elongation": 1.0,
+        "radius_O_m": 0.2828377472947798,
+        "center_Bz_T": -0.7357227531734662,
+        "uniform_Bz_T": 0.48210143847121173,
+        "closed_flux_mWb": 94.14687841365519,
+        "ion_thermal_speed_1D_ms": 268032.1782407989,
+        "ion_skin_depth_peak_m": 0.0050917675529241835,
+        "gyroperiod_at_center_s": 8.915651265953639e-08,
+        "thermal_gyroradius_at_center_m": 0.005378672952926023,
+        "alfven_time_reference_s": 1.114717005527974e-06,
+        "shaping_F_T": -0.02402539374083197,
+        "model": "smooth",
+        "options": {
+          "width": 0.6,
+          "shaped": true,
+          "resolution": 480,
+          "count": 32
+        },
+        "fixed_point_error": 2.8667290763451092e-11,
+        "iterations": 51
+      },
+      "loaded": {
+        "weight": 1.0459814396870661e+21,
+        "bulk_proper_ms": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kinetic_eV": 749.970663497356,
+        "particles": 56623104
+      },
+      "startup": {
+        "max_B_error_T": 0.0,
+        "max_E_error_Vm": 7.275957614183426e-12,
+        "max_relative_n_error": 2.2648549702353193e-14,
+        "max_Ti_error_eV": 688.5511587996114,
+        "rms_Ti_error_eV": 108.29795222241917,
+        "max_divB_Tpm": 1.6431300764452317e-14
+      },
+      "execution": {
+        "seconds": 5935.906000000017,
+        "threads": "8",
+        "python": "F:\\miniconda3\\envs\\warpx-env\\python.exe",
+        "returncode": 0,
+        "revision": "27ebdc157a0be65d59e7a64bd03c1474caf9b447"
+      },
+      "raw_bytes": 1387252820,
+      "time_steps": {
+        "steps": 1600,
+        "magnetic_substeps": 6400,
+        "dt_B_ns": 0.25,
+        "rejected_substeps": 0,
+        "warnings_at_end": false
+      },
+      "raw_files": 114,
+      "sha256_receipt": "2c7bc9674a2bbc3bdce4b9c122b595b26980f3be69e27d6eceff11bee69459e9",
+      "min_density_m3": 1.5502374407412017e+20,
+      "max_divB_Tpm": 1.2922996006636822e-12,
+      "peak_B_T": 0.988062368962577,
+      "max_weight_drift": 9.547918011776346e-15,
+      "B0_max_diff_T": 0.0,
+      "n0_max_relative_diff": 4.440892098500626e-16
+    },
     "smooth_jitter": {
       "revision": "274b2d1b0ecd7455fff7fe0dbbc749072aa45ce1",
       "inputs_delta": {},

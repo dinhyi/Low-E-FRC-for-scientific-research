@@ -2,7 +2,7 @@
 
 [返回工程说明](README.md)　·　[输入和输出核验记录](analysis/audit.json)　·　[分因素比较](analysis/factor_effects.csv)
 
-收录已结束、完成三维数据检查且已复算方位分量的 25 组第四版计算，共 43,200 个主步，保留 23.33 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
+收录已结束、完成三维数据检查且已复算方位分量的 26 组第四版计算，共 44,800 个主步，保留 24.71 GB 本地数据。另列第三版两组参照。各组均为 0–1.60 µs，每 20 ns 一帧，含初始帧共 81 帧。
 
 单击算例名查看输入、网格和源文件散列。单击幅度查看每帧的结果，单击运行版本号查看对应运行记录。格距用 mm，主步长和单个磁场子步的单位均为 ns。末帧幅度指相对初始场的第四方位分量，诊断平滑宽度 5 cm。
 
@@ -19,6 +19,7 @@
 | [smooth_half](runs/smooth_half/parameters.json) | 主步和磁步同时减半 | 96³ | 16.67 | 64 | 0.5 / 0.125 | [3.5988%](analysis/smooth_half/history.csv) | 10 | [ffebbad](runs/smooth_half/execution.json) |
 | [smooth_seed53](runs/smooth_seed53/parameters.json) | 改速度种子为 53 | 96³ | 16.67 | 64 | 1 / 0.25 | [3.4769%](analysis/smooth_seed53/history.csv) | 10 | [274b2d1](runs/smooth_seed53/execution.json) |
 | [smooth_seed101](runs/smooth_seed101/parameters.json) | 改速度种子为 101 | 96³ | 16.67 | 64 | 1 / 0.25 | [3.6079%](analysis/smooth_seed101/history.csv) | 8 | [4171869](runs/smooth_seed101/execution.json) |
+| [smooth_paired](runs/smooth_paired/parameters.json) | 速度只配对 | 96³ | 16.67 | 64 | 1 / 0.25 | [3.4536%](analysis/smooth_paired/history.csv) | 8 | [27ebdc1](runs/smooth_paired/execution.json) |
 | [smooth_jitter](runs/smooth_jitter/parameters.json) | 位置种子 32452843 | 96³ | 16.67 | 64 | 1 / 0.25 | [3.0131%](analysis/smooth_jitter/history.csv) | 8 | [274b2d1](runs/smooth_jitter/execution.json) |
 | [smooth64_body](runs/smooth64_body/parameters.json) | 平衡轴转向体对角线 | 64³ | 25.00 | 64 | 1 / 0.25 | [0.3967%](analysis/smooth64_body/history.csv) | 6 | [1612085](runs/smooth64_body/execution.json) |
 | [smooth80_body](runs/smooth80_body/parameters.json) | 平衡轴转向体对角线 | 80³ | 20.00 | 64 | 1 / 0.25 | [0.2573%](analysis/smooth80_body/history.csv) | 8 | [6bfa103](runs/smooth80_body/execution.json) |
