@@ -1,7 +1,7 @@
 """Separate common evolution from the odd and even response to a signed density change."""
 import numpy as np
-from cases4 import OUT, plan
-from response import response_tests
+from cases4 import OUT
+from extensions import plan,rotation
 from compare4 import load,overlap
 from data import cube,write_csv
 from measure import FieldSpace, smooth, squared
@@ -9,7 +9,7 @@ from measure import FieldSpace, smooth, squared
 
 def start_density4(trial):
     axis,f = cube(trial,0)
-    space = FieldSpace(axis)
+    space = FieldSpace(axis,rotation=rotation(trial))
     n0 = space.scalar(smooth(f[3:4],space.d,50)[0])
     return np.fft.rfft(n0,axis=-1,norm="forward")[...,4]
 
@@ -19,11 +19,13 @@ def amplitude(v,weights,scale):
 
 
 def response(trial):
-    name = trial.profile+("96_1600" if trial.cells==96 else str(trial.cells))
+    name = trial.name.split("_"+trial.wave+"_")[0]
+    if name in ("smooth96","hill96"):
+        name += "_1600"
     ref = load(plan()[name])
     # Both signs use one shared reference norm. The initial B is exactly common.
     plus = load(trial)
-    minus = load(response_tests()[trial.name.replace("_plus","_minus")])
+    minus = load(plan()[trial.name.replace("_plus","_minus")])
     if max(abs(plus.normB/ref.normB-1),abs(minus.normB/ref.normB-1))>1.e-12:
         raise ArithmeticError("Initial magnetic field mismatch")
     nref = ref.n + start_density4(ref.trial)
@@ -56,38 +58,43 @@ def response(trial):
     return result,db,dn,ref.w
 
 
-def grid_comparison(fields):
+def response_comparison(fields,comparisons):
     """Compare odd fields per unit of the measured, smoothed initial density change."""
     records = []
-    for wave in ("sin","cos"):
-        coarse = ("smooth64",wave,.01)
-        fine = ("smooth80",wave,.01)
-        if not all(key in fields for key in (coarse,fine)):
-            continue
-        b1,n1,w = fields[coarse]
-        b2,n2,w2 = fields[fine]
-        np.testing.assert_array_equal(w,w2)
-        coarse_scale = np.sqrt(squared(n1[0],w))
-        fine_scale = np.sqrt(squared(n2[0],w))
-        # Same cylindrical volume, same units. Retain phase in the difference.
-        ratio = coarse_scale/fine_scale
-        for j in range(len(b1)):
-            nc = overlap(n1[j],n2[j]*ratio,w)
-            bc = overlap(b1[j],b2[j]*ratio,w) if j else {}
-            records.append(dict(phase=wave,input_pct=1.,time_ns=20*j,
-                  initial_density_norm_80_over_64=1./ratio,
-                  N_change_pct=nc["relative_difference_pct"],N_cosine=nc["cosine"],
-                  N_angle_deg=nc["shift_deg"],
-                  B_change_pct=bc.get("relative_difference_pct"),B_cosine=bc.get("cosine"),
-                  B_angle_deg=bc.get("shift_deg")))
+    for first,second in comparisons:
+        for wave in ("sin","cos"):
+            records.extend(compare_fields(fields,first,second,wave))
     return records
+
+
+def compare_fields(fields,first,second,wave):
+    base = (first,wave,.01)
+    test = (second,wave,.01)
+    if not all(key in fields for key in (base,test)):
+        return
+    b1,n1,w = fields[base]
+    b2,n2,w2 = fields[test]
+    np.testing.assert_array_equal(w,w2)
+    ref_scale = np.sqrt(squared(n1[0],w))
+    test_scale = np.sqrt(squared(n2[0],w))
+    # Same cylindrical volume, same units. Retain phase in the difference.
+    ratio = ref_scale/test_scale
+    for j in range(len(b1)):
+        nc = overlap(n1[j],n2[j]*ratio,w)
+        bc = overlap(b1[j],b2[j]*ratio,w) if j else {}
+        yield dict(reference=first,test=second,phase=wave,input_pct=1.,time_ns=20*j,
+              initial_density_norm_ratio=1./ratio,
+              N_change_pct=nc["relative_difference_pct"],N_cosine=nc["cosine"],
+              N_angle_deg=nc["shift_deg"],
+              B_change_pct=bc.get("relative_difference_pct"),B_cosine=bc.get("cosine"),
+              B_angle_deg=bc.get("shift_deg"))
 
 
 def compare():
     table,phases,fields = [],[],{}
     scales = []
-    for trial in response_tests().values():
-        if trial.sign < 0:
+    for trial in plan().values():
+        if trial.factor!="controlled_n4" or trial.sign < 0:
             continue
         other = trial.name.replace("_plus","_minus")
         if not all((OUT/t/"modes.npz").exists() for t in (trial.name,other)):
@@ -126,9 +133,12 @@ def compare():
         write_csv(OUT/"response_phases.csv",phases)
     if scales:
         write_csv(OUT/"response_scales.csv",scales)
-    grids = grid_comparison(fields)
+    grids = response_comparison(fields,[("smooth64","smooth80"),("smooth64_body","smooth80_body")])
     if grids:
         write_csv(OUT/"response_grids.csv",grids)
+    orientations = response_comparison(fields,[("smooth64","smooth64_body"),("smooth80","smooth80_body")])
+    if orientations:
+        write_csv(OUT/"response_axes.csv",orientations)
 
 
 if __name__=="__main__":

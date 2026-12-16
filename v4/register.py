@@ -8,7 +8,8 @@ from compare4 import rows
 def description(t):
     basic = dict(v3="第三版基准", grid="网格加密对照", time="主步和磁步同时减半",
              time_fixed_magnetic="仅主步减半", seed=f"改速度种子为 {t.seed}",
-             velocity="速度只配对",position="随机调整格内位置",orientation="平衡轴转向体对角线",
+             velocity="速度只配对",position="位置种子 32452843",orientation="平衡轴转向体对角线",
+             threads="原始参数不变，改用 8 线程",position_seed="位置种子 49979687",
              spacing="规则位置增大间距",particle_number="沿用 96³ 的粒子位置和速度")
     if t.factor=="boundary":
         tag = "网格轴" if t.orientation=="z" else "体对角线"
@@ -16,7 +17,8 @@ def description(t):
     if t.factor=="controlled_n4":
         wave = "正弦" if t.wave=="sin" else "余弦"
         sign = "+" if t.sign>0 else "−"
-        return f"密度微扰 {sign}{t.amplitude*100:g}% · {wave}"
+        axis = "沿体对角线，" if getattr(t,"orientation","z")=="body" else ""
+        return axis+f"密度微扰 {sign}{t.amplitude*100:g}% · {wave}"
     return basic[t.factor]
 
 

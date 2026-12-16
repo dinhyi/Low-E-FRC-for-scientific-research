@@ -40,15 +40,35 @@ def seed(t,model,density,fields):
     dx = 1.6/n
     x = (np.arange(2*n)+.5)*dx/2-.8
     x,y,z = np.ix_(x,x,x)
+    diagonal = getattr(t,"orientation","z")=="body"
+    if diagonal:
+        from rotated import basis
+        # Keep precisely the same azimuthal zero as the magnetic diagnostic.
+        local = basis("body").T
+        x,y,z = [a*x+b*y+c*z for a,b,c in local]
     q = (x+1j*y)/model.radius
     r2 = np.abs(q)**2
     carrier = q**4
     wave = carrier.imag if t.wave=="sin" else carrier.real
     envelope = np.exp(-.5*((r2-.50)/.225)**2 - .5*(z/.15)**2)
     envelope *= np.maximum(0.,1.-(r2+(z/model.radius)**2)**4)**3
-    wsum = (density*envelope).sum(axis=(0,1))
-    monopole = (density*envelope*wave).sum(axis=(0,1))
+    if diagonal:
+        # Planes perpendicular to (1,1,1) have constant i+j+k. The equilibrium
+        # is invariant under the cyclic permutation, so this correction
+        # should be at roundoff for the n=4 seed.
+        sites = np.arange(2*n,dtype=np.int32)
+        plane = sum(np.ix_(sites,sites,sites))
+        weights = density*envelope
+        wsum = np.bincount(plane.ravel(),weights.ravel())
+        monopole = np.bincount(plane.ravel(),(weights*wave).ravel())
+    else:
+        wsum = (density*envelope).sum(axis=(0,1))
+        monopole = (density*envelope*wave).sum(axis=(0,1))
     correction = np.divide(monopole,wsum,out=np.zeros_like(wsum),where=wsum>wsum.max()*1.e-15)
+    if diagonal:
+        if np.max(np.abs(correction))>1.e-10:
+            raise ArithmeticError("Initial field does not have cyclic symmetry")
+        correction = correction[plane]
     pattern = envelope*(wave-correction)
     # Same normalization in both phases, calculated on the continuous midplane.
     s = np.linspace(0,1,10001)
@@ -70,6 +90,12 @@ def seed(t,model,density,fields):
         e.append((old_e[i]*average(old_n,i,1)-model.te*gradient)/average(nd,i,1))
     metrics = dict(max_fraction=float(abs(fraction).max()),relative_weight_change=shifted.sum()/density.sum()-1.,
                    max_density_change_m3=abs(nd-old_n).max(),max_E_Vm=max(np.max(abs(u)) for u in e))
+    if diagonal:
+        change = np.bincount(plane.ravel(),(density*fraction).ravel())
+        plane_mass = np.bincount(plane.ravel(),density.ravel())
+        metrics["max_plane_fraction_change"] = np.max(abs(change/plane_mass))
+        if metrics["max_plane_fraction_change"]>1.e-12:
+            raise ArithmeticError("Particle number on a constant-axis-coordinate plane changed")
     return shifted,(b,e,j),metrics
 
 

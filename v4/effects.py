@@ -26,8 +26,12 @@ def pairs(profile):
         yield "seed",a,b
     yield "velocities",r,p+"_paired"
     yield "positions",r,p+"_jitter"
+    yield "positions",r,p+"_jitter2"
+    yield "position_seed",p+"_jitter",p+"_jitter2"
+    yield "threads",r,p+"_threads8"
     yield "spacing",r,p+"_spread"
     yield "randomness",p+"_spread",p+"_jitter"
+    yield "randomness",p+"_spread",p+"_jitter2"
     for n in (64,80,96):
         name = p+str(n)
         yield "direction",name if n!=96 else r,name+"_body"

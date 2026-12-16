@@ -44,7 +44,7 @@ def solve(t, ref):
 if __name__=="__main__":
     table = []
     for profile in ("hill","smooth"):
-        for group in (("96_1600","_half","_half_2","_seed53","_seed101","_paired","_spread","_jitter"),
+        for group in (("96_1600","_half","_half_2","_seed53","_seed101","_paired","_spread","_jitter","_jitter2","_threads8"),
                       ("64","64_same_particles")):
             base = None
             for suffix in group:

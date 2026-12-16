@@ -90,6 +90,8 @@ def worker(trial):
 
 
 def launch(trial):
+    if hasattr(trial,"threads") and os.getenv("OMP_NUM_THREADS")!=str(trial.threads):
+        raise ValueError(f"{trial.name} requires OMP_NUM_THREADS={trial.threads}")
     cfg,deck = config(trial)
     dest = RUNS/trial.name
     tmp = HERE/"tmp"

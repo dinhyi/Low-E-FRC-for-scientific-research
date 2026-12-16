@@ -54,8 +54,12 @@ def required_names():
     probes = {"smooth"+n+"_"+phase+size+"_"+sign
               for n,size in (("64",""),("80",""),("64","_half"),("64","_double"))
               for phase in ("sin","cos") for sign in ("plus","minus")}
-    matrix = main | extra | probes
-    if len(matrix)!=45 or not matrix.issubset(plan()):
+    repeats = {p+s for p in ("hill","smooth") for s in ("_threads8","_jitter2")}
+    axes = {"smooth96_body","hill80_body"}
+    body = {f"smooth{n}_body_{phase}_{sign}" for n in (64,80)
+            for phase in ("cos","sin") for sign in ("plus","minus")}
+    matrix = main | extra | probes | repeats | axes | body
+    if len(matrix)!=59 or not matrix.issubset(plan()):
         raise AssertionError("Inconsistent production and diagnostic plans")
     return matrix
 
@@ -115,6 +119,12 @@ def audit(t, deep=False):
     if deep:
         verify(t)
     execution = read(d/"execution.json")
+    if hasattr(t,"threads") and int(execution["threads"])!=t.threads:
+        raise ValueError("Wrong thread count: "+t.name)
+    if t.factor=="threads" and read(d/"loading.json")!=read(t.parent()/"loading.json"):
+        raise ValueError("Initial particle sample changed: "+t.name)
+    if t.method=="jitter" and read(d/"loading.json")["position_seed"]!=getattr(t,"position_seed",32452843):
+        raise ValueError("Incorrect position seed: "+t.name)
     source = execution["revision"]
     for key,sha in cfg["sources"].items():
         content = subprocess.check_output(["git","show",source+":"+key],cwd=ROOT)
@@ -157,7 +167,12 @@ def audit(t, deep=False):
         if abs(probe["relative_weight_change"])>1.e-12 or abs(probe["max_fraction"]/t.amplitude-1)>.03:
             raise ValueError("Density perturbation mismatch")
         archive["probe"] = probe
-        ref = plan()[t.profile+("96_1600" if t.cells==96 else str(t.cells))]
+        ref_name = t.profile+("96_1600" if t.cells==96 else str(t.cells))
+        if getattr(t,"orientation","z")=="body":
+            ref_name = t.profile+str(t.cells)+"_body"
+            if probe["max_plane_fraction_change"]>1.e-12:
+                raise ValueError("Ion count changed in tilted plane")
+        ref = plan()[ref_name]
         _,old = cube(ref,0)
         _,new = cube(t,0)
         if not np.array_equal(old[:3],new[:3]):

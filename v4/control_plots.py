@@ -18,8 +18,9 @@ SPECS = {
         "三次模拟只改变初始速度的随机抽样。初期信号较弱，角度与相似度容易波动。不同种子下可重复出现的扰动也可能来自离散误差。"),
     "loading":(
         "06     粒子加载","位置和速度分别改变后，磁场和密度怎样变化？",
-        "蓝线和绿线分别随机、规则地增大格内粒子间距。橙线取消速度二阶矩和尾部校正。各组初始电荷密度、磁场和电场一致。",
-        [("96_1600","原加载",INK,"-"),("_jitter","随机位置",BLUE,"--"),
+        "两次随机改变格内位置，并与规则放宽间距作比较。橙线取消速度二阶矩和尾部校正。各组初始电荷密度、磁场和电场一致。",
+        [("96_1600","原加载",INK,"-"),("_jitter","随机位置 1",BLUE,"--"),
+         ("_jitter2","随机位置 2","#7552a2",(0,(4,1,1,1))),
          ("_spread","规则加宽",TEAL,"-."),("_paired","速度只配对",ORANGE,":")],
         "上、下排分别按初始磁场和密度归一化。改变位置后重新计算粒子权重，所以加权校正后的实际速度与原组略有差异。"),
     "particles":(
@@ -46,6 +47,7 @@ def summary():
         ("_paired","保留速度配对，取消矩校正"),
         ("_spread","规则放宽格内间距"),
         ("_jitter","随机放宽格内间距"),
+        ("_jitter2","再次随机放宽格内间距"),
     ]
     data = {r["case"]:float(r["B4_end_pct"]) for r in rows(OUT/"comparison.csv")}
     effects = {p: [100*(data[p+tag]/data[p+"96_1600"]-1) for tag,label in controls]
@@ -144,12 +146,15 @@ def boundary(p):
     save(fig,"boundary_"+p,"两种边界距离均采用周期条件。若同列两条曲线接近，说明在本次距离调整和 1.60 µs 时间内，这项边界变化对所测分量的影响较小。")
 
 
-def response(n):
+def response(n,diagonal=False):
     table = rows(OUT/"response.csv")
     phases = rows(OUT/"response_phases.csv")
     tag = "smooth"+(str(n) if n!=96 else "96_1600")
+    if diagonal:
+        tag += "_body"
+    orientation = "体对角线" if diagonal else "网格轴"
     fig,a = frame("09     主动施加微扰","给密度加上方向相反的四次起伏，观察两次演化的差别",
-            f"平滑平衡   ·   {n}³    局部密度初始增减最多 1%。正负两次模拟的差取一半，可分离出随扰动反号的响应。另将起伏的方位转动 22.5°。")
+            f"平滑平衡   ·   {n}³   ·   沿{orientation}    局部密度初始增减最多 1%。正负两次模拟的差取一半，分离随扰动反号的响应。两种方位相差 22.5°。")
     for wave,label,color in [("cos","余弦",TEAL),("sin","正弦",ORANGE)]:
         data = [r for r in table if r["case"]==tag and r["phase"]==wave and float(r["input_pct"])==1.]
         time = series(data,"time_ns")*.001
@@ -164,7 +169,7 @@ def response(n):
         a[i].set_ylim(0,1.07 if i==3 else a[i].get_ylim()[1]*1.10)
         if i<3:
             a[i].legend(ncol=2,loc="best")
-    save(fig,f"response{n}","左下比值大时，非线性效应或抽样差异可能影响相减结果。右下只比较空间分布，还需单独核对转角。密度扰动包含多种动力学响应。")
+    save(fig,tag.replace("smooth","response"),"左下比值大时，非线性效应或抽样差异可能影响相减结果。右下只比较空间分布，还需单独核对转角。密度扰动包含多种动力学响应。")
 
 
 def scales():
@@ -202,6 +207,6 @@ if __name__=="__main__":
         elif key.startswith("boundary_"):
             boundary(key.split("_")[1])
         elif key.startswith("response"):
-            response(int(key[8:]))
+            response(int(key[8:].removesuffix("_body")),key.endswith("_body"))
         else:
             control(key)

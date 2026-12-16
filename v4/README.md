@@ -1,6 +1,6 @@
 # 第四轮　FRC 中每圈四次的磁场扰动
 
-[算例目录](RUNS.md)　·　[试验设计](PLAN.md)　·　[起步误差](ORIGIN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)
+[研究报告](REPORT.md)　·　[算例目录](RUNS.md)　·　[试验设计](PLAN.md)　·　[起步误差](ORIGIN.md)　·　[第三轮报告](../v3/REPORT.md)　·　[第三轮方程与参数](../v3/MODEL.md)
 
 本轮在原工程同一 Git 仓库的 `v4/` 内开发。原有 `study/`、`v2/` 与 `v3/` 不参与写入。全部命令从 `simulation for scientific research` 运行。程序读取旧版本通用函数和已验证的两个基准组。
 
@@ -12,6 +12,7 @@ simulation for scientific research/
 ├── v3/                           无扰动平衡的两组 96³ 基准
 └── v4/
     ├── README.md、PLAN.md         目录、试验设计和复核步骤
+    ├── REPORT.md                  结果、证据与解释范围
     ├── RUNS.md、register.py       实际运行过的算例、对应文件与版本
     ├── ORIGIN.md                  起步时的离散误差与验证
     ├── cases4.py、extensions.py   基本参数与独立方向对照
@@ -28,6 +29,7 @@ simulation for scientific research/
     ├── refine_induction.py        初始变化率的细网格验证
     ├── source_terms.py            离散力平衡与密度差分项分解
     ├── response*.py               相反符号的小密度扰动与响应分析
+    ├── probe_checks.py            核对两个方向的初始扰动形状和相位
     ├── preserve.py、data.py       输出核验及保留范围
     ├── measure.py、compare4.py    三维方位分解及对比
     ├── effects.py                 分开比较各因素，估计不同种子的重复性
@@ -51,6 +53,7 @@ simulation for scientific research/
     │   ├── factor_effects.csv     各项对照与自身的参照条件比较
     │   ├── seed_statistics.csv    三个种子的幅度和复数分量差异
     │   ├── response*.csv          相反符号的微扰解与方位差
+    │   ├── probe_checks.csv       主动施加的初始密度微扰与角向分解
     │   ├── natural_moments.csv    倾角和密度矩的自然变化
     │   ├── moving_axis.csv        固定轴与跟随密度主轴两种测量的差异
     │   ├── position_check.csv     位置变化与电荷、速度、权重的逐格复核
@@ -90,12 +93,14 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/refine_induction.py
 & $py v4/wide.py
 & $py v4/response.py
+& $py v4/probe_checks.py
 & $py v4/fixed_particles.py
 & $py v4/position_audit.py
 
 # 重新做 10 组 2 ns 的起步验证，会更新对应的分析文件
 & $py v4/early.py
 & $py v4/check_loading.py
+& $py v4/check_loading.py smooth64_body_sin_plus smooth80_body_cos_minus
 & $py v4/thread_check.py smooth96_1600 --threads 8
 
 # 从已保留的三维场重新计算方位模，示例
@@ -112,8 +117,8 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/sections.py --profile smooth --n 64
 & $py v4/sections.py --profile smooth --n 80
 & $py v4/sections.py --profile hill --n 64
-& $py v4/plots4.py --figures initial grid refine direction64 direction80
-& $py v4/control_plots.py summary time seeds particles loading boundary_smooth response64 response80 scales
+& $py v4/plots4.py --figures initial grid refine direction64 direction80 direction96
+& $py v4/control_plots.py summary time seeds particles loading boundary_smooth response64 response80 response64_body response80_body scales
 & $py v4/status.py
 & $py v4/audit4.py --deep --strict
 & $py v4/register.py
@@ -135,4 +140,5 @@ $env:OMP_DYNAMIC = 'FALSE'
 - natural_moments.csv 存储无外加扰动网格组、种子组在半径 0.44 m 球内扣除背景后的密度矩。先扣除质心位移。若 C 是密度加权的空间协方差，椭圆度指标为 |Cxx − Cyy + 2i Cxy| / (Cxx + Cyy)，表中 n2_abs 为无量纲值，history.csv 中 ellipse_pct 为其百分数。倾角取最小主轴与初始轴的夹角。同时保存轴向反对称的一次分量和二次分量的实部、虚部。角度不能单独证明旋转模。
 - response.csv 比较同一角向分布、符号相反的两次扰动。磁场和密度都使用复数场先相减再求范数。N4_gain 是两次密度场差值的第四分量相对于其初始值的倍数。B4_response_pct 是正负磁场之差的一半相对于无扰动组初始磁场的百分比。B4_even_over_response 分子是两次平均磁场与无扰动组的差，分母是正负磁场差的一半，两者均取第四分量范数。response_phases.csv 比较余弦和正弦两种输入。response_scales.csv 用 1% 试验作参照，比较除以输入幅度后的响应。
 - response_grids.csv 先把两档网格的正负差各除以实际测得的初始密度扰动范数，再用 64³ 为基准，比较 80³ 的完整复数响应，保留相对相位。初始时刻两组磁场变化均为零，因此该行没有磁场比值。
+- response_axes.csv 使用同一归一化方法，对照平衡轴沿网格轴和沿体对角线时的正负响应。两组各自在自己的物理坐标系中，以相同角度、半径和轴向坐标取样。
 - audit4.py 的 --deep 逐文件核对 SHA-256。--strict 同时核对实际计算清单和 Git 已登记的原始数据回执。两者一起运行还会复核第三版原始场。计算期间可以不带这两个选项，只登记已经完整测量的算例。

@@ -58,7 +58,8 @@ def inject_particles(pc, trial, density):
     sigma = np.sqrt(model.ti*Q/MP)
     axis = -model.half_box+(np.arange(2*n)+.5)*(dx/2)
     rng = np.random.default_rng(case.seed)
-    spatial_rng = np.random.default_rng(32452843)
+    position_seed = getattr(trial,"position_seed",32452843)
+    spatial_rng = np.random.default_rng(position_seed)
     # Complete cells in every block. At 96 this gives exactly v2's six planes.
     chunk = 2*max(1, 1_800_000//(4*case.pairs*(2*n)**2))
     totals = np.zeros(7)
@@ -91,4 +92,4 @@ def inject_particles(pc, trial, density):
     write_json(Path("loading.json"),dict(weight=weight,bulk_proper_ms=(bulk/weight).tolist(),
                kinetic_eV=totals[1]/weight*MP/(3*Q),particles=int(totals[2]),radial=list(RADIAL),
                m4=moments[0],m6=moments[1],speed_over_3sigma_pct=100*moments[2],
-               speed_over_4sigma_pct=100*moments[3],position_seed=32452843 if trial.method=="jitter" else None))
+               speed_over_4sigma_pct=100*moments[3],position_seed=position_seed if trial.method=="jitter" else None))

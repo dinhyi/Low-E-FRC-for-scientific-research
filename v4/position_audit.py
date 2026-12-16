@@ -27,11 +27,12 @@ def evaluate(profile):
     original = load_arrays(model,n)[0] if profile=="smooth" else make_density(trial.case())
     velocity_rng = np.random.default_rng(trial.seed)
     spatial_rng = np.random.default_rng(32452843)
+    second_rng = np.random.default_rng(trials[profile+"_jitter2"].position_seed)
     chunks = 6
     sites = np.indices((2,2,2))*.5+.25
     positions = [np.tile(a,(chunks//2,n,n)) for a in sites]
     total = original.sum()
-    sums = {mode:np.zeros(9) for mode in ("matched","jitter","spread")}
+    sums = {mode:np.zeros(9) for mode in ("matched","jitter","jitter2","spread")}
     for i in range(0,2*n,chunks):
         base = original[i:i+chunks]
         raw = np.empty(base.shape+(4,3))
@@ -44,7 +45,8 @@ def evaluate(profile):
                 w,x,v = base,positions,v0
             else:
                 fixed = trial.fixed_low if method=="spread" else None
-                w,x = change_sites(base,spatial_rng,fixed)
+                rng = second_rng if method=="jitter2" else spatial_rng
+                w,x = change_sites(base,rng,fixed)
                 v = match(raw,w,RADIAL)
             data[0] += w.sum()
             data[1] += np.sum(abs(w-base))
