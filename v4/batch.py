@@ -152,12 +152,22 @@ def reduce(trial,work):
     shutil.rmtree(target)
 
 
+def run_series(names):
+    trials = plan()
+    for name in names:
+        trial = trials[name]
+        work = launch(trial)
+        reduce(trial,work)
+        print("Validated",name,flush=True)
+        # A marker applies to this case only. Another concurrent queue
+        # with different trial names can still finish normally.
+        if (HERE/"tmp"/("stop_after_"+name)).is_file():
+            print("Stopped after",name,"as requested. No further trials launched.",flush=True)
+            break
+
+
 if __name__=="__main__":
     if sys.argv[1:2]==["--worker"]:
         worker(plan()[sys.argv[2]])
     else:
-        for name in sys.argv[1:]:
-            trial = plan()[name]
-            work = launch(trial)
-            reduce(trial,work)
-            print("Validated",name,flush=True)
+        run_series(sys.argv[1:])

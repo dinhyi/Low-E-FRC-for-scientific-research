@@ -98,6 +98,8 @@ $env:OMP_DYNAMIC = 'FALSE'
 & $py v4/baseline.py hill112
 ~~~
 
+如需缩短后续批次，正在运行的算例可以先完整收尾。使用本版本 `batch.py` 启动的批次在每组完成归档和验证后，会检查 `v4/tmp/stop_after_算例名` 文件。例如，若希望在名为 `hill80` 的算例结束时停止同一队列，可在它完成前执行 `New-Item -ItemType File -Path v4/tmp/stop_after_hill80`。该操作只影响包含这个算例的队列。无需终止 WarpX 或改动输出目录。
+
 <details>
 <summary>完整复核步骤。含会重新运行短时模拟的命令，日常试验可以跳过。</summary>
 

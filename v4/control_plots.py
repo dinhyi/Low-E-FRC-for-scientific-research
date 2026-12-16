@@ -41,7 +41,7 @@ def summary():
         ("_half","主步和磁场子步同时减半"),
         ("_seed53","速度抽样换为种子 53"),
         ("_seed101","速度抽样换为种子 101"),
-        ("_paired","保留速度配对，取消矩校正"),
+        ("_paired","初始速度仅作正反配对"),
         ("_jitter","改变格内粒子位置和间距"),
     ]
     data = {r["case"]:float(r["B4_end_pct"]) for r in rows(OUT/"comparison.csv")}

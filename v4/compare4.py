@@ -107,7 +107,7 @@ def summarize(data,ref,induction):
                   late_cosine=overlap(ref.b[40:],data.b[40:],data.w)["cosine"],
                   late_ratio=np.linalg.norm(amp[40:])/np.linalg.norm(denom[40:]))
     for k in ("B4_absolute_pct","B4_share_pct","N4_pct","B0_pct","B1_pct","B2_pct","B3_pct",
-              "B5_pct","B6_pct","B8_pct","B50_pct","B_raw_pct","N_raw_pct",
+              "B5_pct","B6_pct","B8_pct","B50_pct","N50_pct","B_raw_pct","N_raw_pct",
               "ring4_mT","ring4_deg","mirror_pct","midplane_pct","rms_radius_m","rms_z_m",
               "flux_change_pct","elongation"):
         result[k] = float(data.table[-1][k]) if data.table[-1].get(k) else None
