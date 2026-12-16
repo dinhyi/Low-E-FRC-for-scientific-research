@@ -1,0 +1,7 @@
+runs/
+diagnostics_local.csv
+logs/
+__pycache__/
+*.log
+slurm-*.out
+slurm-*.err

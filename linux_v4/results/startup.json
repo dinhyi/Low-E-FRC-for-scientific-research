@@ -1,0 +1,8 @@
+{
+  "max_B_error_T": 0.0,
+  "max_E_error_Vm": 7.275957614183426e-12,
+  "max_relative_n_error": 2.4424906541753444e-14,
+  "max_Ti_error_eV": 2.8421709430404007e-12,
+  "rms_Ti_error_eV": 6.264453247953617e-13,
+  "max_divB_Tpm": 1.942890293094024e-14
+}

@@ -1,0 +1,34 @@
+{
+  "reference": "v4/hill112",
+  "trial": {
+    "name": "hill112",
+    "profile": "hill",
+    "factor": "grid",
+    "cells": 112,
+    "seed": 17,
+    "dt_ns": 1.0,
+    "sub": 4,
+    "method": "matched",
+    "duration_ns": 120,
+    "sample_ns": 20
+  },
+  "model": {
+    "radius": 0.4,
+    "peak": 2e+21,
+    "ti": 750.0,
+    "fraction": 0.1,
+    "screen_start": 0.52,
+    "screen_end": 0.76,
+    "half_box": 0.8
+  },
+  "ppc": 64,
+  "steps": 120,
+  "versions": {
+    "python": "3.11.10",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "warpx": "26.10"
+  },
+  "threads": "16",
+  "job": "1438467"
+}
