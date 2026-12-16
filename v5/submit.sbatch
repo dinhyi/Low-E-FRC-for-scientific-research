@@ -33,19 +33,29 @@ test -x "$binary" && test -x "$python_bin" || { echo "Missing HIP executable or 
 run_python() {
     env -u LD_LIBRARY_PATH -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 "$python_bin" -Bu "$@"
 }
-run_python "$root/v5/prepare.py" --cells "$cells" --steps "$steps" --build "$root/build" --out "$run_dir"
+initial_args=()
+if [[ -n ${FRC_INITIAL_JOB:-} ]]; then
+    initial_args+=(--initial-job "$FRC_INITIAL_JOB")
+fi
+run_python "$root/v5/prepare.py" --cells "$cells" --steps "$steps" --build "$root/build" --out "$run_dir" "${initial_args[@]}"
 cd "$run_dir"
 module list > modules.txt 2>&1
 mpirun --version > mpi.txt
 ldd "$binary" > libraries.txt
 if grep -F 'not found' libraries.txt; then exit 3; fi
-echo "Preparing Hill initial state at $(date -Is)"
-run_python "$root/v5/initial.py" --cells "$cells" --out initial
-test "$(cat initial/ready.txt)" = "$cells"
-cp initial/loading.json loading.json
+if [[ -n ${FRC_INITIAL_JOB:-} ]]; then
+    initial_dir="$root/runs/job-$FRC_INITIAL_JOB/initial"
+    echo "Reading the same initial state as job $FRC_INITIAL_JOB at $(date -Is)"
+else
+    echo "Preparing Hill initial state at $(date -Is)"
+    initial_dir="$run_dir/initial"
+    run_python "$root/v5/initial.py" --cells "$cells" --out "$initial_dir"
+fi
+test "$(cat "$initial_dir/ready.txt")" = "$cells"
+cp "$initial_dir/loading.json" loading.json
 
 echo "Starting WarpX on eight DCUs at $(date -Is)"
-LOW_E_FRC_INIT=initial mpirun -n 8 -x LOW_E_FRC_INIT bash "$root/v5/rank.sh" "$binary" inputs > warpx.log 2>&1 || {
+LOW_E_FRC_INIT="$initial_dir" mpirun -n 8 -x LOW_E_FRC_INIT bash "$root/v5/rank.sh" "$binary" inputs > warpx.log 2>&1 || {
     tail -60 warpx.log
     exit 1
 }

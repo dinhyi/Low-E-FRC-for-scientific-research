@@ -16,7 +16,7 @@ FILES += ["linux_v4/" + name for name in (
 FILES += ["v5/" + name for name in (
     "LowEFRC.H", "env.sh", "integrate.py", "build.sh", "initial.py", "prepare.py",
     "submit.sbatch", "rank.sh", "verify.py", "reference112.csv", "grid_report.py",
-    "PARAMETERS.md", "parameters.csv", "README.md")]
+    "field_peaks.py", "PARAMETERS.md", "parameters.csv", "README.md")]
 
 
 def main():

@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from v5.initial import BYTES_PER_CELL
+from v5.initial import BLOCKS, BYTES_PER_CELL
 from hill import Hill, MP, MU, Q
 from plotfile import vismf_meta
 
@@ -98,6 +98,37 @@ def prepare(cells, steps):
     return cfg, deck
 
 
+def use_existing_initial(cfg, job, runs):
+    """Share an already checked 160³ initial state. Always start at step zero."""
+    if not re.fullmatch(r"[1-9][0-9]*", job) or (cfg["cells"], cfg["steps"]) != (160, 1600):
+        raise ValueError("Initial data reuse requires a 160³ short-run job ID and 1600 target steps")
+    folder = runs.resolve(strict=True) / f"job-{job}"
+    initial = folder / "initial"
+    if folder.is_symlink() or initial.is_symlink():
+        raise ValueError("Expected an original job directory and original initial data")
+    previous = json.loads((folder / "parameters.json").read_text())
+    done = json.loads((folder / "execution.json").read_text())
+    summary = json.loads((folder / "results/grid_summary.json").read_text())
+    keys = ("cells", "block_cells", "ranks", "model", "seed", "ppc", "particles", "dt_s", "substeps")
+    if (any(previous[k] != cfg[k] for k in keys)
+            or previous["job"] != job or previous["steps"] != 120
+            or done["job"] != job or done["returncode"] != 0 or done["steps"] != 120
+            or summary["cells"] != 160 or summary["times_ns"] != list(range(0, 121, 20))):
+        raise ValueError("Prior job does not match the required short-run setup")
+    load = json.loads((initial / "loading.json").read_text())
+    if ((initial / "ready.txt").read_text().strip() != "160"
+            or load != json.loads((folder / "loading.json").read_text())
+            or load["particles"] != cfg["particles"] or abs(load["kinetic_eV"] - cfg["model"]["ti"]) > 1.e-7):
+        raise ValueError("The stored loading statistics are inconsistent")
+    for block in BLOCKS:
+        path = initial / "block_{}{}{}.bin".format(*block)
+        if path.is_symlink() or not path.is_file() or path.stat().st_size != cfg["initial_bytes"] // 8:
+            raise ValueError(f"Missing or incomplete block {path}")
+    cfg.update(initial_from_job=job, initial_directory=str(initial),
+               budget_bytes=math.ceil(1.15 * cfg["fields_bytes_estimate"]) + 250_000_000)
+    return initial
+
+
 def check_space(folder, cfg):
     available = shutil.disk_usage(folder).free
     if "FRC_QUOTA_FREE_BYTES" in os.environ:
@@ -162,6 +193,7 @@ def main():
     parser.add_argument("--cells", type=int, choices=(112, 160), default=112)
     parser.add_argument("--steps", type=int, choices=(120, 1600), default=120)
     parser.add_argument("--build", type=Path, help="check the isolated HIP executable before loading")
+    parser.add_argument("--initial-job", help="reuse the initial files from a successful 160³, 120 ns job")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--out", type=Path, help="new run directory, omit for a dry run")
     mode.add_argument("--finish", type=Path, help="audit a completed WarpX run")
@@ -172,6 +204,9 @@ def main():
     cfg, deck = prepare(args.cells, args.steps)
     if args.build:
         cfg["build"] = check_build(args.build)
+    if args.initial_job:
+        runs = args.out.parent if args.out else ROOT / "runs"
+        use_existing_initial(cfg, args.initial_job, runs)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         check_space(args.out.parent, cfg)

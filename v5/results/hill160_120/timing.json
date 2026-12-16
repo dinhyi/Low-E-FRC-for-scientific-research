@@ -1,0 +1,9 @@
+{
+  "job": "1438721",
+  "evolve_s": 29.85759375,
+  "mean_step_s": 0.2488132812,
+  "median_step_s": 0.229661935,
+  "n_steps": 120,
+  "max_weight_rel_difference": 4.440892098500626e-15,
+  "log_no_warnings": true
+}

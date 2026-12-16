@@ -1,0 +1,18 @@
+{
+  "returncode": 0,
+  "job": "1438683",
+  "devices": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "steps": 120,
+  "substeps": 4,
+  "frames": 7,
+  "seconds_including_initialization": 40.7388277053833
+}
