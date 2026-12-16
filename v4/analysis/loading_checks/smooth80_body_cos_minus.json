@@ -1,0 +1,54 @@
+{
+  "trial": {
+    "name": "smooth80_body_cos_minus",
+    "profile": "smooth",
+    "factor": "controlled_n4",
+    "cells": 80,
+    "seed": 17,
+    "dt_ns": 1.0,
+    "sub": 4,
+    "method": "matched",
+    "duration_ns": 2,
+    "sample_ns": 1,
+    "wave": "cos",
+    "sign": -1,
+    "amplitude": 0.01,
+    "orientation": "body"
+  },
+  "inputs_sha256": "5c69171e6c827634077531f8621cd4010222af08d097a665ba27ad6e66dc465a",
+  "startup": {
+    "max_B_error_T": 0.0,
+    "max_E_error_Vm": 7.275957614183426e-12,
+    "max_relative_n_error": 1.9095836023552692e-14,
+    "max_Ti_error_eV": 2.9558577807620168e-12,
+    "rms_Ti_error_eV": 6.626953890487761e-13,
+    "max_divB_Tpm": 1.8318679906315083e-13
+  },
+  "loading": {
+    "weight": 1.0459813479262363e+21,
+    "bulk_proper_ms": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "kinetic_eV": 750.0,
+    "particles": 32768000,
+    "radial": [
+      0.01327319,
+      0.00085672
+    ],
+    "m4": 15.006055843564198,
+    "m6": 105.03567500957732,
+    "speed_over_3sigma_pct": 2.9706572412066268,
+    "speed_over_4sigma_pct": 0.11025015845558103,
+    "position_seed": null
+  },
+  "maximum_change_Bz_T": 0.0008478227577169983,
+  "probe": {
+    "max_fraction": 0.00999630729461939,
+    "relative_weight_change": 2.220446049250313e-16,
+    "max_density_change_m3": 1.904118356495486e+19,
+    "max_E_Vm": 31520.242170321526,
+    "max_plane_fraction_change": 6.856910336444122e-19
+  }
+}

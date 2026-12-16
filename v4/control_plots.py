@@ -15,7 +15,7 @@ SPECS = {
         "05     粒子抽样","更换随机数后，四次起伏是否还在相同位置？",
         "上排比较磁场变化的幅度。下排把三种抽样的复数分量两两比较，保留相位。相似度接近 1 表明波峰的位置和空间分布都接近。",
         [("96_1600","种子 17",INK,"-"),("_seed53","种子 53",ORANGE,"--"),("_seed101","种子 101",TEAL,":")],
-        "三次模拟只改变初始速度的随机抽样。初期信号较弱，角度与相似度容易波动。不同种子下可重复出现的扰动也可能来自离散误差。"),
+        "同一位置、权重和加载方法，改变速度抽样的随机种子。下排纵轴已放大。初期信号较弱，相似度容易波动。重复出现的扰动也可能来自离散误差。"),
     "loading":(
         "06     粒子加载","位置和速度分别改变后，磁场和密度怎样变化？",
         "两次随机改变格内位置，并与规则放宽间距作比较。橙线取消速度二阶矩和尾部校正。各组初始电荷密度、磁场和电场一致。",
@@ -105,7 +105,7 @@ def control(key):
             for (l,r),(_,_,color,ls) in zip(combinations(tests,2),spec):
                 cosine = [overlap(l.b[i],r.b[i],l.w)["cosine"] for i in range(1,len(time))]
                 a[2+j].plot(time[1:],cosine,color=color,ls=ls,lw=2,label=f"{l.trial.seed} 和 {r.trial.seed}")
-            a[2+j].set_ylim(-.1,1.08)
+            a[2+j].set_ylim(.75,1.015)
             a[2+j].legend(ncol=3,loc="lower right",fontsize=9.4,columnspacing=1.1)
             label_axis(a[2+j],label+" · 三维空间相似度")
         elif key=="time":
