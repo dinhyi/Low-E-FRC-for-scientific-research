@@ -1,0 +1,8 @@
+runs/
+logs/
+build/
+source/
+__pycache__/
+*.log
+slurm-*.out
+slurm-*.err
