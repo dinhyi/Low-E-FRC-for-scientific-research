@@ -1,0 +1,27 @@
+2026-12-17T15:34:03+08:00
+patching file HybridPICSolveE.cpp
+Ex zero/transition/full 523228 212308 3411824
+Ey zero/transition/full 523228 212308 3411824
+Ez zero/transition/full 523228 212308 3411824
+28 warnings generated when compiling for host.
+dcc: warning: argument unused during compilation: '-Xoffload-linker --whole-archive' [-Wunused-command-line-argument]
+bin/warpx.3d 139225400
+V5 original executable unchanged. Experiment binary ready.
+326M	experiments/02_v5_peripheral_hyper_resistivity_4us/build
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:36 runs/job-1438721/initial/block_000.bin
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:36 runs/job-1438721/initial/block_001.bin
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:36 runs/job-1438721/initial/block_010.bin
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:36 runs/job-1438721/initial/block_011.bin
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:37 runs/job-1438721/initial/block_100.bin
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:37 runs/job-1438721/initial/block_101.bin
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:37 runs/job-1438721/initial/block_110.bin
+-rw------- 1 qiuruiustc accqdbu6ni 462848000 Dec 16 16:37 runs/job-1438721/initial/block_111.bin
+free 4810866688 budget 1945744000 initial $HOME/low_e_frc/v5/runs/job-1438721/initial
+free 4810866688 budget 1945744000 initial $HOME/low_e_frc/v5/runs/job-1438721/initial
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48876224512 4810866688      92% /public
+1448410
+1448411
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1448411 hx1hdnormal01  V5-eta1e-9     qiuruiustc     PD       0:00      1 (None)
+           1448410 hx1hdnormal01  V5-eta3e-10    qiuruiustc     PD       0:00      1 (None)

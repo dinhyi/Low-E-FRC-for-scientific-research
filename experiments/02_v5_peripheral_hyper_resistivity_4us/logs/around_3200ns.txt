@@ -1,0 +1,9 @@
+2026-12-17T16:00:27+08:00
+1448410
+6377 Emax(V/m) 9.93966057282198e+05 Bmax(T) 1.10812592362009e+00 first step over 5626
+dK(%) 0.864547
+1448411
+6336 Emax(V/m) 8.53631046864962e+05 Bmax(T) 1.00776733832344e+00 first step over 5980
+dK(%) -1.14672
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 50794070016 2893021184      95% /public

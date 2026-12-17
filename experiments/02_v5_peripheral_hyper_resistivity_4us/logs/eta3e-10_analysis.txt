@@ -1,0 +1,12 @@
+2026-12-17T16:07:58+08:00
+0 5.09 s both 64 p90 0.0014529007011589434
+1600 8.79 s both 64 p90 11.549837033487117
+2400 11.92 s both 64 p90 11.191685967560684
+3200 15.2 s both 64 p90 17.373750190259894
+4000 19.24 s both 63 p90 19.381433964684323
+JobID,Submit,Start,End,Elapsed,Timelimit,State,ExitCode,AllocTRES,fields_bytes
+1448410,2026-12-17T15:34:08,2026-12-17T15:34:20,2026-12-17T16:07:07,00:32:47,01:15:00,COMPLETED,0:0,"billing=128,cpu=128,gres/dcu=8,mem=486G,node=1",1474623529
+ {'job': '1448410', 'steps': 8000, 'magnetic_half_steps': 16000, 'accepted_substeps': 64000, 'rejected_substeps': 0, 'elapsed_warpx_s': np.float64(1955.692924), 'mean_step_s': np.float64(0.2444616155), 'median_step_s': np.float64(0.2421767545), 'no_warning_markers': 2} 674086
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51976863744 1710227456      97% /public
+2026-12-17T16:08:22+08:00

@@ -1,0 +1,2 @@
+JobID,Submit,Start,End,Elapsed,Timelimit,State,ExitCode,AllocTRES,fields_bytes
+1448410,2026-12-17T15:34:08,2026-12-17T15:34:20,2026-12-17T16:07:07,00:32:47,01:15:00,COMPLETED,0:0,"billing=128,cpu=128,gres/dcu=8,mem=486G,node=1",1474623529

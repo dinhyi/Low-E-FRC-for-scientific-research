@@ -1,0 +1,11 @@
+2026-12-17T15:50:18+08:00
+1448410
+294941011	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields/step000000
+294941110	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields/step003200
+3201 0-1.6us Emax(V/m) 1.41037184431792e+05 Bmax(T) 9.00240614157345e-01
+dK(%) -0.0439047
+1448411
+294941010	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/fields/step000000
+294941109	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/fields/step003200
+3201 0-1.6us Emax(V/m) 1.43943186575252e+05 Bmax(T) 8.87962258946974e-01
+dK(%) -0.825734

@@ -1,0 +1,30 @@
+2026-12-17T15:35:07+08:00
+1448410
+hybrid_pic_model.n_floor = 1e+20        # 1e+20
+hybrid_pic_model.plasma_hyper_resistivity(rho,B) = 3.e-10
+hybrid_pic_model.substeps = 8           # 8
+warpx.const_dt = 5.e-10                 # 5.0000000000000003e-10
+warpx.use_filter = 0
+HIP initialized with 8 devices.
+[HybridPICModel] Resistivity configuration
+  global plasma_resistivity(rho,J,t) = 0.0
+Low-E FRC initialized: cells=160 particles=262144000
+Evolve time = 33.14016146 s; This step = 0.236130441 s; Avg. per step = 0.2317493808 s
+
+STEP 144 starts ...
+1448411
+hybrid_pic_model.n_floor = 1e+20        # 1e+20
+hybrid_pic_model.plasma_hyper_resistivity(rho,B) = 1.e-9
+hybrid_pic_model.substeps = 8           # 8
+warpx.const_dt = 5.e-10                 # 5.0000000000000003e-10
+warpx.use_filter = 0
+HIP initialized with 8 devices.
+[HybridPICModel] Resistivity configuration
+  global plasma_resistivity(rho,J,t) = 0.0
+Low-E FRC initialized: cells=160 particles=262144000
+STEP 127 starts ...
+B-field update 1st half: 4 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.25, m_substeps = 8)
+B-field update 2nd half: 4 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.25, m_substeps = 8)
+326M	experiments/02_v5_peripheral_hyper_resistivity_4us/build
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49311383552 4375707648      92% /public

@@ -1,0 +1,73 @@
+--- a/HybridPICSolveE.cpp
++++ b/HybridPICSolveE.cpp
+@@ -32,6 +32,25 @@
+ #if !defined(WARPX_DIM_RZ) && !defined(WARPX_DIM_RCYLINDER) && !defined(WARPX_DIM_RSPHERE)
+ namespace
+ {
++    // begin peripheral weight
++    AMREX_GPU_HOST_DEVICE AMREX_FORCE_INLINE
++    amrex::Real peripheral_weight (amrex::GpuArray<amrex::Real,3> const& lo,
++                                   amrex::GpuArray<amrex::Real,3> const& h,
++                                   amrex::GpuArray<int,3> const& stag,
++                                   int i, int j, int k)
++    {
++        // AMReX stagger: 1 = node, 0 = cell centre. V5 index origin is (0,0,0).
++        const Real x = lo[0] + h[0]*(i + 0.5*(1-stag[0]));
++        const Real y = lo[1] + h[1]*(j + 0.5*(1-stag[1]));
++        const Real z = lo[2] + h[2]*(k + 0.5*(1-stag[2]));
++        const Real r2 = x*x + y*y + z*z;
++        if (r2 <= 0.50*0.50) { return 0.0; }
++        if (r2 >= 0.56*0.56) { return 1.0; }
++        const Real u = (std::sqrt(r2)-0.50)/0.06;
++        return u*u*u*(10.0 + u*(-15.0 + 6.0*u));
++    }
++    // end peripheral weight
++
+     /** Endpoint-min nodal decision density for vacuum_seam_switch_mode =
+      *  "node": the minimum nodal rho over the staggered component's edge
+      *  endpoints (the same nodes the legacy edge average reads).
+@@ -1056,6 +1075,8 @@
+     const VacuumSeamSwitchMode switch_mode = hybrid_model->m_vacuum_seam_switch_mode;
+ 
+     auto & warpx = WarpX::GetInstance();
++    const auto peripheral_lo = warpx.Geom(lev).ProbLoArray();
++    const auto peripheral_dx = warpx.Geom(lev).CellSizeArray();
+     const amrex::Real t_new = warpx.gett_new(lev);
+     ablastr::fields::VectorField Bfield_external, Efield_external;
+     if (include_external_fields) {
+@@ -1323,7 +1344,10 @@
+                         + T_Algo::Dyy(Jx, coefs_y, n_coefs_y, i, j, k)
+                         + T_Algo::Dzz(Jx, coefs_z, n_coefs_z, i, j, k);
+ 
+-                    Ex(i, j, k) -= eta_h(rho_val, btot_val) * nabla2Jx;
++                    const Real w_shell = peripheral_weight(peripheral_lo, peripheral_dx, Ex_stag, i, j, k);
++                    if (w_shell > 0.0) {
++                        Ex(i, j, k) -= w_shell * eta_h(rho_val, btot_val) * nabla2Jx;
++                    }
+                 }
+             }
+ 
+@@ -1401,7 +1425,10 @@
+                         + T_Algo::Dyy(Jy, coefs_y, n_coefs_y, i, j, k)
+                         + T_Algo::Dzz(Jy, coefs_z, n_coefs_z, i, j, k);
+ 
+-                    Ey(i, j, k) -= eta_h(rho_val, btot_val) * nabla2Jy;
++                    const Real w_shell = peripheral_weight(peripheral_lo, peripheral_dx, Ey_stag, i, j, k);
++                    if (w_shell > 0.0) {
++                        Ey(i, j, k) -= w_shell * eta_h(rho_val, btot_val) * nabla2Jy;
++                    }
+                 }
+             }
+ 
+@@ -1479,7 +1506,10 @@
+                         + T_Algo::Dyy(Jz, coefs_y, n_coefs_y, i, j, k)
+                         + T_Algo::Dzz(Jz, coefs_z, n_coefs_z, i, j, k);
+ 
+-                    Ez(i, j, k) -= eta_h(rho_val, btot_val) * nabla2Jz;
++                    const Real w_shell = peripheral_weight(peripheral_lo, peripheral_dx, Ez_stag, i, j, k);
++                    if (w_shell > 0.0) {
++                        Ez(i, j, k) -= w_shell * eta_h(rho_val, btot_val) * nabla2Jz;
++                    }
+                 }
+             }
+ 
