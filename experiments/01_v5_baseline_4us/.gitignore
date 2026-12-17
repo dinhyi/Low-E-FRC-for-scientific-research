@@ -1,0 +1,9 @@
+runs/
+*.tgz
+*.tar*
+*.bin
+*.np[yz]
+fields/
+private/
+*.log
+*.part

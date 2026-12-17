@@ -1,0 +1,5 @@
+free 7083130880 budget 2624041600 initial /public/home/qiuruiustc/low_e_frc/v5/runs/job-1438721/initial
+1447582
+2026-12-17T13:51:00+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 46603960320 7083130880      87% /public
