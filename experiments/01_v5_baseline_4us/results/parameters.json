@@ -51,7 +51,7 @@
   "budget_bytes": 2624041600,
   "budget_inodes": 328,
   "build": {
-    "binary": "/public/home/qiuruiustc/low_e_frc/v5/build/bin/warpx.3d.MPI.HIP.DP.PDP.EB",
+    "binary": "$HOME/low_e_frc/v5/build/bin/warpx.3d.MPI.HIP.DP.PDP.EB",
     "version": "26.11",
     "settings": {
       "WarpX_DIMS": "3",
@@ -63,7 +63,7 @@
     }
   },
   "initial_from_job": "1438721",
-  "initial_directory": "/public/home/qiuruiustc/low_e_frc/v5/runs/job-1438721/initial",
+  "initial_directory": "$HOME/low_e_frc/v5/runs/job-1438721/initial",
   "reference_job": "1438969",
   "rho_interval": 20,
   "job": "1447582",

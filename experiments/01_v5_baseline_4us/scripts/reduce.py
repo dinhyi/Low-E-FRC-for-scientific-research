@@ -69,8 +69,9 @@ def main(bundle):
         for start in range(0,len(data),4001):
             rows=data[start:start+4001]
             suffix=("_"+str(start)) if stride==1 else ""
-            np.savetxt(OUT/(name+suffix+".csv"),rows,fmt=["%d"]+["%.14e"]*(rows.shape[1]-1),
-                       delimiter=",",header="step,time_s,"+",".join(names[name]),comments="")
+            with (OUT/(name+suffix+".csv")).open("w", newline="\n", encoding="ascii") as f:
+                np.savetxt(f,rows,fmt=["%d"]+["%.14e"]*(rows.shape[1]-1),
+                           delimiter=",",header=",".join(["step","time_s",*names[name]]),comments="")
     write("replay.csv",checks)
     grid=records(files["grid.csv"])
     shell=records(files["shell.csv"])

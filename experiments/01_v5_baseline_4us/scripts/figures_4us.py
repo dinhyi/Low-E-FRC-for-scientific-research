@@ -90,11 +90,11 @@ def main():
         a[0].axhline(.5,color=ORANGE,ls="--",label="观察线 0.5")
     panel(a[1],"b    全域最大磁场（T）")
     a[1].plot(x[:,1]*1e6,x[:,9],c=BLUE,lw=1.1)
-    panel(a[2],"c    最低离子密度（10²⁰ m⁻³）")
+    panel(a[2],r"c    最低离子密度（$10^{20}\ \mathrm{m}^{-3}$）")
     a[2].plot(d["time_s"]*1e6,d["rho_min"]/Q*1e-20,c=TEAL,lw=1.35)
     a[2].axhline(1,color=ORANGE,ls="--",label="求解器密度下限")
     panel(a[3],"d    横向磁场均方根（mT）")
-    series(a[3],t,s["B_rms"]*1e3,"所有非零波数",BLUE)
+    series(a[3],t,s["B_rms"]*1e3,"全频带",BLUE)
     series(a[3],t,s["B_short_rms"]*1e3,"波长 ≤ 4 格",ORANGE,"s")
     finish(fig,a,"shell.png","短波谱取圆柱半径 0.60–0.64 m、|z| < 0.24 m 的 1588 条轴向采样线。每条线长 48 格，减去加权均值，使用 Hann 窗。")
     fig,a=start("03","磁力线绕行一圈后，返回位置有多接近起点？",
