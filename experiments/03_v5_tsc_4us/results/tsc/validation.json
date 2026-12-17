@@ -1,0 +1,27 @@
+{
+  "nodal": {
+    "points": 4096000,
+    "absolute_max": 1048576.0,
+    "max_relative": 7.001317903850772e-16,
+    "relative_l2": 1.3403903905658833e-16
+  },
+  "min_m3": 1.866347634702401e+20,
+  "max_m3": 1.9997685883053927e+21,
+  "uncorrected_CIC_weights": {
+    "points": 4096000,
+    "absolute_max": 6.405093194856628e+18,
+    "max_relative": 0.025625167428826427,
+    "relative_l2": 0.001112302721937943
+  },
+  "total_ratio": 1.0,
+  "blocks": {
+    "block_000.bin": "68cd82c766634e8748995a95e597123ce7329bef913a70c78ec07c91e3715e15",
+    "block_001.bin": "f0303245fe7eb1d0afdaba3b7f5124ad186ab72e472cf50663187b183bd6ebfd",
+    "block_010.bin": "e99fe2f3cb22fd625f205f95cabd22e51b584ac9beb4f911008c6f699bcee466",
+    "block_011.bin": "b80eb219442db345082a1ef4f79f7922200f995f3b7c9cb8044651f6dfafac46",
+    "block_100.bin": "66078f1061b9daf847bbb7a55060bb6027de8c152f1e0a304f8cbe63759711eb",
+    "block_101.bin": "8cf615a8ad68c5359961ab5b3b7e877d8e17ee08b2e5c23991956a7a3c4d38df",
+    "block_110.bin": "8a579160dfe1abbfa9e365aba649c877a13e8a8c8e2ad790d811d8fb5da3a0b1",
+    "block_111.bin": "0a7a9ec516e90ef02b3e868b91516304e6ceb7de5fd6ee5a49e15c6260832fa5"
+  }
+}

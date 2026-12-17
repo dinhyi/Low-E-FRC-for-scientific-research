@@ -1,0 +1,22 @@
+2026-12-17T19:04:37+08:00
+Filesystem               1-blocks        Used    Available Capacity Mounted on
+scnet.hx:/mnt/public  53687091200 51977912320   1709178880      97% /public
+tmpfs                540728430592   679743488 540048687104       1% /dev/shm
+2026-12-17T17:55:19+08:00
+2026-12-17T17:56:47+08:00
+WarpX cell-centred rho [C/m^3] {'points': 4096000, 'absolute_max': 6.252776074688882e-12, 'max_relative': 2.2633520394795403e-14, 'relative_l2': 4.4134782171171485e-15}
+vs 1448411 {'points': 4096000, 'absolute_max': 5.229594535194337e-12, 'max_relative': 2.2576457451986695e-14, 'relative_l2': 3.1243615732820213e-15}
+2026-12-17T19:03:59+08:00
+1449640|COMPLETED|0:0|00:01:43
+1449658|COMPLETED|0:0|01:08:41
+0 both within 10 mm 64 p90 mm 0.0014529007011589434
+1600 both within 10 mm 57 p90 mm 9.667514733389135
+2400 both within 10 mm 58 p90 mm 9.74045015162845
+3200 both within 10 mm 53 p90 mm 11.562012579747101
+4000 both within 10 mm 54 p90 mm 12.455171253751532
+JobID,Submit,Start,End,Elapsed,Timelimit,State,ExitCode,AllocTRES,fields_bytes
+1449658,2026-12-17T17:53:19,2026-12-17T17:55:18,2026-12-17T19:03:59,01:08:41,01:30:00,COMPLETED,0:0,"billing=128,cpu=128,gres/dcu=8,mem=486G,node=1",1474623524
+ {'job': '1449658', 'steps': 8000, 'magnetic_half_steps': 16000, 'accepted_substeps': 64000, 'rejected_substeps': 0, 'elapsed_warpx_s': np.float64(4021.384454), 'mean_step_s': np.float64(0.5026730567), 'median_step_s': np.float64(0.502643195), 'no_warning_markers': 2} 670271
+Filesystem              1-blocks        Used Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 53458501632 228589568     100% /public
+2026-12-17T19:05:04+08:00

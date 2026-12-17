@@ -1,0 +1,15 @@
+2026-12-17T17:53:18+08:00
+Filesystem               1-blocks        Used    Available Capacity Mounted on
+scnet.hx:/mnt/public  53687091200 51977912320   1709178880      97% /public
+tmpfs                540728422400 16721043456 524007378944       4% /dev/shm
+2026-12-17T17:51:11+08:00
+2026-12-17T17:52:41+08:00
+WarpX cell-centred rho [C/m^3] {'points': 4096000, 'absolute_max': 6.195932655828074e-12, 'max_relative': 2.2199923382224778e-14, 'relative_l2': 4.4121583890912525e-15}
+vs 1448411 {'points': 4096000, 'absolute_max': 5.343281372915953e-12, 'max_relative': 2.3512269159841064e-14, 'relative_l2': 3.1198295607034136e-15}
+2026-12-17T17:52:53+08:00
+1449640|COMPLETED|0:0|00:01:43
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51977912320 1709178880      97% /public
+1449658
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1449658 hx1hdnormal01  TSC-long       qiuruiustc     PD       0:00      1 (None)

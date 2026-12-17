@@ -1,0 +1,24 @@
+{
+  "nodal": {
+    "points": 4096000,
+    "absolute_max": 1048576.0,
+    "max_relative": 6.470127371181894e-16,
+    "relative_l2": 1.3439432172430044e-16
+  },
+  "min_m3": 1.866347634702445e+20,
+  "max_m3": 1.999768588305394e+21,
+  "uncorrected_CIC_weights": {
+    "points": 4096000,
+    "absolute_max": 6.405093194856071e+18,
+    "max_relative": 0.025625167428831672,
+    "relative_l2": 0.0011123027219379412
+  },
+  "total_ratio": 1.0,
+  "small_inverse_max_abs": 2.1316282072803006e-14,
+  "coulomb_m3": {
+    "points": 4096000,
+    "absolute_max": 1.7053025658242404e-13,
+    "max_relative": 7.287460040143499e-16,
+    "relative_l2": 1.3992490504032528e-16
+  }
+}

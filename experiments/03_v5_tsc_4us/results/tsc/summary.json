@@ -1,0 +1,17 @@
+{
+  "job": "1449658",
+  "max_weight_relative": 4.884981308350689e-15,
+  "E_max_Vm": 188213.802924305,
+  "E_peak_ns": 3722.5,
+  "B_max_T": 0.8912431016092,
+  "B_peak_ns": 3353.5,
+  "min_n_m3": 1.5456352261863532e+20,
+  "min_n_ns": 3720.0,
+  "count_over_500k": 0,
+  "density_samples_below_floor": 0,
+  "max_energy_growth_pct": 0.0,
+  "energy_growth_pct": -1.3075660652032584,
+  "max_abs_flux_change_pct": 0.5301523691974674,
+  "max_early_normalized_difference": 0.2566122341755664,
+  "max_field_relative_l2_excluding_divB": 1.2222017465323207
+}

@@ -1,0 +1,26 @@
+2026-12-17T18:00:09+08:00
+B-field update 1st half: 4 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.25, m_substeps = 8)
+B-field update 2nd half: 4 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.25, m_substeps = 8)
+STEP 421 ends. TIME = 2.105e-07 DT = 5e-10
+Evolve time = 192.5783095 s; This step = 0.46232718 s; Avg. per step = 0.457430664 s
+
+STEP 422 starts ...
+algo.particle_shape = 2                 # 2
+hybrid_pic_model.plasma_hyper_resistivity(rho,B) = 1.e-9
+hybrid_pic_model.substeps = 8           # 8
+warpx.const_dt = 5.e-10                 # 5.0000000000000003e-10
+warpx.use_filter = 0
+--- experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/inputs	2026-12-17 15:34:25.000000000 +0800
++++ experiments/03_v5_tsc_4us/runs/job-1449658/inputs	2026-12-17 17:56:47.000000000 +0800
+@@ -13,7 +13,7 @@
+ boundary.particle_hi = periodic periodic periodic
+ algo.maxwell_solver = hybrid
+ algo.current_deposition = direct
+-algo.particle_shape = 1
++algo.particle_shape = 2
+ warpx.grid_type = staggered
+ warpx.use_filter = 0
+ warpx.const_dt = 5.e-10
+294945106	experiments/03_v5_tsc_4us/runs/job-1449658/fields
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 52272562176 1414529024      98% /public

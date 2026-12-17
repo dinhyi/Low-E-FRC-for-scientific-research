@@ -1,0 +1,33 @@
+2026-12-17T17:46:36+08:00
+Filesystem                     1-blocks            Used         Available Capacity Mounted on
+scnet.hx.5:/mnt/work1 22918756703404032 775489610317824 22143267093086208       4% /work1
+drwxr-xr-x 5 root root 8192 Dec 14 19:58 /work1
+Filesystem                    1-blocks             Used        Available Capacity Mounted on
+scnet.hx1:/mnt/work2 10556042522918912 5303842113585152 5252200409333760      51% /work2
+drwxr-xr-x 174 root root 8192 Dec 14 19:58 /work2
+Filesystem                   1-blocks            Used        Available Capacity Mounted on
+scnet.hx2:/mnt/work5 1759340420661248 169713429643264 1589626991017984      10% /work5
+drwxr-xr-x 5 root root 8192 Nov 30 00:13 /work5
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51977912320 1709178880      97% /public
+drwxr-xr-x 12 qiuruiustc accqdbu6ni 8192 Dec 16 15:51 $HOME/low_e_frc/linux_v4/env
+2.4.6 3.11.10 | packaged by conda-forge | (main, Oct 16 2024, 01:27:36) [GCC 13.3.0]
+build.sh
+env.sh
+grid_report.py
+initial.py
+integrate.py
+LowEFRC.H
+parameters.csv
+PARAMETERS.md
+prepare.py
+rank.sh
+README.md
+reference112.csv
+submit.sbatch
+time_step_A
+verify.py
+total 288008
+-rw------- 1 qiuruiustc accqdbu6ni 36864089 Dec 17 15:34 Cell_D_00000
+-rw------- 1 qiuruiustc accqdbu6ni 36864091 Dec 17 15:34 Cell_D_00001
+-rw------- 1 qiuruiustc accqdbu6ni 36864091 Dec 17 15:34 Cell_D_00002

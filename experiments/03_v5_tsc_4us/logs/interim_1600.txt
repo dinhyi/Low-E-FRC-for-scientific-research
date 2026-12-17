@@ -1,0 +1,9 @@
+2026-12-17T18:25:47+08:00
+STEP 3576 ends. TIME = 1.788e-06 DT = 5e-10
+Evolve time = 1728.189528 s; This step = 0.496307055 s; Avg. per step = 0.4832744765 s
+
+STEP 3577 starts ...
+('B4_pct', 0.694718) ('B_raw_pct', 10.532257) ('flux_change_pct', -0.044486) ('tilt_deg', 0.023614)
+10mm 57
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 52569309184 1117782016      98% /public

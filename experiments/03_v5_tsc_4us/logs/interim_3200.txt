@@ -1,0 +1,9 @@
+2026-12-17T18:51:13+08:00
+STEP 6542 ends. TIME = 3.271e-06 DT = 5e-10
+Evolve time = 3254.17579 s; This step = 0.51543308 s; Avg. per step = 0.4974282773 s
+
+STEP 6543 starts ...
+('B4_pct', 2.655839) ('B_raw_pct', 13.280908) ('flux_change_pct', -0.140491) ('tilt_deg', 0.01672)
+10mm 53
+Filesystem              1-blocks        Used Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 53161754624 525336576     100% /public

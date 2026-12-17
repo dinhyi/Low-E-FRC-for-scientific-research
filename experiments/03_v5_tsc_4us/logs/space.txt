@@ -1,0 +1,29 @@
+2026-12-17T17:45:22+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51977912320 1709178880      97% /public
+Filesystem                        Inodes      IUsed               IFree IUse% Mounted on
+scnet.hx:/mnt/public 9223372036854775807 2743078073 9223372034111697734    1% /public
+HOME=$HOME
+/data ext4
+/public nfs
+/work1 nfs
+/work5 nfs
+/work2 nfs
+drwxr-xr-x 5 root root 4096 Dec  9 15:03 /data
+/dev/nvme5n1p1 3779301580800 496258420736 3090988654592      14% /data
+drwxrwxrwt. 1 root root 7331840 Dec 17 17:45 /tmp
+/dev/sda3      940268523520 844820287488 47609790464      95% /
+drwxrwxrwt 50 root root 4220 Dec 17 17:35 /dev/shm
+tmpfs          540819075072 19365662720 521453412352       4% /dev/shm
+-rwx------ 1 qiuruiustc accqdbu6ni 133M Dec 17 15:33 experiments/02_v5_peripheral_hyper_resistivity_4us/build/bin/warpx.3d
+9092	runs/job-1438683/initial
+3702792574	runs/job-1438721/initial
+708294844	runs/job-1438683/fields
+2064594796	runs/job-1438721/fields
+4424122842	runs/job-1438778/fields
+884831246	runs/job-1438969/fields
+1474713641	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields
+1474713636	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/fields
+2064591483	experiments/01_v5_baseline_4us/runs/job-1447582/fields
+49G	$HOME
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
