@@ -1,0 +1,33 @@
+2026-12-17T21:39:15+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 50397708288 3289382912      94% /public
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+2064594796	runs/job-1438721/fields
+589886064	runs/job-1438778/fields
+884831246	runs/job-1438969/fields
+1474713641	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields
+1474713636	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/fields
+1474713636	experiments/03_v5_tsc_4us/runs/job-1449658/fields
+1474713644	experiments/04_v6a_body_diagonal_tsc_4us/runs/job-1450617/fields
+azimuth.py
+compare.py
+equilibrium.py
+independent.py
+mesh.py
+reduce_run.py
+solver.py
+step000000
+step000020
+step000040
+step000060
+step000080
+step000100
+step000120
+step000000
+step003200
+step004800
+step006400
+step008000
+1438721|COMPLETED|00:02:12|0:0
+1438778|COMPLETED|00:06:49|0:0
+1448410|COMPLETED|00:32:47|0:0

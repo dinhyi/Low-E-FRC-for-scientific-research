@@ -1,0 +1,33 @@
+2026-12-17T21:45:14.408821
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 50397708288 3289382912      94% /public
+1438721|COMPLETED|0:0 $HOME/low_e_frc/v5/runs/job-1438721/fields {'sha256': '9a7c7c31c87b37dda6e4fffad700622d20d1e7aaee0a8fb4822bbd782dd87d13', 'files': 72, 'bytes': 1769547336, 'archives': ['private/1438721/step000000.zip', 'private/1438721/step000020.zip', 'private/1438721/step000040.zip', 'private/1438721/step000060.zip', 'private/1438721/step000080.zip', 'private/1438721/step000120.zip']}
+1448410|COMPLETED|0:0 $HOME/low_e_frc/v5/experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields {'sha256': '318e595bd960b7b786a940896ee879c4a53fb97ca994c3df470c32d77ad11c61', 'files': 48, 'bytes': 1179698803, 'archives': ['private/1448410/step000000.zip', 'private/1448410/step003200.zip', 'private/1448410/step004800.zip', 'private/1448410/step006400.zip']}
+2026-12-17T21:45:23.631475
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 50397708288 3289382912      94% /public
+$HOME/low_e_frc/v5/runs/job-1438721/fields/step000000 294924487 bytes SHA256 verified
+$HOME/low_e_frc/v5/runs/job-1438721/fields/step000020 294924529 bytes SHA256 verified
+$HOME/low_e_frc/v5/runs/job-1438721/fields/step000040 294924580 bytes SHA256 verified
+$HOME/low_e_frc/v5/runs/job-1438721/fields/step000060 294924580 bytes SHA256 verified
+$HOME/low_e_frc/v5/runs/job-1438721/fields/step000080 294924580 bytes SHA256 verified
+$HOME/low_e_frc/v5/runs/job-1438721/fields/step000120 294924580 bytes SHA256 verified
+released 1438721 72 1769547336
+2026-12-17T21:45:23.933070
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48627712000 5059379200      91% /public
+2026-12-17T21:45:23.942666
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48627712000 5059379200      91% /public
+$HOME/low_e_frc/v5/experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields/step000000 294924627 bytes SHA256 verified
+$HOME/low_e_frc/v5/experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields/step003200 294924726 bytes SHA256 verified
+$HOME/low_e_frc/v5/experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields/step004800 294924724 bytes SHA256 verified
+$HOME/low_e_frc/v5/experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields/step006400 294924726 bytes SHA256 verified
+released 1448410 48 1179698803
+2026-12-17T21:45:24.236948
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 47448064000 6239027200      89% /public
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 47448064000 6239027200      89% /public
+1474713636	experiments/03_v5_tsc_4us/runs/job-1449658/fields
+1474713644	experiments/04_v6a_body_diagonal_tsc_4us/runs/job-1450617/fields

@@ -1,0 +1,5 @@
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 47448064000 6239027200      89% /public
+1451187
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1451187 hx1hdnormal01  GS-zero        qiuruiustc     PD       0:00      1 (None)

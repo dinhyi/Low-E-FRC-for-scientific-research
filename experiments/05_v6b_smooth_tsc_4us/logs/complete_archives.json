@@ -1,0 +1,28 @@
+{
+  "1438721": {
+    "sha256": "f21d5d0715d2e0ca05e8df22908bd44f4ba1d1d919b411a8d68a9f11415a09ff",
+    "files": 84,
+    "bytes": 2064471916,
+    "archives": [
+      "private/1438721/step000000.zip",
+      "private/1438721/step000020.zip",
+      "private/1438721/step000040.zip",
+      "private/1438721/step000060.zip",
+      "private/1438721/step000080.zip",
+      "private/1438721/step000100.zip",
+      "private/1438721/step000120.zip"
+    ]
+  },
+  "1448410": {
+    "sha256": "c03a306b6c7c1b5411cd6858ffd314a00a0932cd322026dc517a74534561a2f5",
+    "files": 60,
+    "bytes": 1474623529,
+    "archives": [
+      "private/1448410/step000000.zip",
+      "private/1448410/step003200.zip",
+      "private/1448410/step004800.zip",
+      "private/1448410/step006400.zip",
+      "private/1448410/step008000.zip"
+    ]
+  }
+}

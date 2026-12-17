@@ -1,0 +1,12 @@
+{'axis': 'smooth', 'time_ns': 4000, 'rs_m': 0.39653398565531395, 'z_plus_m': 0.4506345705920617, 'z_minus_m': 0.45208184976293114, 'elongation': 1.1382585768318942, 'tilt_deg': np.float64(0.6284123459373554), 'ellipse_pct': np.float64(0.5291325113535783), 'gap_m2': np.float64(0.01453130912040482), 'short_mT': np.float64(9.324229053262028)}
+smooth 0 93.98976357788337 64
+smooth 1600 93.95831898810908 57
+smooth 2400 93.88062317990656 49
+smooth 3200 93.38531346321392 32
+smooth 4000 90.59902544189498 17
+JobID,Submit,Start,End,Elapsed,Timelimit,State,ExitCode,AllocTRES,fields_bytes
+1451220,2026-12-17T21:50:08,2026-12-17T21:51:14,2026-12-17T23:00:42,01:09:28,01:30:00,COMPLETED,0:0,"billing=128,cpu=128,gres/dcu=8,mem=486G,node=1",1474623524
+ {'job': '1451220', 'steps': 8000, 'magnetic_half_steps': 16000, 'accepted_substeps': 64000, 'rejected_substeps': 0, 'elapsed_warpx_s': np.float64(4022.981781), 'mean_step_s': np.float64(0.5028727226), 'median_step_s': np.float64(0.5028103985), 'no_warning_markers': 2} 673335
+f3afe455da1a51e6b5f8e51efa3d00f4d73db4264be627fe19f3a51018be4440  experiments/05_v6b_smooth_tsc_4us/smooth.tar.gz
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48928653312 4758437888      92% /public

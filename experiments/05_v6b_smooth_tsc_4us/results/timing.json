@@ -1,0 +1,11 @@
+{
+  "job": "1451220",
+  "steps": 8000,
+  "magnetic_half_steps": 16000,
+  "accepted_substeps": 64000,
+  "rejected_substeps": 0,
+  "elapsed_warpx_s": 4022.981781,
+  "mean_step_s": 0.5028727226,
+  "median_step_s": 0.5028103985,
+  "no_warning_markers": 2
+}

@@ -1,0 +1,9 @@
+private/
+runs/
+zero/
+fields/
+*.bin
+*.npy
+*.zip
+*.tar*
+__pycache__/

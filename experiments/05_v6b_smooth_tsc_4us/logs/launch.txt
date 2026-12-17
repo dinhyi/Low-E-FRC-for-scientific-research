@@ -1,0 +1,16 @@
+2026-12-17T21:50:08+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 47448064000 6239027200      89% /public
+1451187|COMPLETED|00:02:27|0:0
+{
+  "passed": true,
+  "job": "1451187",
+  "vs_target": {
+    "points": 4096000,
+    "absolute_max": 6.195932655828074e-12,
+    "max_relative": 2.3304945701517546e-14,
+    "relative_l2": 4.397417377488356e-15
+  },
+1451220
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1451220 hx1hdnormal01  GS-long        qiuruiustc     PD       0:00      1 (None)

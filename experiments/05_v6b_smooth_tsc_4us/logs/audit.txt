@@ -1,0 +1,30 @@
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 50397708288 3289382912      94% /public
+experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields:
+step000000
+step003200
+step004800
+step006400
+step008000
+
+runs/job-1438721/fields:
+step000000
+step000020
+step000040
+step000060
+step000080
+step000100
+step000120
+{
+  "returncode": 0,
+  "job": "1448410",
+  "devices": [
+    "0",
+    "1",
+    "2",
+    "3",
+1438721|COMPLETED|0:0
+1448410|COMPLETED|0:0
+$HOME/low_e_frc/v5
+2064594796	runs/job-1438721/fields
+1474713641	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields
