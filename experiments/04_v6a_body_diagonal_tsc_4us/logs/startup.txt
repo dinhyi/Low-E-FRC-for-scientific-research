@@ -1,0 +1,26 @@
+2026-12-17T20:05:46+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48916070400 4771020800      92% /public
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1450617 hx1hdnormal01  Body-long      qiuruiustc     PD       0:00      1 (Priority)
+axis,time_ns,method,field,total_pct,n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,absolute1,absolute2,absolute3,absolute4,absolute5,absolute6
+z,0,FieldSpace,B,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.909618857156425e-13,3.9706425579383425e-15,6.092023215810139e-15,0.007840839459848072,5.652199697985316e-15,3.723474143491635e-15
+{
+  "weight": 1.039793288275465e+21,
+  "bulk_proper_ms": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "kinetic_eV": 749.9999999999989,
+  "particles": 262144000,
+  "radial": [
+    0.01327319,
+    0.00085672
+  ],
+  "m4": 15.009331922628514,
+  "m6": 105.07901245086624,
+  "speed_over_3sigma_pct": 2.9769408500827867,
+  "speed_over_4sigma_pct": 0.11013889028468896,
+  "position_seed": null
+}

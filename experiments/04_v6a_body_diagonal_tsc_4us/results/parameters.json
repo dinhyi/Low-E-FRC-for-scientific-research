@@ -1,0 +1,123 @@
+{
+  "model": {
+    "radius": 0.4,
+    "peak": 2e+21,
+    "ti": 750.0,
+    "fraction": 0.1,
+    "screen_start": 0.52,
+    "screen_end": 0.76,
+    "half_box": 0.8,
+    "te_eV": 150.0,
+    "n_bg_m3": 2e+20,
+    "length_m": 0.8,
+    "elongation": 1.0,
+    "radius_O_m": 0.282842712474619,
+    "center_Bz_T": -0.7223998172664284,
+    "uniform_Bz_T": 0.48159987817761896,
+    "closed_flux_mWb": 90.77943835515285,
+    "mean_inside_m3": 1.0228571428571429e+21,
+    "ion_thermal_speed_1D_ms": 268032.1782407989,
+    "ion_skin_depth_peak_m": 0.0050917675529241835,
+    "gyroperiod_at_center_s": 9.080079118157806e-08,
+    "thermal_gyroradius_at_center_m": 0.005477869704231849,
+    "edge_scale_m": 0.005555555555555557,
+    "alfven_time_reference_s": 1.1352752931467775e-06
+  },
+  "cells": 160,
+  "block_cells": 80,
+  "ranks": 8,
+  "dx_m": 0.01,
+  "dt_s": 5e-10,
+  "steps": 8000,
+  "every": 40,
+  "snapshot_steps": [
+    0,
+    3200,
+    4800,
+    6400,
+    8000
+  ],
+  "seed": 17,
+  "ppc": 64,
+  "particles": 262144000,
+  "substeps": 8,
+  "hall_estimate": 0.11100501146780485,
+  "gyro_estimate": 0.05708791532506854,
+  "particle_crossing_estimate": 0.08040965347223966,
+  "initial_bytes": 3702784000,
+  "fields_bytes_estimate": 1474560000,
+  "budget_bytes": 1650000000,
+  "budget_inodes": 280,
+  "build": {
+    "binary": "/public/home/qiuruiustc/low_e_frc/v5/experiments/02_v5_peripheral_hyper_resistivity_4us/build/bin/warpx.3d",
+    "version": "26.11",
+    "settings": {
+      "WarpX_DIMS": "3",
+      "WarpX_COMPUTE": "HIP",
+      "WarpX_MPI": "ON",
+      "WarpX_PYTHON": "OFF",
+      "WarpX_PRECISION": "DOUBLE",
+      "WarpX_PARTICLE_PRECISION": "DOUBLE"
+    },
+    "patch": "peripheral.patch"
+  },
+  "initial_from_job": null,
+  "initial_directory": "node-local temporary directory",
+  "reference_job": "1438969",
+  "rho_interval": 20,
+  "job": "1450617",
+  "start_unix": 1797509317.0530796,
+  "group": "body",
+  "eta_H_ohm_m3": 1e-09,
+  "profile_m": [
+    0.5,
+    0.56
+  ],
+  "control_job": "1449658",
+  "use_filter": false,
+  "eta_ohm_m": 0.0,
+  "baseline_commit": "b43481f",
+  "particle_shape": 2,
+  "zero_job": "1450565",
+  "orientation": {
+    "grid": 160,
+    "dx_mm": 10.0,
+    "orientation": "body",
+    "direction": [
+      0.5773502691896258,
+      0.5773502691896258,
+      0.5773502691896258
+    ],
+    "mean_density": 2.5385578327037683e+20,
+    "min_weight_over_bg": 0.9527112944886068,
+    "peak_node_over_target": 0.9986171818662609,
+    "pressure_error_pct": 1.2884328329721664,
+    "E_kinetic_error_pct": 3.682099231082609,
+    "max_abs_divB": 1.1546319456101628e-12,
+    "max_abs_divJext": 1.800799509510398e-06,
+    "peak_B_T": 0.8194078689285206,
+    "peak_E_Vm": 51662.821567284365,
+    "mean_B_T": [
+      0.2780518193075393,
+      0.2780518193075393,
+      0.2780518193075393
+    ],
+    "basis": [
+      [
+        0.7071067811865475,
+        0.408248290463863,
+        0.5773502691896258
+      ],
+      [
+        -0.7071067811865475,
+        0.408248290463863,
+        0.5773502691896258
+      ],
+      [
+        0.0,
+        -0.816496580927726,
+        0.5773502691896258
+      ]
+    ]
+  }
+}

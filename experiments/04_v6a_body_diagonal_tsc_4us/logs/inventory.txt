@@ -1,0 +1,38 @@
+2026-12-17T19:52:28+08:00
+Filesystem              1-blocks        Used Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 53458501632 228589568     100% /public
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+708294844	runs/job-1438683/fields
+2064594796	runs/job-1438721/fields
+4424122842	runs/job-1438778/fields
+884831246	runs/job-1438969/fields
+1474713641	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields
+1474713636	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/fields
+1474713636	experiments/03_v5_tsc_4us/runs/job-1449658/fields
+-rwx------ 1 qiuruiustc accqdbu6ni 139225400 Dec 17 15:33 experiments/02_v5_peripheral_hyper_resistivity_4us/build/bin/warpx.3d
+cases4.py
+data.py
+extensions.py
+fixed_particles.py
+loading.py
+measure.py
+response.py
+rotated.py
+run.py
+wide.py
+analysis.py
+analyze.sh
+bundle.py
+inputs_1448411
+job.py
+launch.sh
+run.sbatch
+tsc.py
+180
+total 33K
+drwx------  3 qiuruiustc accqdbu6ni 8.0K Dec 16 16:42 .
+drwx------ 17 qiuruiustc accqdbu6ni 8.0K Dec 16 16:48 ..
+-rw-------  1 qiuruiustc accqdbu6ni  802 Dec 16 16:42 Header
+drwx------  2 qiuruiustc accqdbu6ni 8.0K Dec 16 16:42 Level_0
+-rw-------  1 qiuruiustc accqdbu6ni  549 Dec 16 16:42 WarpXHeader
+-rw-------  1 qiuruiustc accqdbu6ni 6.3K Dec 16 16:42 warpx_job_info

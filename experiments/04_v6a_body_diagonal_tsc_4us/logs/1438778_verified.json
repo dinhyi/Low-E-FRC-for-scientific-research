@@ -1,0 +1,38 @@
+{
+  "approved_snapshots": [
+    "step000000",
+    "step000020",
+    "step000060",
+    "step000100",
+    "step000120",
+    "step000200",
+    "step000400",
+    "step000600",
+    "step000800",
+    "step001000",
+    "step001200",
+    "step001400",
+    "step001600"
+  ],
+  "job": "1438778",
+  "files": 156,
+  "bytes": 3834019690,
+  "archive_bytes": 3243203923,
+  "manifest_sha256": "da12a010794a1bc09b9e86c19ab36d94a8ceaf9b83607e6a412e2d5f61b47c18",
+  "archive": [
+    "private/frames/1438778/step000000.zip",
+    "private/frames/1438778/step000020.zip",
+    "private/frames/1438778/step000060.zip",
+    "private/frames/1438778/step000100.zip",
+    "private/frames/1438778/step000120.zip",
+    "private/frames/1438778/step000200.zip",
+    "private/frames/1438778/step000400.zip",
+    "private/frames/1438778/step000600.zip",
+    "private/frames/1438778/step000800.zip",
+    "private/frames/1438778/step001000.zip",
+    "private/frames/1438778/step001200.zip",
+    "private/frames/1438778/step001400.zip",
+    "private/frames/1438778/step001600.zip"
+  ],
+  "verified": true
+}

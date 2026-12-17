@@ -1,0 +1,8 @@
+2026-12-17T20:05:00+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49624907776 4062183424      93% /public
+step000040
+step000080
+1450617
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1450617 hx1hdnormal01  Body-long      qiuruiustc     PD       0:00      1 (None)

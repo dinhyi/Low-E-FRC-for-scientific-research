@@ -1,0 +1,11 @@
+body 0 90.62156084327786 64
+body 1600 90.58177218012912 54
+body 2400 90.56434076555108 45
+body 3200 90.52312392081208 40
+body 4000 90.41770148160032 36
+JobID,Submit,Start,End,Elapsed,Timelimit,State,ExitCode,AllocTRES,fields_bytes
+1450617,2026-12-17T20:05:00,2026-12-17T20:06:45,2026-12-17T21:16:08,01:09:23,01:30:00,COMPLETED,0:0,"billing=128,cpu=128,gres/dcu=8,mem=486G,node=1",1474623532
+ {'job': '1450617', 'steps': 8000, 'magnetic_half_steps': 16000, 'accepted_substeps': 64000, 'rejected_substeps': 0, 'elapsed_warpx_s': np.float64(4039.772917), 'mean_step_s': np.float64(0.5049716146), 'median_step_s': np.float64(0.502766393), 'no_warning_markers': 2} 701421
+9a435c4a4f6887569b95979ffd754c11b4061ac0cfbd9faee03762386f24329a  experiments/04_v6a_body_diagonal_tsc_4us/body.tar.gz
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 50396659712 3290431488      94% /public

@@ -1,0 +1,68 @@
+{
+  "rotation": {
+    "grid": 160,
+    "dx_mm": 10.0,
+    "orientation": "body",
+    "direction": [
+      0.5773502691896258,
+      0.5773502691896258,
+      0.5773502691896258
+    ],
+    "mean_density": 2.5385578327037683e+20,
+    "min_weight_over_bg": 0.9527112944886068,
+    "peak_node_over_target": 0.9986171818662609,
+    "pressure_error_pct": 1.2884328329721664,
+    "E_kinetic_error_pct": 3.682099231082609,
+    "max_abs_divB": 1.1546319456101628e-12,
+    "max_abs_divJext": 1.800799509510398e-06,
+    "peak_B_T": 0.8194078689285206,
+    "peak_E_Vm": 51662.821567284365,
+    "mean_B_T": [
+      0.2780518193075393,
+      0.2780518193075393,
+      0.2780518193075393
+    ],
+    "basis": [
+      [
+        0.7071067811865475,
+        0.408248290463863,
+        0.5773502691896258
+      ],
+      [
+        -0.7071067811865475,
+        0.408248290463863,
+        0.5773502691896258
+      ],
+      [
+        0.0,
+        -0.816496580927726,
+        0.5773502691896258
+      ]
+    ]
+  },
+  "nodal": {
+    "points": 4096000,
+    "absolute_max": 1048576.0,
+    "max_relative": 6.421687247372038e-16,
+    "relative_l2": 1.3403748591910518e-16
+  },
+  "min_m3": 1.8706321221817998e+20,
+  "max_m3": 2.0000001340376815e+21,
+  "uncorrected_CIC_weights": {
+    "points": 4096000,
+    "absolute_max": 7.846786568336605e+18,
+    "max_relative": 0.03183580888682563,
+    "relative_l2": 0.0011310934096527975
+  },
+  "total_ratio": 1.0,
+  "blocks": {
+    "block_000.bin": "eb8842d11c13809c0802e96eb389b0ede14c17cac5865e3a3cdd44b22215b89b",
+    "block_001.bin": "747474d535a47e9e4f42a6d371866d76c7a7b0838e2b1b5e954f76d22274ec2c",
+    "block_010.bin": "67d4f92e41c598afeafb6fe46cb860b2d5e4c72c7137021f5947de23ea3617c6",
+    "block_011.bin": "695ca76e212fcb539a79306a550063bccbf506f127f886f7b2a8358d8c24c5c0",
+    "block_100.bin": "3a5a2788c7feba74e61f79da27983cf47c54a8234be5cadd29130d7b2bc4dc1e",
+    "block_101.bin": "5e01f40424a6dceb4c973967f6d746abbd7810c2c579ec1eeacc30841fa263fa",
+    "block_110.bin": "c3e21863abf625484a8f74559e729dae17376e4b8dc489ca39257c4b00628ca3",
+    "block_111.bin": "3390ce2f7c5b747d48caec1ea38b395b4dae739b8c14e5f9b21d3c37da464ed9"
+  }
+}

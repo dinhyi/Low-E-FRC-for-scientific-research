@@ -1,0 +1,30 @@
+1450565|COMPLETED|00:01:48|0:0
+tmpfs                540728430592   679743488 540048687104       1% /dev/shm
+2026-12-17T19:58:30+08:00
+2026-12-17T20:00:08+08:00
+WarpX cell-centred rho [C/m^3] {'points': 4096000, 'absolute_max': 5.4001247917767614e-12, 'max_relative': 2.2842273566311838e-14, 'relative_l2': 4.411172798350629e-15}
+2026-12-17T20:00:17+08:00
+{
+  "passed": true,
+  "job": "1450565",
+  "vs_target": {
+    "points": 4096000,
+    "absolute_max": 5.4001247917767614e-12,
+    "max_relative": 2.2842273566311838e-14,
+    "relative_l2": 4.411172798350629e-15
+  },
+  "binary_stat": [
+    139225400,
+    1797492820000000000
+  ],
+  "blocks": {
+    "block_000.bin": "eb8842d11c13809c0802e96eb389b0ede14c17cac5865e3a3cdd44b22215b89b",
+    "block_001.bin": "747474d535a47e9e4f42a6d371866d76c7a7b0838e2b1b5e954f76d22274ec2c",
+    "block_010.bin": "67d4f92e41c598afeafb6fe46cb860b2d5e4c72c7137021f5947de23ea3617c6",
+    "block_011.bin": "695ca76e212fcb539a79306a550063bccbf506f127f886f7b2a8358d8c24c5c0",
+    "block_100.bin": "3a5a2788c7feba74e61f79da27983cf47c54a8234be5cadd29130d7b2bc4dc1e",
+    "block_101.bin": "5e01f40424a6dceb4c973967f6d746abbd7810c2c579ec1eeacc30841fa263fa",
+    "block_110.bin": "c3e21863abf625484a8f74559e729dae17376e4b8dc489ca39257c4b00628ca3",
+    "block_111.bin": "3390ce2f7c5b747d48caec1ea38b395b4dae739b8c14e5f9b21d3c37da464ed9"
+  }
+}

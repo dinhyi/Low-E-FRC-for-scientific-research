@@ -1,0 +1,12 @@
+{
+  "approved_snapshots": [],
+  "job": "1438683",
+  "files": 84,
+  "bytes": 708171964,
+  "archive_bytes": 580440205,
+  "manifest_sha256": "87e0995923e2dd126aa30b250afd9cc8d92bc2c7f15ff235edb527662c0ae629",
+  "archive": [
+    "private/archive/1438683/fields.zip"
+  ],
+  "verified": true
+}

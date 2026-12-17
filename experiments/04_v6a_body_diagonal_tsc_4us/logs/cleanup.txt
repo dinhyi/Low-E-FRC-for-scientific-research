@@ -1,0 +1,42 @@
+2026-12-17T20:04:34.849346 1438683|COMPLETED|0:0 $HOME/low_e_frc/v5/runs/job-1438683/fields {'approved_snapshots': [], 'job': '1438683', 'files': 84, 'bytes': 708171964, 'archive_bytes': 580440205, 'manifest_sha256': '87e0995923e2dd126aa30b250afd9cc8d92bc2c7f15ff235edb527662c0ae629', 'archive': ['private/archive/1438683/fields.zip'], 'verified': True}
+708294844	$HOME/low_e_frc/v5/runs/job-1438683/fields
+Filesystem              1-blocks        Used Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 53458501632 228589568     100% /public
+$HOME/low_e_frc/v5/runs/job-1438683/fields/step000000 101167351 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438683/fields/step000020 101167393 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438683/fields/step000040 101167444 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438683/fields/step000060 101167444 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438683/fields/step000080 101167444 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438683/fields/step000100 101167444 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438683/fields/step000120 101167444 bytes verified
+released 84 708171964 bytes
+Filesystem              1-blocks        Used Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 52750712832 936378368      99% /public
+2026-12-17T20:04:47.523640 1438778|COMPLETED|0:0 $HOME/low_e_frc/v5/runs/job-1438778/fields {'approved_snapshots': ['step000000', 'step000020', 'step000060', 'step000100', 'step000120', 'step000200', 'step000400', 'step000600', 'step000800', 'step001000', 'step001200', 'step001400', 'step001600'], 'job': '1438778', 'files': 156, 'bytes': 3834019690, 'archive_bytes': 3243203923, 'manifest_sha256': 'da12a010794a1bc09b9e86c19ab36d94a8ceaf9b83607e6a412e2d5f61b47c18', 'archive': ['private/frames/1438778/step000000.zip', 'private/frames/1438778/step000020.zip', 'private/frames/1438778/step000060.zip', 'private/frames/1438778/step000100.zip', 'private/frames/1438778/step000120.zip', 'private/frames/1438778/step000200.zip', 'private/frames/1438778/step000400.zip', 'private/frames/1438778/step000600.zip', 'private/frames/1438778/step000800.zip', 'private/frames/1438778/step001000.zip', 'private/frames/1438778/step001200.zip', 'private/frames/1438778/step001400.zip', 'private/frames/1438778/step001600.zip'], 'verified': True}
+4424122842	$HOME/low_e_frc/v5/runs/job-1438778/fields
+Filesystem              1-blocks        Used Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 53458501632 228589568     100% /public
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000000 294924507 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000020 294924549 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000060 294924600 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000100 294924600 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000120 294924600 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000200 294924603 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000400 294924603 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000600 294924603 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step000800 294924601 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step001000 294924606 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step001200 294924606 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step001400 294924606 bytes verified
+$HOME/low_e_frc/v5/runs/job-1438778/fields/step001600 294924606 bytes verified
+released 156 3834019690 bytes
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49624907776 4062183424      93% /public
+Filesystem            Size  Used Avail Use% Mounted on
+scnet.hx:/mnt/public   50G   47G  3.8G  93% /public
+1474713636	experiments/03_v5_tsc_4us/runs/job-1449658/fields
+
+After quota refresh, before start
+2026-12-17T20:05:46+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48916070400 4771020800      92% /public

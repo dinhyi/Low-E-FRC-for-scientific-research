@@ -1,0 +1,10 @@
+Reduction B4 (%) 83.57594921563454
+Reduction total (%) 32.74553300814937
+Largest 4 vs 2 mm distance difference (mm) 0.4827994770059067
+   axis  phase_deg  both10  median_mm   p90_mm  rms_dr_mm  rms_chord_mm
+0  body       0.00      36     7.8513  19.5683     9.4856        5.8041
+1  body      11.25      34     9.7682  24.8841    11.4233        6.2455
+2     z       0.00      54     5.7730  12.4552     6.1705        3.2045
+3     z      11.25      51     6.9989  12.6656     7.0216        3.2750
+Largest amplitude discrepancy, n1..6, percent points 0.013262362658316817
+PASSED

@@ -1,0 +1,20 @@
+2026-12-17T20:10:05+08:00
+
+STEP 174 starts ...
+B-field update 1st half: 4 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.25, m_substeps = 8)
+B-field update 2nd half: 4 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.25, m_substeps = 8)
+#[0]step() [1]time(s) [2]total_macroparticles() [3]proton_macroparticles() [4]total_weight() [5]proton_weight()
+0 0.00000000000000e+00 2.62144000000000e+08 2.62144000000000e+08 1.03979328827546e+21 1.03979328827546e+21
+#[0]step() [1]time(s) [2]total(J) [3]proton(J) [4]total_mean(J) [5]proton_mean(J)
+0 0.00000000000000e+00 1.87417220070648e+05 1.87417220070648e+05 1.80244691116910e-16 1.80244691116910e-16
+#[0]step() [1]time(s) [2]max_Ex_lev0(V/m) [3]max_Ey_lev0(V/m) [4]max_Ez_lev0(V/m) [5]max_|E|_lev0(V/m) [6]max_Bx_lev0(T) [7]max_By_lev0(T) [8]max_Bz_lev0(T) [9]max_|B|_lev0(T)
+0 0.00000000000000e+00 4.17965871713403e+04 4.17965871713403e+04 4.17965871713401e+04 4.84982882375455e+04 5.62779214538416e-01 5.62779214538416e-01 5.62779214538414e-01 8.19400785034873e-01
+#[0]step() [1]time(s) [2]max_rho_lev0(C/m^3) [3]min_rho_lev0(C/m^3) [4]max_proton_|rho|_lev0(C/m^3)
+0 0.00000000000000e+00 3.19509142657259e+02 3.18680909393963e+01 3.19509142657260e+02
+z_diagnostics.csv
+z_lines.csv
+z_modes.csv
+z_overlap.csv
+z_returns.csv
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49211768832 4475322368      92% /public
