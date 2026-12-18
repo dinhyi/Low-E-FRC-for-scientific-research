@@ -1,0 +1,1 @@
+hybrid_pic_model.plasma_hyper_resistivity(rho,B) = 1.e-9

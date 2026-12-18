@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "job": "1455334",
+  "vs_target": {
+    "points": 1404928,
+    "absolute_max": 2.8421709430404007e-12,
+    "max_relative": 1.50895416629741e-14,
+    "relative_l2": 2.8878804496092928e-15
+  },
+  "binary_stat": [
+    139225400,
+    1797492820000000000
+  ],
+  "blocks": {
+    "block_000.bin": "731b1dd96d2ae9e18598cf5343ddf71ec84585ed2c4c98f7f198b1393c50f0ca",
+    "block_001.bin": "6e2da493edab689caf9cdf8c5789d5dce4d821c2b0f9a2d82c6a0de782ab518e",
+    "block_010.bin": "1d0719abee8c894b0f0e0d238bf73a55d8fb0d53858edf216664c724ce610093",
+    "block_011.bin": "14fb9e0a1d604f486ae22ae6674fd49acd679dfbf8f5befb615229b3934513f7",
+    "block_100.bin": "69c2873b141fefb172bc8d1b8699259b5e73b30e11c8faa9d2a4964d566f4f96",
+    "block_101.bin": "33c9e454a0fd4a3c87ace37d6cef878ecf5a82a0891240820f73de05ac3f6213",
+    "block_110.bin": "dda4c656bfad89e825d75c6185189fa377f4ebad69aa17333fd36c49a2ee6147",
+    "block_111.bin": "cd75c8acb02e6777d474a5fec511fec4609016747b2e25f1b189b3fc40feef86"
+  }
+}

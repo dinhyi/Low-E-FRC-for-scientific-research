@@ -1,0 +1,11 @@
+112 0 B4 N4 0.0 0.0 return 64
+112 1600 B4 N4 1.3879095809025073 0.8320528136421632 return 60
+112 2400 B4 N4 2.761634133984249 1.6164692004983834 return 59
+112 3200 B4 N4 6.591187399058877 3.716187244507068 return 50
+112 4000 B4 N4 15.938839560458243 8.687383107430668 return 40
+JobID,Submit,Start,End,Elapsed,Timelimit,State,ExitCode,AllocTRES,fields_bytes
+1455334,2026-12-18T11:05:25,2026-12-18T11:05:26,2026-12-18T11:33:32,00:28:06,00:45:00,COMPLETED,0:0,"billing=128,cpu=128,gres/dcu=8,mem=486G,node=1",505837844
+ {'job': '1455334', 'steps': 8000, 'magnetic_half_steps': 16000, 'accepted_substeps': 64000, 'rejected_substeps': 0, 'elapsed_warpx_s': np.float64(1655.924899), 'mean_step_s': np.float64(0.2069906124), 'median_step_s': np.float64(0.2065062945), 'no_warning_markers': 2} 1956252
+60cf0364dffd3d4380cb1295c7a07f28d2a855074924a26a8609c927c7d9ddc0  experiments/06_v6a_grid112_tsc_4us/results.tar.gz
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48567943168 5119148032      91% /public

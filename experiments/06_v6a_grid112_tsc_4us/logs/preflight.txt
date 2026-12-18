@@ -1,0 +1,11 @@
+2026-12-18T11:03:35+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 48928653312 4758437888      92% /public
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+1474713636	experiments/03_v5_tsc_4us/runs/job-1449658/fields
+-rwx------ 1 qiuruiustc accqdbu6ni 139225400 Dec 17 15:33 experiments/02_v5_peripheral_hyper_resistivity_4us/build/bin/warpx.3d
+step000000
+step003200
+step004800
+step006400
+step008000
