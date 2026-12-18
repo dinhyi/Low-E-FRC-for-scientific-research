@@ -1,0 +1,17 @@
+key,law,params,E,reason
+A021,A,"[0.06, -3.3, 1.5, 0.6]",1,extra axial root
+A036,A,"[0.12, -3.3, 1.15, 0.6]",1,extra axial root
+A040,A,"[0.12, -3.3, 1.5, 0.4]",1,extra axial root
+A041,A,"[0.12, -3.3, 1.5, 0.6]",1,extra axial root
+A046,A,"[0.2, -3.3, 0.45, 0.6]",1,extra axial root
+A051,A,"[0.2, -3.3, 0.8, 0.6]",1,extra axial root
+A055,A,"[0.2, -3.3, 1.15, 0.4]",1,extra axial root
+A056,A,"[0.2, -3.3, 1.15, 0.6]",1,extra axial root
+A059,A,"[0.2, -3.3, 1.5, 0.25]",1,extra axial root
+A060,A,"[0.2, -3.3, 1.5, 0.4]",1,extra axial root
+A061,A,"[0.2, -3.3, 1.5, 0.6]",1,extra axial root
+A129,A,"[0.12, -3.3, 0.8, 0.25]",1.25,extra axial root
+C130,C,"[0.16, -1.8, 1.0]",1.25,extra axial root
+A133,A,"[0.12, -3.3, 0.8, 0.25]",1.5,extra axial root
+C134,C,"[0.16, -1.8, 1.0]",1.5,extra axial root
+P135,P,"[0.16, 3, 0.4]",1.5,extra axial root

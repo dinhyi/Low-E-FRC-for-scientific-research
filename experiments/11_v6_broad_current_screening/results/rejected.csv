@@ -1,0 +1,16 @@
+trial,ps,reason
+T18_100_p025,0.1,collocation
+T18_100_p070,0.1,collocation
+T18_100_m200,0.1,collocation
+T18_100_m400,0.1,extra axial root
+T22_150_p025,0.15,collocation
+T24_100_m200,0.1,collocation
+T24_100_m400,0.1,no convergence 0.953
+T26_100_m200,0.1,collocation
+T28_100_m200,0.1,collocation
+T28_100_m400,0.1,collocation
+T28_200_p025,0.2,collocation
+T30_100_m200,0.1,collocation
+T30_100_m400,0.1,collocation
+T30_150_p025,0.15,collocation
+T30_200_p025,0.2,collocation

@@ -1,0 +1,134 @@
+{
+  "model": {
+    "radius": 0.4,
+    "peak": 2e+21,
+    "ti": 750.0,
+    "fraction": 0.1,
+    "screen_start": 0.52,
+    "screen_end": 0.76,
+    "half_box": 0.8,
+    "te_eV": 150.0,
+    "n_bg_m3": 2e+20,
+    "length_m": 0.8,
+    "elongation": 1.0,
+    "radius_O_m": 0.28730635979948654,
+    "center_Bz_T": -0.5133699859178118,
+    "uniform_Bz_T": 0.3180795481867192,
+    "closed_flux_mWb": 103.96740955848279,
+    "ion_thermal_speed_1D_ms": 268032.1782407989,
+    "ion_skin_depth_peak_m": 0.0050917675529241835,
+    "gyroperiod_at_center_s": 1.2777232163261e-07,
+    "thermal_gyroradius_at_center_m": 0.007708304306633001,
+    "alfven_time_reference_s": 1.5975274885813464e-06,
+    "shaping_F_T": -0.0581839786953713,
+    "model": "A18_10",
+    "options": {
+      "profile": "A18_10",
+      "params": [
+        0.18,
+        -3.3,
+        0.45,
+        0.12
+      ],
+      "resolution": 576,
+      "count": 64
+    }
+  },
+  "rotation": {
+    "grid": 160,
+    "dx_mm": 10.0,
+    "orientation": "z",
+    "direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "mean_density": 2.2107903944911382e+20,
+    "min_weight_over_bg": 0.9766677069262291,
+    "peak_node_over_target": 0.9928339856940531,
+    "pressure_error_pct": 0.35304985225826285,
+    "E_kinetic_error_pct": 1.2114935502707707,
+    "max_abs_divB": 2.5243696022414497e-14,
+    "max_abs_divJext": 2.4237124307546765e-06,
+    "peak_B_T": 0.606819778358428,
+    "peak_E_Vm": 29824.301812829246,
+    "mean_B_T": [
+      3.0611770713770413e-21,
+      2.474394997166625e-21,
+      0.31807954818671924
+    ],
+    "basis": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "balance": {
+      "Jpeak_MAm2": 11.751001052687807,
+      "Jpeak_rz_m": [
+        0.29300170647967216,
+        0.0050000000000000044
+      ],
+      "edge": {
+        "cells": 22168,
+        "residual_pct": 0.9250627792465558,
+        "max_error_Nm3": 19902.64275772247,
+        "Emax_Vm": 27319.292024763636
+      },
+      "current": {
+        "cells": 3856,
+        "residual_pct": 0.21780162725907265,
+        "max_error_Nm3": 7550.692487958128,
+        "Emax_Vm": 8465.363041898625
+      },
+      "null_ring": {
+        "cells": 1024,
+        "residual_pct": 0.24916463597096633,
+        "max_error_Nm3": 5239.380927920591,
+        "Emax_Vm": 4468.115802937015
+      },
+      "core": {
+        "cells": 277960,
+        "residual_pct": 0.23763544691223726,
+        "max_error_Nm3": 19902.64275772247,
+        "Emax_Vm": 28522.48608047016
+      }
+    }
+  },
+  "nodal": {
+    "points": 4096000,
+    "absolute_max": 786432.0,
+    "max_relative": 6.560061143467923e-16,
+    "relative_l2": 1.2429256467024833e-16
+  },
+  "min_m3": 1.949412610422454e+20,
+  "max_m3": 1.9998288174304844e+21,
+  "uncorrected_CIC_weights": {
+    "points": 4096000,
+    "absolute_max": 3.806679677193945e+18,
+    "max_relative": 0.010432983951661636,
+    "relative_l2": 0.0007178375253626047
+  },
+  "total_ratio": 1.0,
+  "blocks": {
+    "block_000.bin": "076ec0c29cfc8bb4c7a7d2030b8bea566feebb8ce9b91a9c88d756d7fb45d91d",
+    "block_001.bin": "78c5eaedaf55f7f56b604c0bfe8d056e98e57a487b052007115971f512bb8ab0",
+    "block_010.bin": "46603b93e6337550deee415bdfb22de9371762c7863da043b9622008ce267702",
+    "block_011.bin": "2acbe6fcaf151607d0241518a3568943d316e8fa3c5b20914e203a79e261e493",
+    "block_100.bin": "53fa9811219af2ceaaa51e8d6fe14578664ebb8ed54155e5f6ac345db4f86f66",
+    "block_101.bin": "1e81beb2721714d71b3c857287f913a64de3f844d13963a8d86f65c775edf9b5",
+    "block_110.bin": "b76fd151a555700d143cc213f362760ca6d9de390802be8fdde4bc86f47562b0",
+    "block_111.bin": "cb91b8de160eff124fd7c9355f651741e621c68b4f72899bbf17eefaf95d1ba6"
+  }
+}
