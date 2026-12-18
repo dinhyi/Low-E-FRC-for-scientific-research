@@ -1,0 +1,23 @@
+2026-12-18T12:21:10+08:00
+1455369|COMPLETED|0:0|01:09:07
+2026-12-18T11:11:14+08:00
+2026-12-18T11:12:52+08:00
+WarpX cell-centred rho [C/m^3] {'points': 4096000, 'absolute_max': 1.5063505998114124e-12, 'max_relative': 2.2379258891685456e-14, 'relative_l2': 4.411951503906757e-15}
+2026-12-18T12:20:21+08:00
+low 1455369 0 ns B4 (%) 0.0 both_10mm 64
+low 1455369 1600 ns B4 (%) 0.519061225481699 both_10mm 57
+low 1455369 2400 ns B4 (%) 0.6811752910357256 both_10mm 49
+low 1455369 3200 ns B4 (%) 1.3760482287205484 both_10mm 44
+low 1455369 4000 ns B4 (%) 3.1420941752838725 both_10mm 44
+{'case': 'ref', 'field': 'B', 'n': 4, 'start_ns': 2400, 'end_ns': 4000, 'start_pct': 1.190354884103196, 'end_pct': 6.053858862842384, 'gamma_per_us': np.float64(1.0165277579287355)}
+{'case': 'ref', 'field': 'N', 'n': 4, 'start_ns': 2400, 'end_ns': 4000, 'start_pct': 0.6713771934041473, 'end_pct': 3.801814463767613, 'gamma_per_us': np.float64(1.0836891293526587)}
+{'case': 'low', 'field': 'B', 'n': 4, 'start_ns': 2400, 'end_ns': 4000, 'start_pct': 0.6811752910357256, 'end_pct': 3.1420941752838725, 'gamma_per_us': np.float64(0.9555156974842217)}
+{'case': 'low', 'field': 'N', 'n': 4, 'start_ns': 2400, 'end_ns': 4000, 'start_pct': 0.5832453474960229, 'end_pct': 2.671599266445977, 'gamma_per_us': np.float64(0.951140383917237)}
+JobID,Submit,Start,End,Elapsed,Timelimit,State,ExitCode,AllocTRES,fields_bytes
+1455369,2026-12-18T11:11:13,2026-12-18T11:11:14,2026-12-18T12:20:21,01:09:07,01:30:00,COMPLETED,0:0,"billing=128,cpu=128,gres/dcu=8,mem=486G,node=1",1474623534
+ {'job': '1455369', 'steps': 8000, 'magnetic_half_steps': 16000, 'accepted_substeps': 64000, 'rejected_substeps': 0, 'elapsed_warpx_s': np.float64(4039.245205), 'mean_step_s': np.float64(0.5049056507), 'median_step_s': np.float64(0.50382882), 'no_warning_markers': 2} 1936957
+f3f510c5638cac5daeb4a6e675d698337a5cb3c2a8c5ea358d4a410ed8ad363f  experiments/07_v6a_low_density_tsc_4us/low_density.tar.gz
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49762271232 3924819968      93% /public
+f3f510c5638cac5daeb4a6e675d698337a5cb3c2a8c5ea358d4a410ed8ad363f  experiments/07_v6a_low_density_tsc_4us/low_density.tar.gz
+low,1455369,4000,64,64,44,62,6.598342419944125,15.870295475483609,0.8405392408868195,0,64,52,5.109560912828391,14.31805023452489,64,50,5.783969746422236,12.487663845640796,45.22631348762645,0.1753775903713839,0.4000088309762076,1.021273702066265,-0.34982872824253136,0.2073090102180309,0.09965863441532335,0.017398571124329198,5e+20,5e+19,2.5e+19,4.075284646471902e+19,5.5056124559004284e+20,0,109405.91150058186,0,3.7832385164472124,1.0474084920904445,68.75,96.875

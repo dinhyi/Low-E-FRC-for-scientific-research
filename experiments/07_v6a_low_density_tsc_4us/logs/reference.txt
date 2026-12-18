@@ -1,0 +1,8 @@
+experiments/07_v6a_low_density_tsc_4us/scripts/analyze.sh: OK
+experiments/07_v6a_low_density_tsc_4us/scripts/bundle.py: OK
+experiments/07_v6a_low_density_tsc_4us/scripts/compare.py: OK
+ref 1449658 0 ns B4 (%) 0.0 both_10mm 64
+ref 1449658 1600 ns B4 (%) 0.6968843456302938 both_10mm 57
+ref 1449658 2400 ns B4 (%) 1.190354884103196 both_10mm 58
+ref 1449658 3200 ns B4 (%) 2.6619987501996527 both_10mm 53
+ref 1449658 4000 ns B4 (%) 6.053858862842384 both_10mm 54

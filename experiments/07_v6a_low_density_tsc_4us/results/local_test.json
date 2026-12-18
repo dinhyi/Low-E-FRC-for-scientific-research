@@ -1,0 +1,50 @@
+{
+  "model": {
+    "radius": 0.4,
+    "peak": 5e+20,
+    "ti": 750.0,
+    "fraction": 0.1,
+    "screen_start": 0.52,
+    "screen_end": 0.76,
+    "half_box": 0.8,
+    "te_eV": 150.0,
+    "n_bg_m3": 5e+19,
+    "length_m": 0.8,
+    "elongation": 1.0,
+    "radius_O_m": 0.282842712474619,
+    "center_Bz_T": -0.3611999086332142,
+    "uniform_Bz_T": 0.24079993908880948,
+    "closed_flux_mWb": 45.389719177576424,
+    "mean_inside_m3": 2.5571428571428572e+20,
+    "ion_thermal_speed_1D_ms": 268032.1782407989,
+    "ion_skin_depth_peak_m": 0.010183535105848367,
+    "gyroperiod_at_center_s": 1.8160158236315612e-07,
+    "thermal_gyroradius_at_center_m": 0.010955739408463698,
+    "edge_scale_m": 0.005555555555555557,
+    "alfven_time_reference_s": 1.1352752931467775e-06
+  },
+  "test": {
+    "nodal": {
+      "points": 4096000,
+      "absolute_max": 262144.0,
+      "max_relative": 6.470127371181894e-16,
+      "relative_l2": 1.343943217243001e-16
+    },
+    "min_m3": 4.665869086756113e+19,
+    "max_m3": 4.999421470763485e+20,
+    "uncorrected_CIC_weights": {
+      "points": 4096000,
+      "absolute_max": 1.6012732987140178e+18,
+      "max_relative": 0.025625167428831672,
+      "relative_l2": 0.0011123027219379494
+    },
+    "total_ratio": 1.0,
+    "small_inverse_max_abs": 2.1316282072803006e-14,
+    "coulomb_m3": {
+      "points": 4096000,
+      "absolute_max": 4.263256414560601e-14,
+      "max_relative": 7.287460040143499e-16,
+      "relative_l2": 1.3992490504032585e-16
+    }
+  }
+}

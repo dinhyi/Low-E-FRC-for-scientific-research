@@ -1,0 +1,13 @@
+2026-12-18T11:10:43+08:00
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1455334 hx1hdnormal01  TSC112-long    qiuruiustc      R       5:17      1 f11r3n01
+1455351|COMPLETED|0:0|00:01:47
+Filesystem               1-blocks        Used    Available Capacity Mounted on
+scnet.hx:/mnt/public  53687091200 49030365184   4656726016      92% /public
+tmpfs                540728418304   298246144 540430172160       1% /dev/shm
+2026-12-18T11:08:33+08:00
+2026-12-18T11:10:11+08:00
+WarpX cell-centred rho [C/m^3] {'points': 4096000, 'absolute_max': 1.5916157281026244e-12, 'max_relative': 2.2270767845423895e-14, 'relative_l2': 4.414528879627128e-15}
+2026-12-18T11:10:20+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 47860154368 5826936832      90% /public

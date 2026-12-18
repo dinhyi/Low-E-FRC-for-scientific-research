@@ -1,0 +1,9 @@
+experiments/07_v6a_low_density_tsc_4us/scripts/inputs_1449658: OK
+experiments/07_v6a_low_density_tsc_4us/scripts/job.py: OK
+experiments/07_v6a_low_density_tsc_4us/scripts/tsc.py: OK
+experiments/07_v6a_low_density_tsc_4us/scripts/launch.sh: OK
+experiments/07_v6a_low_density_tsc_4us/scripts/run.sbatch: OK
+1455351
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1455351 hx1hdnormal01  LowS-zero      qiuruiustc     PD       0:00      1 (None)
+           1455334 hx1hdnormal01  TSC112-long    qiuruiustc      R       3:06      1 f11r3n01

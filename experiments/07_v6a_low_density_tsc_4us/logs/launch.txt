@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "job": "1455351",
+  "vs_target": {
+    "points": 4096000,
+    "absolute_max": 1.5916157281026244e-12,
+    "max_relative": 2.2270767845423895e-14,
+    "relative_l2": 4.414528879627128e-15
+  },
+  "binary_stat": [
+--- experiments/03_v5_tsc_4us/runs/job-1449658/inputs	2026-12-17 17:56:47.000000000 +0800
++++ experiments/07_v6a_low_density_tsc_4us/zero/job-1455351/inputs	2026-12-18 11:10:11.000000000 +0800
+@@ -18,14 +18,14 @@
+ warpx.use_filter = 0
+ warpx.const_dt = 5.e-10
+ warpx.random_seed = 17
+-max_step = 8000
++max_step = 0
+ warpx.verbose = 1
+
+ # Massless isothermal electrons. The imposed current is outside the FRC only.
+ hybrid_pic_model.gamma = 1.
+ hybrid_pic_model.elec_temp = 150.0
+-hybrid_pic_model.n0_ref = 2e+21
+-hybrid_pic_model.n_floor = 1e+20
++hybrid_pic_model.n0_ref = 5e+20
++hybrid_pic_model.n_floor = 2.5e+19
+ hybrid_pic_model.holmstrom_vacuum_region = 0
+ # Zero resistivity (WarpX default); verify this in the startup log.
+ hybrid_pic_model.substeps = 8
+1455369
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1455369 hx1hdnormal01  LowS-long      qiuruiustc     PD       0:00      1 (None)
+           1455334 hx1hdnormal01  TSC112-long    qiuruiustc      R       5:47      1 f11r3n01
+1455369
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1455369 hx1hdnormal01  LowS-long      qiuruiustc     PD       0:00      1 (None)
+           1455334 hx1hdnormal01  TSC112-long    qiuruiustc      R       5:47      1 f11r3n01

@@ -1,0 +1,13 @@
+private/
+runs/
+zero/
+fields/
+*.bin
+*.npy
+*.zip
+*.tar*
+__pycache__/
+analysis/
+*.id
+submitted-*/
+slurm-*

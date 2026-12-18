@@ -1,0 +1,16 @@
+JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)
+           1455351 hx1hdnormal01  LowS-zero      qiuruiustc      R       0:40      1 a02r3n04
+           1455334 hx1hdnormal01  TSC112-long    qiuruiustc      R       3:47      1 f11r3n01
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49031413760 4655677440      92% /public
+Verified and removed runs/job-1438778/fields/step000040 12 294924600
+Verified and removed runs/job-1438778/fields/step000080 12 294924600
+Verified and removed runs/job-1438721/fields/step000100 12 294924580
+Verified and removed experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448410/fields/step008000 12 294924726
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 47851765760 5835325440      90% /public
+1455351|RUNNING|0:0|00:00:47
+Filesystem               1-blocks        Used    Available Capacity Mounted on
+scnet.hx:/mnt/public  53687091200 49030365184   4656726016      92% /public
+tmpfs                540728418304   298246144 540430172160       1% /dev/shm
+2026-12-18T11:08:33+08:00

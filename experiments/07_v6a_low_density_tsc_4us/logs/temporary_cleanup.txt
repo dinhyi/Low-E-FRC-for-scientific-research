@@ -1,0 +1,7 @@
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49763319808 3923771392      93% /public
+Removed after merging analysis/parts/ref.npz 7658541
+Removed after merging analysis/parts/low.npz 7661922
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49747591168 3939500032      93% /public
+             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)

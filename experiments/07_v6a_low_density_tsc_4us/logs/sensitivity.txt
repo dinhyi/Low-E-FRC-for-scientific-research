@@ -1,0 +1,11 @@
+low_spectrum_4000.csv
+{'case': 'low', 'time_ns': 4000, 'field': 'B', 'sigma_mm': 0, 'abs4_pct': np.float64(7.476383592353413), 'n4_pct': np.float64(7.473168226264942), 'high_pct': np.float64(13.159101231321388), 'n3_to_12_pct': np.float64(9.737407332216582), 'above12_pct': np.float64(8.851262263805024), 'strongest_n': 4}
+{'case': 'low', 'time_ns': 4000, 'field': 'B', 'sigma_mm': 25, 'abs4_pct': np.float64(5.152915888315855), 'n4_pct': np.float64(5.150352946857984), 'high_pct': np.float64(5.563424060413606), 'n3_to_12_pct': np.float64(5.549178911826808), 'above12_pct': np.float64(0.39787018049315437), 'strongest_n': 4}
+{'case': 'low', 'time_ns': 4000, 'field': 'B', 'sigma_mm': 50, 'abs4_pct': np.float64(3.144214014355152), 'n4_pct': np.float64(3.1420941752838725), 'high_pct': np.float64(3.296223659313953), 'n3_to_12_pct': np.float64(3.295977761204597), 'above12_pct': np.float64(0.04026176679925442), 'strongest_n': 4}
+fd93dd7f0c9de62ec5021f0c7934e90ae1f8cd6f3694e71e6a21a9ac22ad67a8  experiments/07_v6a_low_density_tsc_4us/analysis/low_spectrum_4000.csv
+97ebddd9e2fd403d6ddf2e9c3a2796d6d71f5de6491cb3c19ccfec21a57f7503  experiments/07_v6a_low_density_tsc_4us/analysis/ref_spectrum_4000.csv
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49761222656 3925868544      93% /public
+15328655	experiments/07_v6a_low_density_tsc_4us/analysis/parts
+1474713646	experiments/07_v6a_low_density_tsc_4us/runs/job-1455369/fields
+8961549	experiments/07_v6a_low_density_tsc_4us

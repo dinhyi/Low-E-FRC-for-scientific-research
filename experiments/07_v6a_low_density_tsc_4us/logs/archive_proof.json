@@ -1,0 +1,22 @@
+{
+  "1438778/step000040": {
+    "archive": "experiments/04_v6a_body_diagonal_tsc_4us/private/frames/1438778/step000040.zip",
+    "bytes": 294924600,
+    "manifest": "0f3150db6919b1e750eb5f4bf3641db00f2ba3968d58714fd9edb779686ebae7"
+  },
+  "1438778/step000080": {
+    "archive": "experiments/04_v6a_body_diagonal_tsc_4us/private/frames/1438778/step000080.zip",
+    "bytes": 294924600,
+    "manifest": "1d73e12224485c329008298d0176a04c8ef86e05621c754dfd7000b4610b5128"
+  },
+  "1438721/step000100": {
+    "archive": "experiments/05_v6b_smooth_tsc_4us/private/1438721/step000100.zip",
+    "bytes": 294924580,
+    "manifest": "354402f662a2bce244fd17410b21fb279a5dc86520e3059b339ec67ca617d95a"
+  },
+  "1448410/step008000": {
+    "archive": "experiments/05_v6b_smooth_tsc_4us/private/1448410/step008000.zip",
+    "bytes": 294924726,
+    "manifest": "b162162bdf39e828e6cf9fc297f0d575964173818caa82857e4fb43156b0a417"
+  }
+}

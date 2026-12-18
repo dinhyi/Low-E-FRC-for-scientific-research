@@ -1,0 +1,10 @@
+{
+  "removed": {
+    "retry\\1438778\\step000040.zip": 256735539,
+    "retry\\1438778\\step000080.zip": 256998968,
+    "archive\\1438778\\fields.zip": 513734985
+  },
+  "before": 38879780864,
+  "after": 39907254272,
+  "retained": 15
+}
