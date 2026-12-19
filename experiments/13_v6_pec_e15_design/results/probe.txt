@@ -1,0 +1,54 @@
+2026-12-19T09:56:05+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51851034624 1836056576      97% /public
+Filesystem                        Inodes      IUsed               IFree IUse% Mounted on
+scnet.hx:/mnt/public 9223372036854775807 2747465163 9223372034107310644    1% /public
+AMReX_AMD_ARCH:STRING=gfx936
+CMAKE_PROJECT_VERSION:STATIC=26.11
+WarpX_COMPUTE:STRING=HIP
+WarpX_DIMS:STRING=3
+WarpX_EB:BOOL=ON
+WarpX_MPI:BOOL=ON
+WarpX_PARTICLE_PRECISION:STRING=DOUBLE
+WarpX_PRECISION:STRING=DOUBLE
+experiments/02_v5_peripheral_hyper_resistivity_4us/build/bin/warpx.3d 139225400 1797492820
+274bfc0f7bc9f53d735aa20f66dad92ba0e1346d2cb313a52fd0309ddf84c17f  experiments/02_v5_peripheral_hyper_resistivity_4us/build/bin/warpx.3d
+6167cc15e60e7ec685313045829bc2bbaca0b60aa078ff178a1aed952166ded3  experiments/02_v5_peripheral_hyper_resistivity_4us/build/HybridPICSolveE.cpp
+expected a periodic box from -0.8 to 0.8 m matching ready.txt
+35:    // begin peripheral weight
+37:    amrex::Real peripheral_weight (amrex::GpuArray<amrex::Real,3> const& lo,
+52:    // end peripheral weight
+485:    const bool solve_for_Faraday)
+494:            eb_update_E, lev, hybrid_model, solve_for_Faraday
+501:            lev, hybrid_model, solve_for_Faraday
+509:            eb_update_E, lev, hybrid_model, solve_for_Faraday
+514:            eb_update_E, lev, hybrid_model, solve_for_Faraday
+535:    const bool solve_for_Faraday )
+566:        solve_for_Faraday || hybrid_model->m_has_resistive_drag;
+573:        !solve_for_Faraday || hybrid_model->m_solve_electron_energy_equation;
+827:                    if (include_hyper_resistivity_term && solve_for_Faraday) {
+902:                    if (include_hyper_resistivity_term && solve_for_Faraday) {
+973:                    if (include_hyper_resistivity_term && solve_for_Faraday) {
+1026:    const bool /*solve_for_Faraday*/ )
+1042:    const bool solve_for_Faraday )
+1060:        solve_for_Faraday || hybrid_model->m_has_resistive_drag;
+1065:        !solve_for_Faraday || hybrid_model->m_solve_electron_energy_equation;
+1078:    const auto peripheral_lo = warpx.Geom(lev).ProbLoArray();
+1079:    const auto peripheral_dx = warpx.Geom(lev).CellSizeArray();
+1332:                if (include_hyper_resistivity_term && solve_for_Faraday) {
+1347:                    const Real w_shell = peripheral_weight(peripheral_lo, peripheral_dx, Ex_stag, i, j, k);
+3ca13a87386f4a767aaa26c32640ef6d113858b4f17b35fdbf16d15dee04ca6a  ./BoundaryConditions/WarpX_PEC.cpp
+166e243347d4e5c8eee435b9dbdc7aba950200655533ebed9cd40fe9d23bf0f5  ./FieldSolver/FiniteDifferenceSolver/HybridPICModel/HybridPICModel.cpp
+e3ce6807739e83e088bc7664e35a683b819eadc0be2c06faac685c871ef9c3a2  ./FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp
+1911c30645904b3f6f4b35a2c00e7ca4710105ca6d87ed2753c28449abecb9e5  ./FieldSolver/WarpXPushFieldsHybridPIC.cpp
+f7ca9f9e2a04cbbeedbe08dd6f0f6f685bae976aa478352906b44b9250b88211  ./Initialization/LowEFRC.H
+401389f98a3b852a310c49066cfbd129379e7c5ccf8ba597d7f02443d56fc393  ./Initialization/WarpXInitData.cpp
+5e6c9d482c28d6533afb92fd5d227ae814c3e8849a909037bbe527d8b02254c1  ./Python/WarpX.cpp
+289cff2af20209ec25c0c057993f0a7c2400d60fca6c8dc0cc5aab516f0580eb  ./WarpX.cpp
+./Initialization/WarpXInitData.cpp:41:#include "LowEFRC.H"
+./Initialization/WarpXInitData.cpp:909:        low_e_frc::initialize(m_fields, *mypc, Geom(0), finestLevel());
+./Initialization/LowEFRC.H:22:namespace low_e_frc {
+./Initialization/LowEFRC.H:133:        std::ifstream ready(root + "/ready.txt");
+./Initialization/LowEFRC.H:134:        require(bool(ready >> n) && (n == 112 || n == 160), "missing or invalid ready.txt");
+./Initialization/LowEFRC.H:137:                    geometry.isPeriodic(d) && geometry.ProbLo(d) == -0.8 && geometry.ProbHi(d) == 0.8,
+./Initialization/LowEFRC.H:138:                    "expected a periodic box from -0.8 to 0.8 m matching ready.txt");

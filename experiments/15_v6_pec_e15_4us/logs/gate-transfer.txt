@@ -1,0 +1,4 @@
+1465795|COMPLETED|0:0|00:06:35|2026-12-19T11:06:32|2026-12-19T11:13:07
+Filesystem              1-blocks        Used   Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 42792386560 10894704640      80% /public
+723a6dc844cc944456f7508c475cdf08ec90f0dd37ba7541c1b5df50c4c8ddec  reduced.tgz

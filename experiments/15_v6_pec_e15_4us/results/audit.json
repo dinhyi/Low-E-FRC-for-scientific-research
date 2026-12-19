@@ -1,0 +1,26 @@
+{
+  "gate": 1465795,
+  "long": 1465863,
+  "evolution_agreement": {
+    "energy": 5.607532894805653e-15,
+    "count": 0.0,
+    "extrema": 1.427242160284866e-14
+  },
+  "wall_agreement": 3.04065719876972e-14,
+  "free_increase_bytes": 10647240704,
+  "Hill_refinement_2mm_vs_half_mm": {
+    "both10": 0.0,
+    "both15": 0.0,
+    "both20": 0.0,
+    "median": 0.004344005697848097,
+    "p90": 0.0015453669831906325
+  },
+  "PEC_refinement_2mm_vs_half_mm": {
+    "both10": 0.0,
+    "both15": 0.0,
+    "both20": 0.0,
+    "median": -0.002987519177519715,
+    "p90": 0.006910862291810815
+  },
+  "audit": "PASS"
+}

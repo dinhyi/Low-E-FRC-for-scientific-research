@@ -1,0 +1,199 @@
+            bool const verbose_step = true; // Always be verbose during initialization
+            ComputeSpaceChargeField(reset_E_field, reset_B_field, verbose_step);
+            if (electrostatic_solver_id == ElectrostaticSolverAlgo::LabFrameElectroMagnetostatic) {
+                ComputeMagnetostaticField();
+            }
+        }
+        ExecutePythonCallback("afterInitEsolve");
+        // Add external fields to the fine patch fields. This makes it so that the
+        // net fields are the sum of the field solutions and any external fields.
+        for (int lev = 0; lev <= max_level; ++lev) {
+            AddExternalFields(lev);
+        }
+    }
+    else {
+        ExecutePythonCallback("afterInitatRestart");
+    }
+
+    if (restart_chkfile.empty() || write_diagnostics_on_restart) {
+        // Write full diagnostics before the first iteration.
+        multi_diags->FilterComputePackFlush(istep[0] - 1);
+
+        const auto is_B_ext_const =
+            m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::constant ||
+            m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::default_zero;
+        if ( is_B_ext_const && (lev <= maxlevel_extEMfield_init) )
+        {
+            if (fft_do_time_averaging) {
+                m_fields.get(FieldType::Bfield_avg_fp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+            }
+
+           if (lev > 0) {
+                m_fields.get(FieldType::Bfield_aux, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+                m_fields.get(FieldType::Bfield_cp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+                if (fft_do_time_averaging) {
+                    m_fields.get(FieldType::Bfield_avg_cp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+            // The external fields are added back on to the fine patch fields
+            // (which were overwritten by electrostatic / magnetostatic solvers)
+            // so that the net fields are the sum of the field solutions and any
+            // external fields.
+            // This is skipped for Darwin since in that case the "external" fields
+            // are just treated as initial conditions (as for other EM solvers).
+            if (evolve_scheme != EvolveScheme::Semi_Implicit_Darwin) {
+                for (int lev = 0; lev <= max_level; ++lev) {
+                    AddExternalFields(lev);
+                }
+            }
+            ExecutePythonCallback("afterEsolve");
+        }
+
+    // interact the particles with EB walls (if present)
+    if (EB::enabled()) {
+        using warpx::fields::FieldType;
+        mypc->ScrapeParticlesAtEB(m_fields.get_mr_levels(FieldType::distance_to_eb, finest_level));
+        m_particle_boundary_buffer->gatherParticlesFromEmbeddedBoundaries(
+            *mypc, m_fields.get_mr_levels(FieldType::distance_to_eb, finest_level), cur_time);
+        if (eb_particle_boundary == ParticleBoundaryType::Absorbing) {
+            // If particles are simply absorbed, no need for a full Redistribute.
+void MultiParticleContainer::ScrapeParticlesAtEB (
+    ablastr::fields::MultiLevelScalarField const& distance_to_eb)
+{
+    if (WarpX::eb_particle_boundary == ParticleBoundaryType::Reflecting ||
+        WarpX::eb_particle_boundary == ParticleBoundaryType::Thermal) {
+        auto& warpx = WarpX::GetInstance();
+        for (auto& pc : allcontainers) {
+            amrex::ParticleReal const mass = pc->getMass();
+            amrex::ParticleReal const uth = pc->getBoundaryThermalVelocity();
+            for (int lev = 0; lev <= pc->finestLevel(); ++lev) {
+                amrex::Real const dt_lev = warpx.getdt(lev);
+                scrapeParticlesAtEB(*pc, distance_to_eb, lev,
+                    ParticleBoundaryProcess::ParticleBoundaryInteraction{
+                        dt_lev, mass, WarpX::eb_particle_boundary, uth});
+            }
+        }
+    } else {
+        for (auto& pc : allcontainers) {
+            scrapeParticlesAtEB(*pc, distance_to_eb, ParticleBoundaryProcess::Absorb());
+        }
+    }
+}
+
+#ifdef WARPX_QED
+void MultiParticleContainer::InitQED ()
+{
+    m_shr_p_qs_engine = std::make_shared<QuantumSynchrotronEngine>();
+    m_shr_p_bw_engine = std::make_shared<BreitWheelerEngine>();
+
+    m_nspecies_quantum_sync = 0;
+    m_nspecies_breit_wheeler = 0;
+
+    for (auto& pc : allcontainers) {
+        if(pc->has_quantum_sync()){
+            pc->set_quantum_sync_engine_ptr
+                (m_shr_p_qs_engine);
+            m_nspecies_quantum_sync++;
+        }
+        if(pc->has_breit_wheeler()){
+            pc->set_breit_wheeler_engine_ptr
+                (m_shr_p_bw_engine);
+            m_nspecies_breit_wheeler++;
+        }
+    }
+
+    if(m_nspecies_quantum_sync != 0) {
+        InitQuantumSync();
+    }
+
+            }
+        } else { // Direct deposition
+            if (push_type == PushType::Explicit) {
+                if        (particle_shape == 1){
+                    doDepositionShapeN<1>(
+                        GetPosition, wp.dataPtr() + offset, uxp.dataPtr() + offset,
+                        uyp.dataPtr() + offset, uzp.dataPtr() + offset, ion_lev_offset,
+                        jx_fab, jy_fab, jz_fab, np_to_deposit, relative_time, dinv,
+                        xyzmin, lo, q, WarpX::n_rz_azimuthal_modes);
+                } else if (particle_shape == 2){
+                    doDepositionShapeN<2>(
+                        GetPosition, wp.dataPtr() + offset, uxp.dataPtr() + offset,
+                        uyp.dataPtr() + offset, uzp.dataPtr() + offset, ion_lev_offset,
+                        jx_fab, jy_fab, jz_fab, np_to_deposit, relative_time, dinv,
+                        xyzmin, lo, q, WarpX::n_rz_azimuthal_modes);
+                } else if (particle_shape == 3){
+                    doDepositionShapeN<3>(
+                        GetPosition, wp.dataPtr() + offset, uxp.dataPtr() + offset,
+                        uyp.dataPtr() + offset, uzp.dataPtr() + offset, ion_lev_offset,
+                        jx_fab, jy_fab, jz_fab, np_to_deposit, relative_time, dinv,
+                        xyzmin, lo, q, WarpX::n_rz_azimuthal_modes);
+                } else if (particle_shape == 4){
+    amrex::GpuArray<GpuArray<int,2>,AMREX_SPACEDIM> sum_on_boundary;
+    for (int idim = 0; idim < AMREX_SPACEDIM; ++idim) {
+
+        // Check if boundary is reflective on lo side
+        is_reflective[idim][0] = ( (particle_boundary_lo[idim] == ParticleBoundaryType::Reflecting)
+                               ||  (particle_boundary_lo[idim] == ParticleBoundaryType::Thermal)
+                               ||  (field_boundary_lo[idim] == FieldBoundaryType::PMC)
+                               ||  (field_boundary_lo[idim] == FieldBoundaryType::PEC)
+                               ||  (field_boundary_lo[idim] == FieldBoundaryType::PEC_Insulator) );
+
+        // Check if boundary is reflective on hi side
+        is_reflective[idim][1] = ( (particle_boundary_hi[idim] == ParticleBoundaryType::Reflecting)
+                               ||  (particle_boundary_hi[idim] == ParticleBoundaryType::Thermal)
+                               ||  (field_boundary_hi[idim] == FieldBoundaryType::PMC)
+                               ||  (field_boundary_hi[idim] == FieldBoundaryType::PEC)
+                               ||  (field_boundary_hi[idim] == FieldBoundaryType::PEC_Insulator) );
+
+        // Set psign on lo side
+        psign[idim][0] = ( (particle_boundary_lo[idim] == ParticleBoundaryType::Reflecting)
+                       ||  (particle_boundary_lo[idim] == ParticleBoundaryType::Thermal)
+                       ||  (field_boundary_lo[idim] == FieldBoundaryType::PMC) )
+                           ? 1._rt : -1._rt;
+
+#endif
+
+            amrex::Real pmc_sign = 1._rt;
+            if (!is_tangent_to_bndy) { pmc_sign = -1._rt; }
+
+            // Set psign on lo side
+            psign[idim][icomp][0] = ( (particle_boundary_lo[idim] == ParticleBoundaryType::Reflecting)
+                                  ||  (particle_boundary_lo[idim] == ParticleBoundaryType::Thermal)
+                                  ||  (field_boundary_lo[idim] == FieldBoundaryType::PMC) )
+                                      ? pmc_sign : -pmc_sign;
+
+
+    // The B-field update is subcycled to improve stability - the number
+    // of sub steps can be specified by the user.
+    utils::parser::queryWithParser(pp_hybrid, "substeps", m_substeps);
+    if (m_substeps % 2 != 0) {
+        ablastr::warn_manager::WMRecordWarning(
+            "HybridPIC",
+            "hybrid_pic_model.substeps must be divisible by 2. "
+            "The value " + std::to_string(m_substeps) + " is not valid. "
+            "Automatically adjusting to " + std::to_string(m_substeps + 1) + ".",
+
+    // Solve E field in regular cells
+    warpx.get_pointer_fdtd_solver_fp(lev)->HybridPICSolveE(
+        Efield, current_fp_plasma, Jfield, Bfield, rhofield,
+        *electron_pressure_fp, eb_update_E, lev, this, solve_for_Faraday
+    );
+    amrex::Real const time = warpx.gett_old(0) + warpx.getdt(0);
+    warpx.ApplyEfieldBoundary(lev, patch_type, time);
+}
+
+void HybridPICModel::CalculateElectronPressure(bool const floor_density) const
+{
+    auto& warpx = WarpX::GetInstance();
+    for (int lev = 0; lev <= warpx.finestLevel(); ++lev)
+942:        ApplyBfieldBoundary(lev, PatchType::fine, SubcyclingHalf::FirstHalf, new_time);
+943:        if (lev > 0) { ApplyBfieldBoundary(lev, PatchType::coarse, SubcyclingHalf::FirstHalf, new_time); }
+998:    ApplyBfieldBoundary(lev, patch_type, subcycling_half, new_time);
+170:                Bx(i, j, k) += dt * T_Algo::UpwardDz(Ey, coefs_z, n_coefs_z, i, j, k)
+171:                             - dt * T_Algo::UpwardDy(Ez, coefs_y, n_coefs_y, i, j, k);
+177:                By(i, j, k) += dt * T_Algo::UpwardDx(Ez, coefs_x, n_coefs_x, i, j, k)
+178:                             - dt * T_Algo::UpwardDz(Ex, coefs_z, n_coefs_z, i, j, k);
+184:                Bz(i, j, k) += dt * T_Algo::UpwardDy(Ex, coefs_y, n_coefs_y, i, j, k)
+185:                             - dt * T_Algo::UpwardDx(Ey, coefs_x, n_coefs_x, i, j, k);
+f7ca9f9e2a04cbbeedbe08dd6f0f6f685bae976aa478352906b44b9250b88211  ./Initialization/LowEFRC.H
+2026-12-19T10:05:30+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51851034624 1836056576      97% /public

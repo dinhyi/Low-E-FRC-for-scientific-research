@@ -1,0 +1,14 @@
+{
+  "weight_rel_max": 2.220446049250313e-16,
+  "energy_change_pct": -0.0010555600016282085,
+  "Emax_Vm": 73987.3579359546,
+  "Bmax_T": 0.782259928815366,
+  "flux_error_pct": -0.14290889384546146,
+  "flux_change_pct": 6.260192253471075e-06,
+  "max_change_n4_pct_points": 0.0001470590002626,
+  "max_change_Epeak_Vm": 2.1827872842550278e-11,
+  "max_change_wallE_Vm": 1.8189894035458565e-12,
+  "max_change_flux_mWb": 0.0,
+  "raw_change_n4_pct_points": 9.47869907563792e-12,
+  "change_in_delta_n4_pct_points": 6.068891599984513e-09
+}

@@ -1,0 +1,36 @@
+2026-12-19T11:05:20+08:00
+Filesystem              1-blocks        Used Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 52705624064 981467136      99% /public
+a7960aaff36b7e1046bd25e9193fcade89440fbcff66a95edf81ffc2a3874ed3  build/bin/warpx.3d
+274bfc0f7bc9f53d735aa20f66dad92ba0e1346d2cb313a52fd0309ddf84c17f  experiments/02_v5_peripheral_hyper_resistivity_4us/build/bin/warpx.3d
+7c79a194a496cfc2307c2fee2a0feff53fe1abc4822eb0fd15536a72ef897f61  experiments/14_v6_pec_e15_smoke/build/pec14
+2064621056	experiments/01_v5_baseline_4us/runs/job-1447582/fields 2064591483
+1474734592	experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/fields 1474713636
+1474734592	experiments/04_v6a_body_diagonal_tsc_4us/runs/job-1450617/fields 1474713644
+1474734592	experiments/05_v6b_smooth_tsc_4us/runs/job-1451220/fields 1474713636
+505948672	experiments/06_v6a_grid112_tsc_4us/runs/job-1455334/fields 505927956
+1474734592	experiments/07_v6a_low_density_tsc_4us/runs/job-1455369/fields 1474713646
+1474734592	experiments/09_v6_a18_10_tsc_4us/runs/job-1457500/fields 1474713644
+21115392	experiments/14_v6_pec_e15_smoke/job-1465672 21113897
+482776576	experiments/14_v6_pec_e15_smoke/job-1465684 482739884
+2740736	experiments/14_v6_pec_e15_smoke/build/prefix-028a7a 2736408
+10240	experiments/14_v6_pec_e15_smoke/build/prefix-0c2c45 10136
+120417280	experiments/14_v6_pec_e15_smoke/build/prefix-8f91ba 120367968
+77384192	experiments/14_v6_pec_e15_smoke/build/prefix-c13b43 77346064
+removed experiments/01_v5_baseline_4us/runs/job-1447582/fields
+removed experiments/02_v5_peripheral_hyper_resistivity_4us/runs/job-1448411/fields
+removed experiments/04_v6a_body_diagonal_tsc_4us/runs/job-1450617/fields
+removed experiments/05_v6b_smooth_tsc_4us/runs/job-1451220/fields
+removed experiments/06_v6a_grid112_tsc_4us/runs/job-1455334/fields
+removed experiments/07_v6a_low_density_tsc_4us/runs/job-1455369/fields
+removed experiments/09_v6_a18_10_tsc_4us/runs/job-1457500/fields
+removed experiments/14_v6_pec_e15_smoke/job-1465672
+removed experiments/14_v6_pec_e15_smoke/job-1465684
+removed experiments/14_v6_pec_e15_smoke/build/prefix-028a7a
+removed experiments/14_v6_pec_e15_smoke/build/prefix-0c2c45
+removed experiments/14_v6_pec_e15_smoke/build/prefix-8f91ba
+removed experiments/14_v6_pec_e15_smoke/build/prefix-c13b43
+verified 3 executables unchanged
+Filesystem              1-blocks        Used   Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 42058383360 11628707840      79% /public
+status=0

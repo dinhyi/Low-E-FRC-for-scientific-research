@@ -1,0 +1,145 @@
+{
+    bool enabled ()
+    {
+#ifndef AMREX_USE_EB
+        return false;
+#else
+        amrex::ParmParse const pp_warpx("warpx");
+        amrex::ParmParse const pp_eb2("eb2");
+
+        // test various runtime options to enable EBs
+        std::string eb_implicit_function;
+        bool eb_enabled = pp_warpx.query("eb_implicit_function", eb_implicit_function);
+
+        // https://amrex-codes.github.io/amrex/docs_html/EB.html
+        std::string eb_stl;
+        eb_enabled |= pp_eb2.query("geom_type", eb_stl);
+
+        return eb_enabled;
+#endif
+    }
+
+} // namespace EB
+    using ablastr::fields::Direction;
+    using warpx::fields::FieldType;
+
+    // FIXME: RZ multimode has more than one component for all these
+    if (m_p_ext_field_params->E_ext_grid_type != ExternalFieldType::default_zero) {
+        ablastr::fields::MultiLevelVectorField Efield_fp = m_fields.get_mr_levels_alldirs(FieldType::Efield_fp, max_level);
+        if (m_p_ext_field_params->E_ext_grid_type == ExternalFieldType::constant) {
+            Efield_fp[lev][0]->plus(m_p_ext_field_params->E_external_grid[0], guard_cells.ng_alloc_EB.min());
+            Efield_fp[lev][1]->plus(m_p_ext_field_params->E_external_grid[1], guard_cells.ng_alloc_EB.min());
+            Efield_fp[lev][2]->plus(m_p_ext_field_params->E_external_grid[2], guard_cells.ng_alloc_EB.min());
+        }
+        else {
+            amrex::MultiFab::Add(*Efield_fp[lev][0], *m_fields.get(FieldType::Efield_fp_external, Direction{0}, lev), 0, 0, 1, guard_cells.ng_alloc_EB);
+            amrex::MultiFab::Add(*Efield_fp[lev][1], *m_fields.get(FieldType::Efield_fp_external, Direction{1}, lev), 0, 0, 1, guard_cells.ng_alloc_EB);
+            amrex::MultiFab::Add(*Efield_fp[lev][2], *m_fields.get(FieldType::Efield_fp_external, Direction{2}, lev), 0, 0, 1, guard_cells.ng_alloc_EB);
+        }
+        // Apply E-field boundary such that the initial field satisfies the expected boundary conditions
+        ApplyEfieldBoundary(lev, PatchType::fine, 0.0);
+    }
+    if (m_p_ext_field_params->B_ext_grid_type != ExternalFieldType::default_zero) {
+        ablastr::fields::MultiLevelVectorField const& Bfield_fp = m_fields.get_mr_levels_alldirs(FieldType::Bfield_fp, max_level);
+        if (m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::constant) {
+            Bfield_fp[lev][0]->plus(m_p_ext_field_params->B_external_grid[0], guard_cells.ng_alloc_EB.min());
+            Bfield_fp[lev][1]->plus(m_p_ext_field_params->B_external_grid[1], guard_cells.ng_alloc_EB.min());
+            Bfield_fp[lev][2]->plus(m_p_ext_field_params->B_external_grid[2], guard_cells.ng_alloc_EB.min());
+        }
+        else {
+            amrex::MultiFab::Add(*Bfield_fp[lev][0], *m_fields.get(FieldType::Bfield_fp_external, Direction{0}, lev), 0, 0, 1, guard_cells.ng_alloc_EB);
+
+    for (int i = 0; i < 3; ++i) {
+
+        // Externally imposed fields are only initialized until the user-defined maxlevel_extEMfield_init.
+        // The default maxlevel_extEMfield_init value is the total number of levels in the simulation
+        const auto is_B_ext_const =
+            m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::constant ||
+            m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::default_zero;
+        if ( is_B_ext_const && (lev <= maxlevel_extEMfield_init) )
+        {
+            if (fft_do_time_averaging) {
+                m_fields.get(FieldType::Bfield_avg_fp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+            }
+
+           if (lev > 0) {
+                m_fields.get(FieldType::Bfield_aux, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+                m_fields.get(FieldType::Bfield_cp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+                if (fft_do_time_averaging) {
+                    m_fields.get(FieldType::Bfield_avg_cp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+                }
+49: * \brief Update the B field, over one timestep
+138:        if (cost && WarpX::load_balance_costs_update_algo == LoadBalanceCostsUpdateAlgo::Timers)
+165:        // Loop over the cells and update the fields
+196:            // Loop over cells and update G
+214:        if (cost && WarpX::load_balance_costs_update_algo == LoadBalanceCostsUpdateAlgo::Timers)
+252:        if (cost && WarpX::load_balance_costs_update_algo == LoadBalanceCostsUpdateAlgo::Timers) {
+351:                    // update the same element.
+380:        if (cost && WarpX::load_balance_costs_update_algo == LoadBalanceCostsUpdateAlgo::Timers)
+408:        if (cost && WarpX::load_balance_costs_update_algo == LoadBalanceCostsUpdateAlgo::Timers)
+438:        // Loop over the cells and update the fields
+514:    ABLASTR_PROFILE_VAR_NS("WarpXParticleContainer::DepositCurrent::DirectCurrentDepKernel",
+929:        } else { // Direct deposition
+938:                    doDepositionShapeN<2>(
+1358:    } else { // Direct deposition
+1366:            doDirectSigmaDeposition<1,true>(
+1379:            doDirectSigmaDeposition<1,false>(
+1392:            doDirectSigmaDeposition<2,true>(
+1405:            doDirectSigmaDeposition<2,false>(
+1418:            doDirectSigmaDeposition<3,true>(
+1431:            doDirectSigmaDeposition<3,false>(
+1444:            doDirectSigmaDeposition<4,true>(
+1457:            doDirectSigmaDeposition<4,false>(
+1993:    using ablastr::fields::Direction;
+2023:    if (!warpx.m_fields.has(u_field_name, Direction{0}, lev)) {
+2024:        warpx.m_fields.alloc_init(u_field_name, Direction{0}, lev, ba, dm, ncomps, ng, 0., remake, redistribute_on_remake);
+51:void WarpX::ApplyEfieldBoundary(const int lev, PatchType patch_type, amrex::Real time)
+57:            PEC::ApplyPECtoEfield(
+65:                PEC::ApplyPECtoEfield(
+73:            PEC::ApplyPECtoEfield(
+81:                PEC::ApplyPECtoEfield(
+93:            PEC::ApplyPECtoBfield(
+101:                PEC::ApplyPECtoBfield(
+109:            PEC::ApplyPECtoBfield(
+117:                PEC::ApplyPECtoBfield(
+129:            pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+137:                pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+145:            pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+153:                pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+165:        ApplyFieldBoundaryOnAxis(m_fields.get(FieldType::Efield_fp, Direction{0}, lev),
+169:        ApplyFieldBoundaryOnAxis(m_fields.get(FieldType::Efield_cp, Direction{0}, lev),
+176:void WarpX::ApplyBfieldBoundary (const int lev, PatchType patch_type, SubcyclingHalf subcycling_half, amrex::Real time)
+182:            PEC::ApplyPECtoBfield(
+188:            PEC::ApplyPECtoBfield(
+198:            PEC::ApplyPECtoEfield(
+204:            PEC::ApplyPECtoEfield(
+214:            pec_insulator_boundary->ApplyPEC_InsulatortoBfield(
+220:            pec_insulator_boundary->ApplyPEC_InsulatortoBfield(
+236:                m_fdtd_solver_fp[0]->ApplySilverMuellerBoundary(
+246:        ApplyFieldBoundaryOnAxis(m_fields.get(FieldType::Bfield_fp,Direction{0},lev),
+191:            // if ijk_vec is on a PEC boundary in any direction, set Etangential to 0.
+192:            Efield(ijk_vec,n) = 0._rt;
+335:            // if ijk_vec is on a PEC boundary in any direction, set Bnormal to 0.
+336:            Bfield(ijk_vec,n) = 0._rt;
+19:#include "EmbeddedBoundary/Enabled.H"
+21:#   include "EmbeddedBoundary/EmbeddedBoundaryInit.H"
+26:#include "FieldSolver/FiniteDifferenceSolver/HybridPICModel/HybridPICModel.H"
+288:        if (em_solver_algo == ElectromagneticSolverAlgo::HybridPIC)
+293:                    "Hybrid-PIC",
+294:                    "When using Esirkepov current deposition together with the hybrid-PIC "
+302:                "The hybrid-PIC algorithm does not work with external fields "
+651:    else if (WarpX::electromagnetic_solver_id == ElectromagneticSolverAlgo::HybridPIC){
+652:      amrex::Print() << "Maxwell Solver:       | Hybrid-PIC (Ohm's law) \n";
+718:    else if ( (grid_type == GridType::Hybrid) && (field_gathering_algo == GatheringAlgo::MomentumConserving) ){
+719:    amrex::Print()<<"                      | - hybrid grid " << "\n";
+739:    if (WarpX::use_hybrid_QED){
+740:      amrex::Print() << "                      | - use_hybrid_QED = true \n";
+870:    if (WarpX::electromagnetic_solver_id == ElectromagneticSolverAlgo::HybridPIC) {
+871:        m_hybrid_pic_model->InitData(m_fields);
+921:            && WarpX::electromagnetic_solver_id != ElectromagneticSolverAlgo::HybridPIC)
+294:    // (WarpX::ApplyFieldBoundaryOnAxis), which writes the E/B gather guards
+789:    warpx.ApplyEfieldBoundary(lev, patch_type, time);
+817:    warpx.ApplyElectronPressureBoundary(lev, PatchType::fine);
+938:    warpx.ApplyFieldBoundaryOnAxis(Ve[0], Ve[1], Ve[2], lev);
+1040:        warpx.ApplyFieldBoundaryOnAxis(Vs[0], Vs[1], Vs[2], lev);
+2065:    warpx.ApplyElectronPressureBoundary(lev, PatchType::fine);

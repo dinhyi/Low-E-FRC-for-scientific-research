@@ -1,0 +1,61 @@
+./Initialization/WarpXInitData.cpp:1315:            lev, PatchType::fine, m_eb_update_B_fp);
+./Initialization/WarpXInitData.cpp:1322:            lev, PatchType::coarse, m_eb_update_B_cp);
+./Initialization/WarpXInitData.cpp:1645:                warpx::embedded_boundary::MarkUpdateBCellsECT( m_eb_update_B_fp[lev], face_areas_lev, edge_lengths_lev);
+./Initialization/WarpXInitData.cpp:1657:                m_eb_update_B_fp[lev],
+./Initialization/WarpXInitData.cpp:1681:                    m_eb_update_B_cp[lev],
+./Initialization/WarpXInitData.cpp:1691:        warpx::embedded_boundary::MarkReducedShapeCells( m_eb_reduce_particle_shape[lev], eb_fact, nox, Geom(0).periodicity());
+./Initialization/WarpXInitData.cpp:1733:            lev, PatchType::fine, m_eb_update_B_fp);
+./WarpX.cpp:405:    m_eb_update_B_fp.resize(nlevs_max);
+./WarpX.cpp:407:    m_eb_update_B_cp.resize(nlevs_max);
+./WarpX.cpp:408:    m_eb_reduce_particle_shape.resize(nlevs_max);
+./WarpX.cpp:2665:        AllocInitMultiFab(m_eb_reduce_particle_shape[lev], amrex::convert(ba, IntVect::TheCellVector()), dm, ncomps,
+./WarpX.cpp:2666:            ngRho, lev, "m_eb_reduce_particle_shape");
+./WarpX.cpp:2685:                AllocInitMultiFab(m_eb_update_B_fp[lev][0], amrex::convert(ba, Bx_nodal_flag), dm, ncomps,
+./WarpX.cpp:2686:                                  guard_cells.ng_FieldSolver, lev, "m_eb_update_B_fp[x]", 1);
+./WarpX.cpp:2687:                AllocInitMultiFab(m_eb_update_B_fp[lev][1], amrex::convert(ba, By_nodal_flag), dm, ncomps,
+./WarpX.cpp:2688:                                  guard_cells.ng_FieldSolver, lev, "m_eb_update_B_fp[y]", 1);
+./WarpX.cpp:2689:                AllocInitMultiFab(m_eb_update_B_fp[lev][2], amrex::convert(ba, Bz_nodal_flag), dm, ncomps,
+./WarpX.cpp:2690:                                  guard_cells.ng_FieldSolver, lev, "m_eb_update_B_fp[z]", 1);
+./WarpX.cpp:3020:            AllocInitMultiFab(m_eb_update_B_cp[lev][0], amrex::convert(cba, Bx_nodal_flag), dm, ncomps,
+./WarpX.cpp:3021:                              guard_cells.ng_FieldSolver, lev, "m_eb_update_B_cp[x]");
+./WarpX.cpp:3022:            AllocInitMultiFab(m_eb_update_B_cp[lev][1], amrex::convert(cba, By_nodal_flag), dm, ncomps,
+./WarpX.cpp:3023:                              guard_cells.ng_FieldSolver, lev, "m_eb_update_B_cp[y]");
+./WarpX.cpp:3024:            AllocInitMultiFab(m_eb_update_B_cp[lev][2], amrex::convert(cba, Bz_nodal_flag), dm, ncomps,
+./WarpX.cpp:3025:                              guard_cells.ng_FieldSolver, lev, "m_eb_update_B_cp[z]");
+./EmbeddedBoundary/EmbeddedBoundaryInit.cpp:37:    std::unique_ptr<amrex::iMultiFab> & eb_reduce_particle_shape,
+./EmbeddedBoundary/EmbeddedBoundaryInit.cpp:44:    eb_reduce_particle_shape->setVal(0, eb_reduce_particle_shape->nGrow());
+./EmbeddedBoundary/EmbeddedBoundaryInit.cpp:52:    for (amrex::MFIter mfi(*eb_reduce_particle_shape); mfi.isValid(); ++mfi) {
+./EmbeddedBoundary/EmbeddedBoundaryInit.cpp:55:        amrex::Array4<int> const & eb_reduce_particle_shape_arr = eb_reduce_particle_shape->array(mfi);
+    // are used to set the E and B field when "constant" or
+    // "parser" is not explicitly used in the input.
+#if defined(WARPX_DIM_RSPHERE)
+    std::string B_ext_grid_s = "none";
+    pp_warpx.query("B_ext_grid_init_style", B_ext_grid_s);
+    std::transform(B_ext_grid_s.begin(), B_ext_grid_s.end(), B_ext_grid_s.begin(), ::tolower);
+    WARPX_ALWAYS_ASSERT_WITH_MESSAGE(
+        B_ext_grid_s == "none",
+        "RSPHERE does not support external magnetic fields: "
+        "warpx.B_ext_grid_init_style must be none.");
+    B_ext_grid_type = ExternalFieldType::default_zero;
+#else
+    std::string B_ext_grid_s;
+    pp_warpx.query("B_ext_grid_init_style", B_ext_grid_s);
+    B_ext_grid_type = string_to_external_field_type<EMFieldType::B>(B_ext_grid_s);
+#endif
+
+    std::string E_ext_grid_s;
+    pp_warpx.query("E_ext_grid_init_style", E_ext_grid_s);
+    E_ext_grid_type = string_to_external_field_type<EMFieldType::E>(E_ext_grid_s);
+./FieldSolver/FiniteDifferenceSolver/HybridPICModel/ExternalVectorPotential.cpp:293:        if (EB::enabled()) {
+./FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp:188:        if (EB::enabled()) {
+./FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp:384:        if (EB::enabled()) {
+./FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp:732:        if (EB::enabled()) {
+./FieldSolver/FiniteDifferenceSolver/HybridPICSolveE.cpp:1229:        if (EB::enabled()) {
+./Initialization/WarpXInitData.cpp:1057:        bool const eb_enabled = EB::enabled();
+./Initialization/WarpXInitData.cpp:1073:            eb_enabled,
+./Initialization/WarpXInitData.cpp:1114:                eb_enabled,
+./Initialization/WarpXInitData.cpp:1298:    bool const eb_enabled = EB::enabled();
+./Initialization/WarpXInitData.cpp:1299:    if (eb_enabled) { InitializeEBGridData(lev); }
+./Initialization/WarpXInitData.cpp:1334:        if (eb_enabled) {
+./Initialization/WarpXInitData.cpp:1362:            if (eb_enabled) {
+./Initialization/WarpXInitData.cpp:1433:        if (use_eb_flags && EB::enabled()) {

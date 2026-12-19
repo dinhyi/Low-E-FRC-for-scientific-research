@@ -1,0 +1,16 @@
+private/
+*.npz
+*.bin
+__pycache__/
+fields/
+runs/
+*.log
+/build/
+*.npy
+*.tgz
+*.tar*
+*.out
+*.err
+/logs/submitted*.txt
+/logs/inventory.txt
+/logs/dry.txt

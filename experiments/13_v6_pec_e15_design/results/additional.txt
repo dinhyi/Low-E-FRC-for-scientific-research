@@ -1,0 +1,30 @@
+    if (m_do_initial_div_cleaning && restart_chkfile.empty()) {
+        WarpX::ProjectionCleanDivB();
+    }
+
+    if (restart_chkfile.empty())
+    {
+        ExecutePythonCallback("beforeInitEsolve");
+        low_e_frc::initialize(m_fields, *mypc, Geom(0), finestLevel());
+        // Loop through species and calculate their space-charge field
+        // Field solve step for electrostatic solvers, or when
+        // any species has initialize_self_fields = true, or when boundary potential is specified
+        bool has_initialize_self_fields = false;
+        for (auto const& species : *mypc) {
+            has_initialize_self_fields |= species->initialize_self_fields;
+        }
+28:        if (!condition) { amrex::Abort("Low-E FRC: " + message); }
+133:        std::ifstream ready(root + "/ready.txt");
+134:        require(bool(ready >> n) && (n == 112 || n == 160), "missing or invalid ready.txt");
+137:                    geometry.isPeriodic(d) && geometry.ProbLo(d) == -0.8 && geometry.ProbHi(d) == 0.8,
+138:                    "expected a periodic box from -0.8 to 0.8 m matching ready.txt");
+034f7646c56c5699c8f3c956ebadc62848717059c9dc8f0e10aa72ef085c63e2  ./BoundaryConditions/WarpXFieldBoundaries.cpp
+229ab86d0b5680ff0ac8a19c122b7571942298bef57fe3ca683c91c66e60a0b6  ./FieldSolver/WarpXPushFieldsEM.cpp
+0a956863247ae2bec64d6d0e040437d033b1584db207574dd3e9f5f700524a63  ./FieldSolver/FiniteDifferenceSolver/EvolveB.cpp
+5324a1ca89be131b58fc5d6396d6b2ddefeed10f19a8e48b2d2a83f0d9fcb050  ./Initialization/WarpXInit.cpp
+e973ac1e32261a743bc9f3d4b57ce25e7e59086524494588d2e6ac2e242827d6  ./Diagnostics/ComputeDiagFunctors/EBCoveredFunctor.cpp
+8cb476fede287da419b9331a63cb225f89fb60e7501ff45360a0fb76a41f57b3  ./Diagnostics/ReducedDiags/ChargeOnEB.cpp
+4f27d5f193b0eb86fe067398e9f792dca47d5ed860f58ff22ecf6eff27a171b0  ./EmbeddedBoundary/WarpXInitEB.cpp
+2026-12-19T09:59:14+08:00
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51851034624 1836056576      97% /public

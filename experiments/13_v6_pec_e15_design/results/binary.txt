@@ -1,0 +1,111 @@
+boundary.particle_eb
+cylinder_direction
+cylinder_has_fluid_inside
+cylinder_radius
+expected a periodic box from -0.8 to 0.8 m matching ready.txt
+    else if (geom_type == "cylinder")
+    {
+        RealArray center;
+        pp.get("cylinder_center", center);
+
+        Real radius;
+        pp.get("cylinder_radius", radius);
+
+        Real height = -1.0;
+        pp.queryAdd("cylinder_height", height);
+
+        int direction;
+        pp.get("cylinder_direction", direction);
+        AMREX_ALWAYS_ASSERT_WITH_MESSAGE(direction >=0 && direction < 3,
+                                         "eb2.cylinder_direction is invalid");
+
+        bool has_fluid_inside;
+        pp.get("cylinder_has_fluid_inside", has_fluid_inside);
+
+        EB2::CylinderIF cf(radius, height, direction, center, has_fluid_inside);
+
+        EB2::GeometryShop<EB2::CylinderIF> gshop(cf);
+            // Check if the box (including one layer of guard cells) contains a mix of covered and regular cells
+            const amrex::Box eb_info_box = mfi.tilebox(amrex::IntVect::TheCellVector()).grow(1);
+            amrex::FabType const fab_type = eb_flag[mfi].getType( eb_info_box );
+
+            if (fab_type == amrex::FabType::regular) { // All cells in the box are regular
+
+                // Every cell in box is regular: update field in every cell
+                amrex::ParallelFor(box, [=] AMREX_GPU_DEVICE (int i, int j, int k) {
+                    eb_update_arr(i, j, k) = 1;
+                });
+
+            } else if (fab_type == amrex::FabType::covered) { // All cells in the box are covered
+
+                // Every cell in box is fully covered: do not update field
+                amrex::ParallelFor(box, [=] AMREX_GPU_DEVICE (int i, int j, int k) {
+                    eb_update_arr(i, j, k) = 0;
+                });
+
+            } else { // The box contains a mix of covered and regular cells
+
+                auto const & flag = eb_flag[mfi].array();
+                auto index_type = field[idim]->ixType();
+
+                amrex::ParallelFor(box, [=] AMREX_GPU_DEVICE (int i, int j, int k) {
+
+                    // Stair-case approximation: If neighboring cells of this gridpoint
+                    // are either partially or fully covered: do not update field
+
+                    // The number of cells that we need to check depend on the index type
+                    // of the `eb_update_arr` in each direction.
+                    // If `eb_update_arr` is nodal in a given direction, we need to check the cells
+                    // to the left and right of this nodal gridpoint.
+                    // For instance, if `eb_update_arr` is nodal in the first dimension, we need
+                    // to check the cells at index i-1 and at index i, since, with AMReX indexing conventions,
+                    // these are the neighboring cells for the nodal gripoint at index i.
+                    // If `eb_update_arr` is cell-centerd in a given direction, we only need to check
+                    // the cell at the same position (e.g., in the first dimension: the cell at index i).
+                    int const i_start = ( index_type.nodeCentered(0) )? i-1 : i;
+#if AMREX_SPACEDIM > 1
+                    int const j_start = ( index_type.nodeCentered(1) )? j-1 : j;
+#else
+                    int const j_start = j;
+#endif
+#if AMREX_SPACEDIM > 2
+                    int const k_start = ( index_type.nodeCentered(2) )? k-1 : k;
+#else
+                    int const k_start = k;
+#endif
+12:#include "ablastr/particles/DepositCharge.H"
+13:#include "Deposition/ChargeDeposition.H"
+1566:WarpXParticleContainer::DepositCharge (WarpXParIter& pti, RealVector const& wp,
+1624:        ABLASTR_PROFILE_VAR_NS("WarpXParticleContainer::DepositCharge::Sorting", blp_sort);
+1625:        ABLASTR_PROFILE_VAR_NS("WarpXParticleContainer::DepositCharge::ChargeDeposition", blp_ppc_chd);
+1626:        ABLASTR_PROFILE_VAR_NS("WarpXParticleContainer::DepositCharge::Accumulate", blp_accumulate);
+1781:            doChargeDepositionSharedShapeN<1>(GetPosition, wp.dataPtr()+offset, ion_lev_offset,
+1787:            doChargeDepositionSharedShapeN<2>(GetPosition, wp.dataPtr()+offset, ion_lev_offset,
+1793:            doChargeDepositionSharedShapeN<3>(GetPosition, wp.dataPtr()+offset, ion_lev_offset,
+1799:            doChargeDepositionSharedShapeN<4>(GetPosition, wp.dataPtr()+offset, ion_lev_offset,
+1860:WarpXParticleContainer::DepositCharge (const ablastr::fields::MultiLevelScalarField& rho,
+1865:    ABLASTR_PROFILE("WarpXParticleContainer::DepositCharge");
+57:            PEC::ApplyPECtoEfield(
+65:                PEC::ApplyPECtoEfield(
+73:            PEC::ApplyPECtoEfield(
+81:                PEC::ApplyPECtoEfield(
+93:            PEC::ApplyPECtoBfield(
+101:                PEC::ApplyPECtoBfield(
+109:            PEC::ApplyPECtoBfield(
+117:                PEC::ApplyPECtoBfield(
+129:            pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+137:                pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+145:            pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+153:                pec_insulator_boundary->ApplyPEC_InsulatortoEfield(
+182:            PEC::ApplyPECtoBfield(
+188:            PEC::ApplyPECtoBfield(
+198:            PEC::ApplyPECtoEfield(
+204:            PEC::ApplyPECtoEfield(
+214:            pec_insulator_boundary->ApplyPEC_InsulatortoBfield(
+220:            pec_insulator_boundary->ApplyPEC_InsulatortoBfield(
+275:        PEC::ApplyReflectiveBoundarytoRhofield(&rho_components,
+299:        PEC::ApplyReflectiveBoundarytoJfield(Jx, Jy, Jz,
+409:            PEC::ApplyPECtoElectronPressure(
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51851034624 1836056576      97% /public
+2026-12-19T10:07:08+08:00

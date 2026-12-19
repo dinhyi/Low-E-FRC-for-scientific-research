@@ -1,0 +1,81 @@
+EmbeddedBoundary/Enabled.cpp:19:    bool enabled ()
+EmbeddedBoundary/Enabled.cpp:33:        eb_enabled |= pp_eb2.query("geom_type", eb_stl);
+EmbeddedBoundary/Enabled.H:15:    bool enabled ();
+EmbeddedBoundary/WarpXInitEB.cpp:113:        if (!pp_eb2.contains("geom_type")) {
+EmbeddedBoundary/WarpXInitEB.cpp:115:            pp_eb2.add("geom_type", geom_type); // use all_regular by default
+
+            // Skip field update in the embedded boundaries
+            if (update_Ex_arr && update_Ex_arr(i, j, k) == 0) { return; }
+
+            // Interpolate to get the appropriate charge density in space
+            const Real rho_val = Interp(rho, nodal, Ex_stag, coarsen, i, j, k, 0);
+            // The physics keeps rho_val; only the vacuum-seam decision
+            // (holmstrom branch or guarded-floor selection) resamples.
+            const Real rho_dec =
+        amrex::ParallelFor(tey, [=] AMREX_GPU_DEVICE (int i, int j, int k) {
+
+            // Skip field update in the embedded boundaries
+            if (update_Ey_arr && update_Ey_arr(i, j, k) == 0) { return; }
+
+            // Interpolate to get the appropriate charge density in space
+            const Real rho_val = Interp(rho, nodal, Ey_stag, coarsen, i, j, k, 0);
+            // The physics keeps rho_val; only the vacuum-seam decision
+997:    if (m_p_ext_field_params->B_ext_grid_type != ExternalFieldType::default_zero) {
+999:        if (m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::constant) {
+1000:            Bfield_fp[lev][0]->plus(m_p_ext_field_params->B_external_grid[0], guard_cells.ng_alloc_EB.min());
+1001:            Bfield_fp[lev][1]->plus(m_p_ext_field_params->B_external_grid[1], guard_cells.ng_alloc_EB.min());
+1002:            Bfield_fp[lev][2]->plus(m_p_ext_field_params->B_external_grid[2], guard_cells.ng_alloc_EB.min());
+1260:            m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::constant ||
+1261:            m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::default_zero;
+1265:                m_fields.get(FieldType::Bfield_avg_fp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+1269:                m_fields.get(FieldType::Bfield_aux, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+1270:                m_fields.get(FieldType::Bfield_cp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+1272:                    m_fields.get(FieldType::Bfield_avg_cp, Direction{i}, lev)->setVal(m_p_ext_field_params->B_external_grid[i]);
+1307:    if ((m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::parse_ext_grid_function)
+1715:    if ( (m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::read_from_file) ||
+1726:    if (m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::parse_ext_grid_function) {
+1735:    else if (m_p_ext_field_params->B_ext_grid_type == ExternalFieldType::read_from_file) {
+1784:                    m_fields.get(FieldType::B_external_particle_field, Direction{0}, lev),
+1787:                    m_fields.get(FieldType::B_external_particle_field, Direction{1}, lev),
+1790:                    m_fields.get(FieldType::B_external_particle_field, Direction{2}, lev),
+430:    if (WarpX::electromagnetic_solver_id == ElectromagneticSolverAlgo::HybridPIC)
+923:            if (WarpX::electromagnetic_solver_id != ElectromagneticSolverAlgo::HybridPIC) {
+1183:        if (grid_type == GridType::Hybrid)
+1307:            current_deposition_algo = CurrentDepositionAlgo::Direct;
+1357:        if (WarpX::current_deposition_algo == CurrentDepositionAlgo::Vay) {
+1376:            if (grid_type == GridType::Hybrid)
+1385:            if (grid_type == GridType::Hybrid)
+1401:            if (current_deposition_algo == CurrentDepositionAlgo::Direct) {
+1435:                current_deposition_algo == CurrentDepositionAlgo::Esirkepov ||
+1436:                current_deposition_algo == CurrentDepositionAlgo::Villasenor ||
+1437:                current_deposition_algo == CurrentDepositionAlgo::Direct,
+1709:        if (current_deposition_algo == CurrentDepositionAlgo::Vay) {
+1718:        if (WarpX::current_deposition_algo == CurrentDepositionAlgo::Esirkepov ||
+1719:            WarpX::current_deposition_algo == CurrentDepositionAlgo::Villasenor ||
+1720:            WarpX::current_deposition_algo == CurrentDepositionAlgo::Vay ||
+1749:        if (WarpX::current_deposition_algo == CurrentDepositionAlgo::Vay)
+1756:        if (current_deposition_algo == CurrentDepositionAlgo::Vay)
+1830:        if (current_deposition_algo == CurrentDepositionAlgo::Esirkepov ||
+1831:            current_deposition_algo == CurrentDepositionAlgo::Villasenor) {
+1929:                current_deposition_algo == CurrentDepositionAlgo::Vay)
+126:web::MarkUpdateCellsStairCase (
+233:web::MarkUpdateECellsECT (
+294:web::MarkUpdateBCellsECT (
+6:#include <ablastr/fields/MultiFabRegister.H>
+33:    // All ranks share the small field arrays, never the full particle arrays.
+34:    inline void load_fields (std::ifstream& stream, ablastr::fields::MultiFabRegister& fields,
+37:        using ablastr::fields::Direction;
+38:        using warpx::fields::FieldType;
+44:                "incomplete field section");
+46:                "non-finite field");
+50:        require(result == MPI_SUCCESS, "field exchange failed");
+51:        std::array<FieldType,3> const types = {FieldType::Bfield_fp, FieldType::Efield_fp,
+54:            auto* mf = fields.get(types[c/3], Direction{c%3}, 0);
+125:    inline void initialize (ablastr::fields::MultiFabRegister& fields, MultiParticleContainer& species,
+128:        auto const* directory = std::getenv("LOW_E_FRC_INIT");
+129:        require(directory && *directory, "LOW_E_FRC_INIT must point to the initial data");
+137:                    geometry.isPeriodic(d) && geometry.ProbLo(d) == -0.8 && geometry.ProbHi(d) == 0.8,
+149:        load_fields(stream, fields, n, block);
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 51851034624 1836056576      97% /public
+2026-12-19T10:03:29+08:00

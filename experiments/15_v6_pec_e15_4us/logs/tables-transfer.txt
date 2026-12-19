@@ -1,0 +1,3 @@
+ceb3aca6fdd8ec1a5f86aa6bfe68dfa1dd3328940d979d05aaad9cd01201f803  tables.tgz
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 43745542144 9941549056      82% /public

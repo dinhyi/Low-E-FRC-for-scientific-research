@@ -1,0 +1,85 @@
+4:#include <AMReX_EB2_IF_Cylinder.H>
+145:    else if (geom_type == "cylinder")
+148:        pp.get("cylinder_center", center);
+151:        pp.get("cylinder_radius", radius);
+154:        pp.queryAdd("cylinder_height", height);
+157:        pp.get("cylinder_direction", direction);
+159:                                         "eb2.cylinder_direction is invalid");
+162:        pp.get("cylinder_has_fluid_inside", has_fluid_inside);
+164:        EB2::CylinderIF cf(radius, height, direction, center, has_fluid_inside);
+166:        EB2::GeometryShop<EB2::CylinderIF> gshop(cf);
+
+        } else {
+
+            // Mark on which grid points E and B should be updated (stair-case approximation),
+            // on the fine patch of this level.
+            warpx::embedded_boundary::MarkUpdateCellsStairCase(
+                m_eb_update_E_fp[lev],
+                m_fields.get_alldirs(FieldType::Efield_fp, lev),
+                eb_fact, Geom(lev).periodicity() );
+            warpx::embedded_boundary::MarkUpdateCellsStairCase(
+                m_eb_update_B_fp[lev],
+                m_fields.get_alldirs(FieldType::Bfield_fp, lev),
+                eb_fact, Geom(lev).periodicity() );
+
+            // The coarse-patch fields (Efield_cp/Bfield_cp) live on a coarsened grid, so they
+            // need their own EB flags, computed from an EB factory at the coarse-patch resolution.
+            if (lev > 0) {
+                const amrex::IntVect rr = refRatio(lev-1);
+                const amrex::Geometry cgeom = amrex::coarsen(Geom(lev), rr);
+                // Use the exact (cell-centered) BoxArray and DistributionMapping of the
+    }
+
+    if (lev == maxLevel()) {
+        ComputeDistanceToEB();
+        warpx::embedded_boundary::MarkReducedShapeCells( m_eb_reduce_particle_shape[lev], eb_fact, nox, Geom(0).periodicity());
+    }
+Particles/WarpXParticleContainer.cpp:755:                amrex::Array4<const int> eb_reduce_particle_shape;
+Particles/WarpXParticleContainer.cpp:757:                    eb_reduce_particle_shape = (*warpx.GetEBReduceParticleShapeFlag()[lev])[pti].array();
+Particles/WarpXParticleContainer.cpp:767:                        eb_reduce_particle_shape, EB::enabled() );
+Particles/WarpXParticleContainer.cpp:775:                        eb_reduce_particle_shape, EB::enabled() );
+Particles/WarpXParticleContainer.cpp:783:                        eb_reduce_particle_shape, EB::enabled() );
+Particles/WarpXParticleContainer.cpp:791:                        eb_reduce_particle_shape, EB::enabled() );
+EmbeddedBoundary/EmbeddedBoundaryInit.H:35:     * \param[in] eb_reduce_particle_shape multifab to be filled with 1s and 0s
+EmbeddedBoundary/EmbeddedBoundaryInit.H:40:    void MarkReducedShapeCells (
+EmbeddedBoundary/EmbeddedBoundaryInit.H:41:        std::unique_ptr<amrex::iMultiFab> & eb_reduce_particle_shape,
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:36:web::MarkReducedShapeCells (
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:37:    std::unique_ptr<amrex::iMultiFab> & eb_reduce_particle_shape,
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:44:    eb_reduce_particle_shape->setVal(0, eb_reduce_particle_shape->nGrow());
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:52:    for (amrex::MFIter mfi(*eb_reduce_particle_shape); mfi.isValid(); ++mfi) {
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:55:        amrex::Array4<int> const & eb_reduce_particle_shape_arr = eb_reduce_particle_shape->array(mfi);
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:65:                eb_reduce_particle_shape_arr(i, j, k) = 0;
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:72:                eb_reduce_particle_shape_arr(i, j, k) = 1;
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:82:                // are either partially or fully covered. In this case, set eb_reduce_particle_shape_arr
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:115:                eb_reduce_particle_shape_arr(i, j, k) = reduce_shape;
+EmbeddedBoundary/EmbeddedBoundaryInit.cpp:122:    eb_reduce_particle_shape->FillBoundary(periodicity);
+1823:        // electrostatic and hybrid solvers and for diagnostics). Each copy
+
+    amrex::Real const t_old = warpx.gett_old(0);
+
+    // Calculate J = curl x B / mu0 - J_ext
+    CalculatePlasmaCurrent(Bfield, eb_update_E);
+    // Calculate the E-field from Ohm's law
+    HybridPICSolveE(Efield, Jfield, Bfield, rhofield, eb_update_E, true);
+    // Call FillBoundary if a collocated grid is used
+    if (Bz_IndexType[0] == Ez_IndexType[0]) {
+        warpx.FillBoundaryE(ng, nodal_sync);
+    }
+
+    // Push forward the B-field using Faraday's law
+    warpx.EvolveB(dt, subcycling_half, t_old);
+    warpx.FillBoundaryB(ng, nodal_sync);
+}
+243:            ApplyFieldBoundaryOnAxis(J_plasma[0], J_plasma[1], J_plasma[2], lev);
+355:                    ApplyFieldBoundaryOnAxis(
+576:            ApplyFieldBoundaryOnAxis(J_plasma[0], J_plasma[1], J_plasma[2], lev);
+49: * \brief Update the B field, over one timestep
+51:void FiniteDifferenceSolver::EvolveB (
+76:        EvolveBCylindrical <CylindricalYeeAlgorithm> ( Bfield, Efield, lev, dt );
+102:        EvolveBCartesian <CartesianNodalAlgorithm> ( Bfield, Efield, Gfield, lev, dt );
+107:        EvolveBCartesian <CartesianYeeAlgorithm> ( Bfield, Efield, Gfield, lev, dt );
+111:        EvolveBCartesian <CartesianCKCAlgorithm> ( Bfield, Efield, Gfield, lev, dt );
+113:        EvolveBCartesianECT(Bfield, face_areas, area_mod, ECTRhofield, Venl, flag_info_cell,
+117:        WARPX_ABORT_WITH_MESSAGE("EvolveB: Unknown algorithm");
+125:void FiniteDifferenceSolver::EvolveBCartesian (
+138:        if (cost && WarpX::load_balance_costs_update_algo == LoadBalanceCostsUpdateAlgo::Timers)

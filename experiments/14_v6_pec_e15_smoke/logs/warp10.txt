@@ -1,0 +1,472 @@
+Initializing AMReX (26.11)...
+MPI initialized with 8 MPI processes
+MPI initialized with thread support level 3
+Initializing HIP...
+HIP initialized with 8 devices.
+AMReX (26.11) initialized
+WarpX (Unknown)
+
+                                   ___
+    __        __             ___  /  /
+    \ \      / /_ _ _ __ _ __\  \/  /
+     \ \ /\ / / _` | '__| '_ \\    /
+      \ V  V / (_| | |  | |_) /    \
+       \_/\_/ \__,_|_|  | .__/__/\  \
+                        |_|       \__\
+
+Level 0: dt = 5e-10 ; dx = 0.01 ; dy = 0.01 ; dz = 0.01
+
+[HybridPICModel] Resistivity configuration
+  global plasma_resistivity(rho,J,t) = 0.0
+  per-species overlays              : none (all charged species use the global parser)
+
+
+Grids Summary:
+  Level 0   8 grids  2621440 cells  100 % of domain
+            smallest grid: 64 x 64 x 80  biggest grid: 64 x 64 x 80
+
+-------------------------------------------------------------------------------
+--------------------------- MAIN EM PIC PARAMETERS ----------------------------
+-------------------------------------------------------------------------------
+Precision:            | DOUBLE
+Particle precision:   | DOUBLE
+Geometry:             | 3D (XYZ)
+Operation mode:       | Electromagnetic
+                      | - vacuum
+-------------------------------------------------------------------------------
+Current Deposition:   | direct 
+Guard cells           | - ng_alloc_J  = (2,2,2)
+ (allocated for J)    | 
+Guard cells           | - ng_alloc_EB = (2,2,2)
+ (allocated for E/B)  | 
+Particle Pusher:      | Boris 
+Charge Deposition:    | standard 
+Field Gathering:      | energy-conserving 
+Particle Shape Factor:| 2
+-------------------------------------------------------------------------------
+Maxwell Solver:       | Hybrid-PIC (Ohm's law) 
+-------------------------------------------------------------------------------
+For full input parameters, see the file: warpx_used_inputs
+
+PEC14 initialized: cells=128 particles=87490560
+--- INFO    : Writing plotfile fields/step000000
+STEP 1 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+
+
+**** WARNINGS ******************************************************************
+* GLOBAL warning list  after  [ FIRST STEP ]
+*
+* No recorded warnings.
+********************************************************************************
+
+STEP 1 ends. TIME = 5e-10 DT = 5e-10
+Evolve time = 0.458776418 s; This step = 0.458776418 s; Avg. per step = 0.458776418 s
+
+STEP 2 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 2 ends. TIME = 1e-09 DT = 5e-10
+Evolve time = 0.712314597 s; This step = 0.253538179 s; Avg. per step = 0.3561572985 s
+
+STEP 3 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 3 ends. TIME = 1.5e-09 DT = 5e-10
+Evolve time = 0.967550149 s; This step = 0.255235552 s; Avg. per step = 0.3225167163 s
+
+STEP 4 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 4 ends. TIME = 2e-09 DT = 5e-10
+Evolve time = 1.22198188 s; This step = 0.254431731 s; Avg. per step = 0.30549547 s
+
+STEP 5 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 5 ends. TIME = 2.5e-09 DT = 5e-10
+Evolve time = 1.47636478 s; This step = 0.2543829 s; Avg. per step = 0.295272956 s
+
+STEP 6 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 6 ends. TIME = 3e-09 DT = 5e-10
+Evolve time = 1.733847256 s; This step = 0.257482476 s; Avg. per step = 0.2889745427 s
+
+STEP 7 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 7 ends. TIME = 3.5e-09 DT = 5e-10
+Evolve time = 1.988891877 s; This step = 0.255044621 s; Avg. per step = 0.284127411 s
+
+STEP 8 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 8 ends. TIME = 4e-09 DT = 5e-10
+Evolve time = 2.242712916 s; This step = 0.253821039 s; Avg. per step = 0.2803391145 s
+
+STEP 9 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+STEP 9 ends. TIME = 4.5e-09 DT = 5e-10
+Evolve time = 2.494479922 s; This step = 0.251767006 s; Avg. per step = 0.2771644358 s
+
+STEP 10 starts ...
+B-field update 1st half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+B-field update 2nd half: 5 accepted, 0 rejected substeps (dt_sub_final/dt_half = 0.2, m_substeps = 10)
+--- INFO    : Writing plotfile fields/step000010
+STEP 10 ends. TIME = 5e-09 DT = 5e-10
+Evolve time = 2.805006716 s; This step = 0.310526794 s; Avg. per step = 0.2805006716 s
+
+
+**** WARNINGS ******************************************************************
+* GLOBAL warning list  after  [ THE END ]
+*
+* No recorded warnings.
+********************************************************************************
+
+Total Time                     : 4.89952636
+
+
+TinyProfiler total time across processes [min...avg...max]: 4.891 ... 4.896 ... 4.9
+
+----------------------------------------------------------------------------------------------------------
+Name                                                       NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %
+----------------------------------------------------------------------------------------------------------
+WarpX::InitData()                                               1     0.9201     0.9505     0.9993  20.39%
+ablastr::particles::deposit_charge::ChargeDeposition           36     0.7628     0.7676     0.7704  15.72%
+WarpXParticleContainer::DepositCurrent::CurrentDeposition      11     0.6911     0.7008     0.7079  14.45%
+WarpX::HybridPICSolveE()                                      410     0.4465       0.45     0.4541   9.27%
+FillBoundary_finish()                                        1560     0.3216     0.3444     0.3623   7.39%
+FillBoundary_nowait()                                        1560     0.1805      0.205     0.2378   4.85%
+ParticleContainer::Redistribute_impl()                         22     0.1692     0.1912     0.2167   4.42%
+amrex::communicateParticlesFinish                              22    0.09732     0.1581     0.2156   4.40%
+amrex::communicateParticlesStart                               22     0.1568     0.1823     0.2077   4.24%
+PhysicalParticleContainer::PushP()                             20     0.1525     0.1532     0.1539   3.14%
+ParticleCopyPlan::doHandShake                                  22    0.01773    0.06691     0.1131   2.31%
+FabArray::ParallelCopy_finish()                                51    0.05295    0.08062     0.1088   2.22%
+amrex::packBuffer                                              22    0.06974    0.07012     0.0706   1.44%
+PhysicalParticleContainer::Evolve::GatherAndPush               10    0.07024    0.07034    0.07039   1.44%
+FabArray::ParallelCopy_nowait()                                51   0.009112    0.03893    0.06546   1.34%
+WarpX::HybridPICEvolveFields()                                 10    0.02303    0.03628    0.04891   1.00%
+WarpX::EvolveB()                                              400    0.04244    0.04281    0.04351   0.89%
+ComputeDistanceToEB                                             1    0.01374    0.03313    0.04279   0.87%
+MultiFab::Subtract()                                         1530    0.03966    0.04132    0.04254   0.87%
+HybridPICModel::CalculatePlasmaCurrent()                      410    0.03542    0.03599    0.03713   0.76%
+Redistribute_partition                                         22    0.02045    0.02616    0.03561   0.73%
+WarpX::Evolve::step                                            10    0.02591     0.0268      0.028   0.57%
+EB2::GShopLevel()-fine                                          1    0.02459    0.02466    0.02476   0.51%
+MultiReducedDiags::ComputeDiags()                              11    0.02206    0.02294    0.02358   0.48%
+FabArray::LinComb()                                           370     0.0207    0.02118    0.02166   0.44%
+EB2::GShopLevel()-prepare_grids                                 1   0.008949    0.01405    0.01859   0.38%
+amrex::unpackRemotes                                           22    0.01761    0.01792    0.01838   0.38%
+scrapeParticlesAtEB                                            11    0.01284     0.0134    0.01383   0.28%
+amrex::Copy()                                                 602    0.01216    0.01272    0.01362   0.28%
+MultiFab::is_finite()                                         300    0.01193    0.01248    0.01302   0.27%
+EB2::GShopLevel()-coarse                                        5   0.006124   0.008214    0.00897   0.18%
+ParticleCopyPlan::buildCopiesAtomicScatter                     22    0.00789   0.007904   0.007919   0.16%
+MultiFab::max()                                                11   0.005443   0.006088    0.00701   0.14%
+WarpX::CalculateElectronPressure()                             11   0.006094   0.006219    0.00653   0.13%
+WarpXParticleContainer::DepositCharge                          11   0.004039   0.004077   0.004103   0.08%
+WriteMultiLevelPlotfile()                                       2  0.0002224    0.00143   0.003254   0.07%
+main()                                                          1   0.002554   0.002615   0.002681   0.05%
+FillBoundaryAndSync_finish()                                 1285   0.002114   0.002205   0.002441   0.05%
+FillBoundaryAndSync_nowait()                                 1285   0.002159   0.002231    0.00233   0.05%
+ParticleCopyPlan::build                                        22   0.002049   0.002169   0.002292   0.05%
+Diagnostics::FilterComputePackFlush()                          12   0.001599   0.001711   0.001841   0.04%
+FillBoundaryAndSync_nowait(Vector)                            410   0.001302   0.001343   0.001389   0.03%
+FillBoundaryAndSync_finish(Vector)                            410   0.001259    0.00131   0.001359   0.03%
+MultiFab::Copy()                                              602  0.0009299  0.0009706   0.001076   0.02%
+FlushFormatPlotfile::WriteToFile()                              2  6.382e-05  0.0001551   0.000738   0.02%
+WarpX::Evolve()                                                 1  4.646e-05  0.0002301  0.0003895   0.01%
+ParticleCopyPlan::buildMPIStart                                22  0.0002868  0.0003202  0.0003468   0.01%
+PhysicalParticleContainer::Evolve()                            10  0.0001417  0.0001678  0.0002161   0.00%
+FabArray<FAB>::SumBoundary()                                   69  0.0001773   0.000194  0.0002142   0.00%
+FillBoundary_nowait(Vector)                                    46  0.0001692  0.0001761  0.0001919   0.00%
+FabArray::FillBoundary()                                       68  0.0001683  0.0001777  0.0001909   0.00%
+FillBoundary_finish(Vector)                                    46  0.0001566  0.0001638  0.0001711   0.00%
+ablastr::utils::communication::FillBoundary                    55  0.0001311  0.0001459  0.0001706   0.00%
+ablastr::utils::communication::SumBoundary                     69  0.0001285  0.0001428  0.0001625   0.00%
+FabArray<FAB>::SumBoundary_finish()                            69  0.0001299  0.0001395  0.0001596   0.00%
+FabArray::FillBoundaryAndSync()                                55  0.0001383  0.0001466  0.0001535   0.00%
+FabArray::ParallelCopy()                                       51  0.0001238  0.0001348  0.0001455   0.00%
+FabArray<FAB>::SumBoundary_nowait()                            69   0.000124  0.0001304  0.0001408   0.00%
+WarpX::SyncCurrent()                                           11  7.409e-05   8.95e-05  0.0001145   0.00%
+EB2::Initialize()                                               1  9.361e-05  9.826e-05  0.0001021   0.00%
+WarpX::OneStep()                                               10  3.937e-05  5.137e-05  7.796e-05   0.00%
+WarpX::SyncRho()                                               11  2.785e-05   3.08e-05   3.64e-05   0.00%
+MultiParticleContainer::RedistributeLocal                      10  2.122e-05  2.416e-05  2.694e-05   0.00%
+InitEB                                                          1  1.921e-05  2.038e-05  2.115e-05   0.00%
+REG::WarpX::Evolve()                                            1   3.58e-06  4.051e-06   4.86e-06   0.00%
+Other                                                        2159    0.02931    0.03197    0.03628   0.74%
+----------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------------
+Name                                                       NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %
+----------------------------------------------------------------------------------------------------------
+main()                                                          1       4.89      4.895        4.9  99.99%
+REG::WarpX::Evolve()                                            1      2.829      2.829      2.829  57.74%
+WarpX::Evolve()                                                 1      2.829      2.829      2.829  57.74%
+WarpX::Evolve::step                                            10      2.804      2.805      2.805  57.25%
+WarpX::InitData()                                               1      1.933      1.933      1.933  39.45%
+WarpX::HybridPICEvolveFields()                                 10      1.818      1.819      1.819  37.12%
+ablastr::particles::deposit_charge::ChargeDeposition           36     0.7628     0.7676     0.7704  15.72%
+ParticleContainer::Redistribute_impl()                         22     0.6789     0.7256     0.7565  15.44%
+WarpXParticleContainer::DepositCurrent::CurrentDeposition      11     0.6911     0.7008     0.7079  14.45%
+MultiReducedDiags::ComputeDiags()                              11     0.5211     0.5219     0.5225  10.66%
+WarpX::HybridPICSolveE()                                      410     0.4465       0.45     0.4541   9.27%
+FillBoundary_finish()                                        1560     0.3216     0.3444     0.3623   7.39%
+WarpXParticleContainer::DepositCharge                          11      0.234     0.2386     0.2424   4.95%
+FillBoundary_nowait()                                        1560     0.1841     0.2091     0.2423   4.95%
+amrex::communicateParticlesFinish                              22    0.09732     0.1581     0.2156   4.40%
+amrex::communicateParticlesStart                               22     0.1568     0.1823     0.2077   4.24%
+FillBoundaryAndSync_finish()                                 1285     0.1818     0.1843     0.1907   3.89%
+FillBoundaryAndSync_finish(Vector)                            410     0.1639     0.1686     0.1765   3.60%
+PhysicalParticleContainer::PushP()                             20     0.1525     0.1532     0.1539   3.14%
+Diagnostics::FilterComputePackFlush()                          12     0.1306     0.1338     0.1364   2.78%
+InitEB                                                          1     0.1195     0.1246     0.1291   2.63%
+EB2::Initialize()                                               1     0.1195     0.1246     0.1291   2.63%
+ParticleCopyPlan::build                                        22    0.02814    0.07745     0.1237   2.53%
+FabArray::ParallelCopy()                                       51     0.1182     0.1202     0.1234   2.52%
+ParticleCopyPlan::buildMPIStart                                22    0.01804    0.06723     0.1134   2.31%
+ParticleCopyPlan::doHandShake                                  22    0.01773    0.06691     0.1131   2.31%
+FillBoundaryAndSync_nowait()                                 1285     0.1008      0.106     0.1119   2.28%
+FabArray::ParallelCopy_finish()                                51    0.05295    0.08062     0.1088   2.22%
+FillBoundaryAndSync_nowait(Vector)                            410    0.09653     0.1015     0.1076   2.20%
+FabArray::FillBoundary()                                       68    0.07433    0.08596     0.1068   2.18%
+ablastr::utils::communication::SumBoundary                     69    0.06737    0.07591    0.08632   1.76%
+FabArray<FAB>::SumBoundary()                                   69    0.06722    0.07577    0.08619   1.76%
+EB2::GShopLevel()-coarse                                        5    0.08556    0.08571      0.086   1.76%
+WarpX::OneStep()                                               10     0.0705    0.07057     0.0707   1.44%
+PhysicalParticleContainer::Evolve()                            10    0.07043     0.0705     0.0706   1.44%
+amrex::packBuffer                                              22    0.06974    0.07012     0.0706   1.44%
+HybridPICModel::CalculatePlasmaCurrent()                      410    0.06735     0.0691    0.07059   1.44%
+FillBoundary_finish(Vector)                                    46    0.04049    0.05149    0.07057   1.44%
+PhysicalParticleContainer::Evolve::GatherAndPush               10    0.07024    0.07034    0.07039   1.44%
+FabArray::ParallelCopy_nowait()                                51   0.009582    0.03941    0.06594   1.35%
+FabArray<FAB>::SumBoundary_finish()                            69    0.04544    0.05538    0.06464   1.32%
+FillBoundary_nowait(Vector)                                    46    0.03017    0.05535     0.0637   1.30%
+ComputeDistanceToEB                                             1     0.0481    0.04817    0.04826   0.98%
+WarpX::SyncCurrent()                                           11    0.02888    0.03607    0.04388   0.90%
+WarpX::EvolveB()                                              400    0.04244    0.04281    0.04351   0.89%
+EB2::GShopLevel()-fine                                          1    0.03374    0.03877    0.04341   0.89%
+MultiFab::Subtract()                                         1530    0.03966    0.04132    0.04254   0.87%
+Redistribute_partition                                         22    0.02045    0.02616    0.03561   0.73%
+MultiParticleContainer::RedistributeLocal                      10     0.0216    0.02562    0.03096   0.63%
+ablastr::utils::communication::FillBoundary                    55    0.02122     0.0232     0.0269   0.55%
+FabArray::FillBoundaryAndSync()                                55    0.02108    0.02305    0.02675   0.55%
+FabArray<FAB>::SumBoundary_nowait()                            69    0.01763     0.0202     0.0248   0.51%
+FabArray::LinComb()                                           370     0.0207    0.02118    0.02166   0.44%
+EB2::GShopLevel()-prepare_grids                                 1   0.009022    0.01412    0.01864   0.38%
+amrex::unpackRemotes                                           22    0.01761    0.01792    0.01838   0.38%
+WarpX::SyncRho()                                               11    0.01256    0.01448    0.01517   0.31%
+MultiFab::Copy()                                              602    0.01309    0.01369     0.0147   0.30%
+scrapeParticlesAtEB                                            11    0.01284     0.0134    0.01383   0.28%
+WarpX::CalculateElectronPressure()                             11    0.01018    0.01078    0.01362   0.28%
+amrex::Copy()                                                 602    0.01216    0.01272    0.01362   0.28%
+MultiFab::is_finite()                                         300    0.01193    0.01248    0.01302   0.27%
+FlushFormatPlotfile::WriteToFile()                              2   0.004409   0.005991   0.009713   0.20%
+WriteMultiLevelPlotfile()                                       2   0.004335   0.005836   0.008975   0.18%
+ParticleCopyPlan::buildCopiesAtomicScatter                     22    0.00789   0.007904   0.007919   0.16%
+MultiFab::max()                                                11   0.005443   0.006088    0.00701   0.14%
+Other                                                        2159    0.03345    0.03704    0.04227   0.86%
+----------------------------------------------------------------------------------------------------------
+
+
+
+BEGIN REGION WarpX::Evolve()
+
+----------------------------------------------------------------------------------------------------------
+Name                                                       NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %
+----------------------------------------------------------------------------------------------------------
+WarpXParticleContainer::DepositCurrent::CurrentDeposition      11     0.6911     0.7008     0.7079  14.45%
+ablastr::particles::deposit_charge::ChargeDeposition           33      0.697     0.7021     0.7052  14.39%
+WarpX::HybridPICSolveE()                                      410     0.4465       0.45     0.4541   9.27%
+FillBoundary_finish()                                        1483     0.2559     0.2647     0.2804   5.72%
+FillBoundary_nowait()                                        1483      0.129     0.1463     0.1594   3.25%
+PhysicalParticleContainer::PushP()                             20     0.1525     0.1532     0.1539   3.14%
+PhysicalParticleContainer::Evolve::GatherAndPush               10    0.07024    0.07034    0.07039   1.44%
+WarpX::HybridPICEvolveFields()                                 10    0.02303    0.03628    0.04891   1.00%
+WarpX::EvolveB()                                              400    0.04244    0.04281    0.04351   0.89%
+MultiFab::Subtract()                                         1530    0.03966    0.04132    0.04254   0.87%
+HybridPICModel::CalculatePlasmaCurrent()                      410    0.03542    0.03599    0.03713   0.76%
+Redistribute_partition                                         20    0.01688    0.02267    0.03263   0.67%
+WarpX::Evolve::step                                            10    0.02591     0.0268      0.028   0.57%
+FabArray::LinComb()                                           370     0.0207    0.02118    0.02166   0.44%
+MultiReducedDiags::ComputeDiags()                              10    0.01824     0.0193    0.02063   0.42%
+ParticleCopyPlan::doHandShake                                  20   0.009512    0.01662    0.02028   0.41%
+amrex::Copy()                                                 596    0.01215    0.01271    0.01362   0.28%
+MultiFab::is_finite()                                         300    0.01193    0.01248    0.01302   0.27%
+WarpX::CalculateElectronPressure()                             11   0.006094   0.006219    0.00653   0.13%
+ParticleContainer::Redistribute_impl()                         20  0.0008076   0.001511   0.005906   0.12%
+WarpXParticleContainer::DepositCharge                          11   0.004039   0.004077   0.004103   0.08%
+FillBoundaryAndSync_finish()                                 1285   0.002114   0.002205   0.002441   0.05%
+FillBoundaryAndSync_nowait()                                 1285   0.002159   0.002231    0.00233   0.05%
+ParticleCopyPlan::build                                        20   0.001723   0.001873   0.001986   0.04%
+FillBoundaryAndSync_nowait(Vector)                            410   0.001302   0.001343   0.001389   0.03%
+FillBoundaryAndSync_finish(Vector)                            410   0.001259    0.00131   0.001359   0.03%
+Diagnostics::FilterComputePackFlush()                          11   0.001015   0.001084   0.001196   0.02%
+MultiFab::Copy()                                              596  0.0009201  0.0009606   0.001066   0.02%
+WarpX::Evolve()                                                 1  4.646e-05  0.0002301  0.0003895   0.01%
+ParticleCopyPlan::buildMPIStart                                20  0.0002467  0.0002781  0.0003011   0.01%
+PhysicalParticleContainer::Evolve()                            10  0.0001417  0.0001678  0.0002161   0.00%
+FabArray<FAB>::SumBoundary()                                   66  0.0001683  0.0001828  0.0002043   0.00%
+FillBoundary_nowait(Vector)                                    44  0.0001557  0.0001624  0.0001792   0.00%
+ablastr::utils::communication::FillBoundary                    55  0.0001311  0.0001459  0.0001706   0.00%
+FillBoundary_finish(Vector)                                    44  0.0001472  0.0001533  0.0001595   0.00%
+ablastr::utils::communication::SumBoundary                     66  0.0001214  0.0001347  0.0001541   0.00%
+FabArray::FillBoundaryAndSync()                                55  0.0001383  0.0001466  0.0001535   0.00%
+FabArray<FAB>::SumBoundary_finish()                            66  0.0001227  0.0001327  0.0001533   0.00%
+FabArray<FAB>::SumBoundary_nowait()                            66  0.0001169  0.0001235  0.0001347   0.00%
+WarpX::SyncCurrent()                                           11  7.409e-05   8.95e-05  0.0001145   0.00%
+WarpX::OneStep()                                               10  3.937e-05  5.137e-05  7.796e-05   0.00%
+WarpX::SyncRho()                                               11  2.785e-05   3.08e-05   3.64e-05   0.00%
+MultiParticleContainer::RedistributeLocal                      10  2.122e-05  2.416e-05  2.694e-05   0.00%
+REG::WarpX::Evolve()                                            1   3.58e-06  4.051e-06   4.86e-06   0.00%
+Other                                                        1945    0.02474    0.02872    0.03365   0.69%
+----------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------------
+Name                                                       NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %
+----------------------------------------------------------------------------------------------------------
+REG::WarpX::Evolve()                                            1      2.829      2.829      2.829  57.74%
+WarpX::Evolve()                                                 1      2.829      2.829      2.829  57.74%
+WarpX::Evolve::step                                            10      2.804      2.805      2.805  57.25%
+WarpX::HybridPICEvolveFields()                                 10      1.818      1.819      1.819  37.12%
+WarpXParticleContainer::DepositCurrent::CurrentDeposition      11     0.6911     0.7008     0.7079  14.45%
+ablastr::particles::deposit_charge::ChargeDeposition           33      0.697     0.7021     0.7052  14.39%
+MultiReducedDiags::ComputeDiags()                              10     0.4675     0.4685       0.47   9.59%
+WarpX::HybridPICSolveE()                                      410     0.4465       0.45     0.4541   9.27%
+FillBoundary_finish()                                        1483     0.2559     0.2647     0.2804   5.72%
+WarpXParticleContainer::DepositCharge                          11      0.234     0.2386     0.2424   4.95%
+FillBoundaryAndSync_finish()                                 1285     0.1818     0.1843     0.1907   3.89%
+FillBoundaryAndSync_finish(Vector)                            410     0.1639     0.1686     0.1765   3.60%
+FillBoundary_nowait()                                        1483     0.1319     0.1491     0.1623   3.31%
+PhysicalParticleContainer::PushP()                             20     0.1525     0.1532     0.1539   3.14%
+FillBoundaryAndSync_nowait()                                 1285     0.1008      0.106     0.1119   2.28%
+FillBoundaryAndSync_nowait(Vector)                            410    0.09653     0.1015     0.1076   2.20%
+ablastr::utils::communication::SumBoundary                     66    0.06114    0.06841    0.07705   1.57%
+FabArray<FAB>::SumBoundary()                                   66      0.061    0.06827    0.07692   1.57%
+WarpX::OneStep()                                               10     0.0705    0.07057     0.0707   1.44%
+PhysicalParticleContainer::Evolve()                            10    0.07043     0.0705     0.0706   1.44%
+HybridPICModel::CalculatePlasmaCurrent()                      410    0.06735     0.0691    0.07059   1.44%
+PhysicalParticleContainer::Evolve::GatherAndPush               10    0.07024    0.07034    0.07039   1.44%
+FabArray<FAB>::SumBoundary_finish()                            66    0.04118    0.05079    0.05977   1.22%
+Diagnostics::FilterComputePackFlush()                          11    0.05014    0.05173    0.05266   1.07%
+ParticleContainer::Redistribute_impl()                         20    0.04441    0.04718    0.04798   0.98%
+FillBoundary_finish(Vector)                                    44    0.02246    0.03203    0.04526   0.92%
+WarpX::SyncCurrent()                                           11    0.02888    0.03607    0.04388   0.90%
+WarpX::EvolveB()                                              400    0.04244    0.04281    0.04351   0.89%
+MultiFab::Subtract()                                         1530    0.03966    0.04132    0.04254   0.87%
+FillBoundary_nowait(Vector)                                    44     0.0144    0.02829    0.03536   0.72%
+Redistribute_partition                                         20    0.01688    0.02267    0.03263   0.67%
+MultiParticleContainer::RedistributeLocal                      10     0.0216    0.02562    0.03096   0.63%
+ablastr::utils::communication::FillBoundary                    55    0.02122     0.0232     0.0269   0.55%
+FabArray::FillBoundaryAndSync()                                55    0.02108    0.02305    0.02675   0.55%
+FabArray<FAB>::SumBoundary_nowait()                            66    0.01546     0.0173    0.02289   0.47%
+ParticleCopyPlan::build                                        20    0.01175    0.01907    0.02285   0.47%
+FabArray::LinComb()                                           370     0.0207    0.02118    0.02166   0.44%
+ParticleCopyPlan::buildMPIStart                                20   0.009758    0.01689    0.02056   0.42%
+ParticleCopyPlan::doHandShake                                  20   0.009512    0.01662    0.02028   0.41%
+WarpX::SyncRho()                                               11    0.01256    0.01448    0.01517   0.31%
+MultiFab::Copy()                                              596    0.01307    0.01368    0.01468   0.30%
+WarpX::CalculateElectronPressure()                             11    0.01018    0.01078    0.01362   0.28%
+amrex::Copy()                                                 596    0.01215    0.01271    0.01362   0.28%
+MultiFab::is_finite()                                         300    0.01193    0.01248    0.01302   0.27%
+Other                                                        1945    0.02932    0.03369    0.03932   0.80%
+----------------------------------------------------------------------------------------------------------
+
+END REGION WarpX::Evolve()
+Device Memory Usage:
+---------------------------------------------------------------------------------------------------------------------------
+Name                                         Nalloc  AvgMem min  AvgMem avg  AvgMem max  MaxMem min  MaxMem avg  MaxMem max
+---------------------------------------------------------------------------------------------------------------------------
+WarpX::InitData()                               672     162 MiB     169 MiB     175 MiB     825 MiB     825 MiB     825 MiB
+ParticleContainer::ReserveForRedistribute()      64     425 MiB     432 MiB     438 MiB     668 MiB     668 MiB     668 MiB
+ParticleContainer::Redistribute_impl()           84      17 MiB      25 MiB      33 MiB     667 MiB     667 MiB     667 MiB
+amrex::packBuffer                                61      79 MiB      82 MiB      84 MiB     667 MiB     667 MiB     667 MiB
+The_Arena::Initialize()                           8     343   B     412   B     488   B     512 MiB     512 MiB     512 MiB
+Redistribute_partition                          800      36 MiB      39 MiB      41 MiB     292 MiB     292 MiB     292 MiB
+EB2::GShopLevel()-fine                          351      65 MiB      83 MiB     131 MiB      91 MiB     108 MiB     159 MiB
+ParticleCopyPlan::buildCopiesAtomicScatter       61    5384 KiB    5793 KiB    6055 KiB      41 MiB      41 MiB      41 MiB
+ResizeRandomSeed                                 16      37 MiB      37 MiB      37 MiB      37 MiB      37 MiB      37 MiB
+WarpX::HybridPICEvolveFields()                 2880    6435 KiB    6477 KiB    6521 KiB      36 MiB      36 MiB      36 MiB
+EB2::GShopLevel()-coarse                        639      10 MiB      13 MiB      20 MiB      10 MiB      14 MiB      22 MiB
+MultiReducedDiags::ComputeDiags()               880     770 KiB     773 KiB     774 KiB    9513 KiB    9513 KiB    9513 KiB
+WarpX::HybridPICSolveE()                       3280     718 KiB     724 KiB     731 KiB    8021 KiB    8021 KiB    8021 KiB
+Diagnostics::FilterComputePackFlush()            72      98 KiB      99 KiB     102 KiB    6953 KiB    6953 KiB    6953 KiB
+EB2::GShopLevel()-prepare_grids                  24    5592   B    7671   B      10 KiB    3092 KiB    3724 KiB    4357 KiB
+ComputeDistanceToEB                             248    1281   B    3006   B    3866   B     543 KiB     552 KiB     560 KiB
+FillBoundary_nowait()                           852     169 KiB     244 KiB     410 KiB     206 KiB     284 KiB     456 KiB
+FillBoundary_finish()                           720     168 KiB     201 KiB     303 KiB     206 KiB     240 KiB     345 KiB
+MultiFab::max()                                 176     160   B     167   B     172   B     200 KiB     200 KiB     200 KiB
+MultiFab::min()                                  88      21   B      22   B      23   B     200 KiB     200 KiB     200 KiB
+FabArray::norminf()                              88      72   B      74   B      76   B     200 KiB     200 KiB     200 KiB
+FabArray::ParallelCopy_nowait()                 417      42 KiB      68 KiB     124 KiB      45 KiB      72 KiB     132 KiB
+FabArray::ParallelCopy_finish()                 170    9779   B      10 KiB      11 KiB      15 KiB      34 KiB     128 KiB
+WarpXParticleContainer::DepositCharge            88      79   B      80   B      81   B     100 KiB     100 KiB     100 KiB
+MultiFab::is_finite()                          2424     447   B     450   B     453   B      25 KiB      25 KiB      25 KiB
+main()                                          392      10 KiB      10 KiB      10 KiB      10 KiB      10 KiB      10 KiB
+VisMF::Write(FabArray)                           64     299   B     299   B     299   B    6656   B    6656   B    6656   B
+DenseBins<T>::buildGPU                           48    1187   B    1187   B    1187   B    2048   B    2048   B    2048   B
+ParticleCopyPlan::build                        1056     167   B     177   B     185   B    1280   B    1280   B    1280   B
+ParticleBufferMap::define                        32     950   B     950   B     950   B    1024   B    1024   B    1024   B
+amrex::communicateParticlesStart                176      17   B      19   B      21   B     256   B     256   B     256   B
+---------------------------------------------------------------------------------------------------------------------------
+
+Async Memory Usage:
+---------------------------------------------------------------------------------------------------------------
+Name                             Nalloc  AvgMem min  AvgMem avg  AvgMem max  MaxMem min  MaxMem avg  MaxMem max
+---------------------------------------------------------------------------------------------------------------
+EB2::GShopLevel()-fine               24      58   B    2548   B    7492   B    1535 KiB    2638 KiB    2796 KiB
+EB2::GShopLevel()-prepare_grids      12    4138   B    4595   B    5166   B    2456 KiB    2474 KiB    2492 KiB
+---------------------------------------------------------------------------------------------------------------
+
+Managed Memory Usage:
+---------------------------------------------------------------------------------------------------------------
+Name                             Nalloc  AvgMem min  AvgMem avg  AvgMem max  MaxMem min  MaxMem avg  MaxMem max
+---------------------------------------------------------------------------------------------------------------
+The_Managed_Arena::Initialize()       8       0   B       1   B       2   B    8192 KiB    8192 KiB    8192 KiB
+---------------------------------------------------------------------------------------------------------------
+
+Pinned Memory Usage:
+----------------------------------------------------------------------------------------------------------------------
+Name                                    Nalloc  AvgMem min  AvgMem avg  AvgMem max  MaxMem min  MaxMem avg  MaxMem max
+----------------------------------------------------------------------------------------------------------------------
+WarpX::InitData()                          518     108 MiB     114 MiB     116 MiB     670 MiB     675 MiB     691 MiB
+ParticleContainer::Redistribute_impl()     261      47 MiB      52 MiB      56 MiB     667 MiB     667 MiB     667 MiB
+amrex::communicateParticlesStart            60      21 MiB      29 MiB      36 MiB     667 MiB     667 MiB     667 MiB
+FabArray::ParallelCopy_nowait()            859      98 KiB     234 KiB     335 KiB    4002 KiB      14 MiB      22 MiB
+The_Pinned_Arena::Initialize()               8       1   B       1   B       1   B    8192 KiB    8192 KiB    8192 KiB
+FillBoundary_nowait()                    25428     400 KiB     481 KiB     650 KiB    4756 KiB    4840 KiB    5006 KiB
+VisMF::Write(FabArray)                      48    1665   B    1773   B    1922   B    2560 KiB    2560 KiB    2560 KiB
+FillBoundary_finish()                      720     168 KiB     201 KiB     303 KiB     206 KiB     240 KiB     345 KiB
+FabArray::ParallelCopy_finish()            170    9779   B      10 KiB      11 KiB      15 KiB      34 KiB     128 KiB
+main()                                     512      10 KiB      10 KiB      10 KiB      11 KiB      11 KiB      11 KiB
+EB2::GShopLevel()-coarse                   173    2227   B    2783   B    4455   B    2560   B    3232   B    4864   B
+MultiFab::is_finite()                     2424     390   B     390   B     390   B    1024   B    1024   B    1024   B
+MultiFab::max()                            176      13   B      13   B      13   B     512   B     512   B     512   B
+WarpXParticleContainer::DepositCharge       88       0   B       0   B       0   B     256   B     256   B     256   B
+Unprofiled                                  88       0   B       0   B       0   B     256   B     256   B     256   B
+MultiFab::min()                             88       0   B       0   B       0   B     256   B     256   B     256   B
+Redistribute_partition                     168       0   B       0   B       1   B     256   B     256   B     256   B
+ParticleCopyPlan::buildMPIStart             60      30   B      31   B      32   B     256   B     256   B     256   B
+ParticleCopyPlan::build                    176      33   B      35   B      36   B     256   B     256   B     256   B
+MultiReducedDiags::ComputeDiags()          528       1   B       1   B       1   B     256   B     256   B     256   B
+ComputeDistanceToEB                         64       0   B       0   B       0   B     256   B     256   B     256   B
+FabArray::norminf()                         88       0   B       0   B       0   B     256   B     256   B     256   B
+EB2::GShopLevel()-prepare_grids             12       0   B       0   B       0   B     256   B     256   B     256   B
+EB2::GShopLevel()-fine                      24       0   B       0   B       0   B     256   B     256   B     256   B
+Diagnostics::FilterComputePackFlush()       24       0   B       0   B       0   B     256   B     256   B     256   B
+----------------------------------------------------------------------------------------------------------------------
+
+Total GPU global memory (MB) spread across MPI: [65520 ... 65520]
+Free  GPU global memory (MB) spread across MPI: [62103 ... 62203]
+[The         Arena] max space (MB) allocated spread across MPI: [2724 ... 2807]
+[The         Arena] max space (MB) used      spread across MPI: [2609 ... 2686]
+[The Managed Arena] max space (MB) allocated spread across MPI: [8 ... 8]
+[The Managed Arena] max space (MB) used      spread across MPI: [0 ... 0]
+[The  Pinned Arena] max space (MB) allocated spread across MPI: [2064 ... 2117]
+[The  Pinned Arena] max space (MB) used      spread across MPI: [2006 ... 2027]
+AMReX (26.11) finalized
