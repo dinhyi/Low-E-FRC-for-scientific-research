@@ -1,0 +1,4 @@
+1479898|COMPLETED|0:0|04:14:27|2026-12-20T20:59:02|2026-12-21T01:13:29
+375c53f6d0006fb8c5d0044c224ee346aad1dbd1756d18eeac35e28dd0e9b54f  tables-1479898.tgz
+Filesystem              1-blocks        Used  Available Capacity Mounted on
+scnet.hx:/mnt/public 53687091200 49723473920 3963617280      93% /public
