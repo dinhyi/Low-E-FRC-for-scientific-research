@@ -1,0 +1,112 @@
+--- a/LowEFRC.H
++++ b/LowEFRC.H
+@@ -28,7 +28,7 @@
+         if (!condition) { amrex::Abort("Low-E FRC: " + message); }
+     }
+ 
+-    // A rank reads one cube of cells, in x,y,z order with z fastest.
++    // A rank reads one rectangular block of cells, in x,y,z order with z fastest.
+     // The file stores the lower node/face in each staggered dimension.
+     // All ranks share the small field arrays, never the full particle arrays.
+     inline void load_fields (std::ifstream& stream, ablastr::fields::MultiFabRegister& fields,
+@@ -36,8 +36,8 @@
+     {
+         using ablastr::fields::Direction;
+         using warpx::fields::FieldType;
+-        int const s = n / 2;
+-        int const volume = s*s*s;
++        int const s = n / 2, sz = 120;
++        int const volume = s*s*sz;
+         std::vector<double> all(8 * 9 * volume);
+         double* local = all.data() + block * 9 * volume;
+         require(bool(stream.read(reinterpret_cast<char*>(local), 9 * volume * sizeof(double))),
+@@ -62,9 +62,9 @@
+                 for (int k = bx.smallEnd(2); k <= bx.bigEnd(2); ++k) {
+                     for (int j = bx.smallEnd(1); j <= bx.bigEnd(1); ++j) {
+                         for (int i = bx.smallEnd(0); i <= bx.bigEnd(0); ++i) {
+-                            int const x = (i+n)%n, y = (j+n)%n, z = (k+n)%n;
+-                            int const owner = 4*(x/s) + 2*(y/s) + z/s;
+-                            int const cell = ((x%s)*s + y%s)*s + z%s;
++                            int const x = (i+n)%n, y = (j+n)%n, z = (k+2*sz)%(2*sz);
++                            int const owner = 4*(x/s) + 2*(y/s) + z/sz;
++                            int const cell = ((x%s)*s + y%s)*sz + z%sz;
+                             host[idx++] = all[(9*owner + c)*volume + cell];
+                         }
+                     }
+@@ -78,15 +78,15 @@
+     inline void load_protons (std::ifstream& stream, WarpXParticleContainer& pc, int n, int block)
+     {
+         using Reals = amrex::Vector<amrex::ParticleReal>;
+-        int const s = n/2;
+-        long const count = 64L*s*s*s;
++        int const s = n/2, sz = 120;
++        long const count = 64L*s*s*sz;
+         std::array<Reals,6> data;
+         for (auto& component : data) { component.resize(count); }
+         amrex::Vector<Reals> attributes(1);
+         attributes[0].resize(count);
+         double const half_cell = 0.8/n;
+-        int const x0 = s*(block/4), y0 = s*((block/2)%2), z0 = s*(block%2);
+-        std::vector<double> plane(s*s*8*13);
++        int const x0 = s*(block/4), y0 = s*((block/2)%2), z0 = sz*(block%2);
++        std::vector<double> plane(s*sz*8*13);
+         long p = 0;
+         for (int i = 0; i < s; ++i) {
+             require(bool(stream.read(reinterpret_cast<char*>(plane.data()), plane.size()*sizeof(double))),
+@@ -95,12 +95,12 @@
+                     "non-finite particle record");
+             auto const* record = plane.data();
+             for (int j = 0; j < s; ++j) {
+-                for (int k = 0; k < s; ++k) {
++                for (int k = 0; k < sz; ++k) {
+                     for (int site = 0; site < 8; ++site, record+=13) {
+                         require(record[0] > 0., "weight must be positive");
+                         double const x = -0.8 + (2*(x0+i) + site/4 + 0.5)*half_cell;
+                         double const y = -0.8 + (2*(y0+j) + (site/2)%2 + 0.5)*half_cell;
+-                        double const z = -0.8 + (2*(z0+k) + site%2 + 0.5)*half_cell;
++                        double const z = -1.2 + (2*(z0+k) + site%2 + 0.5)*half_cell;
+                         for (int pair = 0; pair < 4; ++pair) {
+                             for (int sign : {1, -1}) {
+                                 data[0][p] = x;
+@@ -125,17 +125,17 @@
+     inline void initialize (ablastr::fields::MultiFabRegister& fields, MultiParticleContainer& species,
+                             amrex::Geometry const& geometry, int finest)
+     {
+-        auto const* directory = std::getenv("LOW_E_FRC_INIT");
+-        require(directory && *directory, "LOW_E_FRC_INIT must point to the initial data");
++        auto const* directory = std::getenv("LOW_E_FRC19_INIT");
++        require(directory && *directory, "LOW_E_FRC19_INIT must point to the initial data");
+         std::string const root(directory);
+         require(finest == 0 && amrex::ParallelDescriptor::NProcs() == 8, "requires one level, eight ranks");
+-        int n = 0;
++        int n = 0, ny = 0, nz = 0; std::string tag;
+         std::ifstream ready(root + "/ready.txt");
+-        require(bool(ready >> n) && (n == 112 || n == 160), "missing or invalid ready.txt");
++        require(bool(ready >> tag >> n >> ny >> nz) && tag == "FRC19" && n == 160 && ny == n && nz == 240, "missing or invalid ready.txt");
+         for (int d = 0; d < 3; ++d) {
+-            require(geometry.Domain().smallEnd(d) == 0 && geometry.Domain().length(d) == n &&
+-                    geometry.isPeriodic(d) && geometry.ProbLo(d) == -0.8 && geometry.ProbHi(d) == 0.8,
+-                    "expected a periodic box from -0.8 to 0.8 m matching ready.txt");
++            require(geometry.Domain().smallEnd(d) == 0 && geometry.Domain().length(d) == (d==2 ? nz : n) &&
++                    geometry.isPeriodic(d) && geometry.ProbLo(d) == (d==2 ? -1.2 : -0.8) && geometry.ProbHi(d) == (d==2 ? 1.2 : 0.8),
++                    "expected FRC19 periodic 160x160x240");
+         }
+         auto& pc = species.GetParticleContainerFromName("proton");
+         require(pc.TotalNumberOfParticles() == 0, "proton container already populated");
+@@ -143,13 +143,13 @@
+         std::string const name = root + "/block_" + std::to_string(block/4)
+                               + std::to_string((block/2)%2) + std::to_string(block%2) + ".bin";
+         std::ifstream stream(name, std::ios::binary | std::ios::ate);
+-        long const expected = 113L*(n/2)*(n/2)*(n/2)*sizeof(double);
++        long const expected = 113L*(n/2)*(n/2)*(nz/2)*sizeof(double);
+         require(stream && stream.tellg() == std::streampos(expected), "missing or incomplete " + name);
+         stream.seekg(0);
+         load_fields(stream, fields, n, block);
+         load_protons(stream, pc, n, block);
+         auto const total = pc.TotalNumberOfParticles();
+-        require(total == 64L*n*n*n, "global particle count mismatch");
+-        amrex::Print() << "Low-E FRC initialized: cells=" << n << " particles=" << total << "\n";
++        require(total == 64L*n*ny*nz, "global particle count mismatch");
++        amrex::Print() << "FRC19 initialized: 160x160x240, transverse=" << n << " particles=" << total << "\n";
+     }
+ }

@@ -1,0 +1,63 @@
+# Requires the WarpX 26.11 V5 initializer and LOW_E_FRC19_INIT.
+# Static FRC | WarpX hybrid | hill
+geometry.dims = 3
+geometry.prob_lo = -0.8 -0.8 -1.2
+geometry.prob_hi = 0.8 0.8 1.2
+amr.n_cell = 160 160 240
+amr.max_level = 0
+amr.blocking_factor = 8
+amr.max_grid_size = 80
+amr.max_grid_size_z = 120
+boundary.field_lo = periodic periodic periodic
+boundary.field_hi = periodic periodic periodic
+boundary.particle_lo = periodic periodic periodic
+boundary.particle_hi = periodic periodic periodic
+algo.maxwell_solver = hybrid
+algo.current_deposition = direct
+algo.particle_shape = 2
+warpx.grid_type = staggered
+warpx.use_filter = 0
+warpx.const_dt = 5.e-10
+warpx.random_seed = 17
+max_step = 8000
+warpx.verbose = 1
+
+# Massless isothermal electrons. The imposed current is outside the FRC only.
+hybrid_pic_model.gamma = 1.
+hybrid_pic_model.elec_temp = 150.0
+hybrid_pic_model.n0_ref = 2e+21
+hybrid_pic_model.n_floor = 1e+20
+hybrid_pic_model.holmstrom_vacuum_region = 0
+# Zero resistivity (WarpX default); verify this in the startup log.
+hybrid_pic_model.substeps = 8
+hybrid_pic_model.add_external_fields = 0
+warpx.sort_intervals = -1
+particles.species_names = proton
+proton.species_type = proton
+proton.injection_style = none
+
+warpx.reduced_diags_names = extrema count energy rho_bounds
+extrema.type = FieldMaximum
+count.type = ParticleNumber
+energy.type = ParticleEnergy
+extrema.intervals = 1
+count.intervals = 1
+energy.intervals = 40
+diagnostics.diags_names = snapshots
+snapshots.diag_type = Full
+snapshots.format = plotfile
+snapshots.file_prefix = fields/step
+snapshots.intervals = 0:0:1,3200:8000:1600
+snapshots.write_species = 0
+snapshots.fields_to_plot = rho Bx By Bz Ex Ey Ez T_proton divB
+hybrid_pic_model.Jx_external_grid_function(x,y,z,t) = "1.e-80"
+hybrid_pic_model.Jy_external_grid_function(x,y,z,t) = "1.e-80"
+hybrid_pic_model.Jz_external_grid_function(x,y,z,t) = "1.e-80"
+
+amrex.the_arena_init_size = 536870912
+amrex.abort_on_out_of_gpu_memory = 1
+amrex.use_gpu_aware_mpi = 0
+rho_bounds.type = RhoMaximum
+rho_bounds.intervals = 1
+
+hybrid_pic_model.plasma_hyper_resistivity(rho,B) = 1.e-9

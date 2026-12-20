@@ -1,0 +1,12 @@
+--- a/HybridPICSolveE.cpp
++++ b/HybridPICSolveE.cpp
+@@ -43,7 +43,8 @@
+         const Real x = lo[0] + h[0]*(i + 0.5*(1-stag[0]));
+         const Real y = lo[1] + h[1]*(j + 0.5*(1-stag[1]));
+         const Real z = lo[2] + h[2]*(k + 0.5*(1-stag[2]));
+-        const Real r2 = x*x + y*y + z*z;
++        const Real ze = z / Real(1.5);
++        const Real r2 = x*x + y*y + ze*ze;
+         if (r2 <= 0.50*0.50) { return 0.0; }
+         if (r2 >= 0.56*0.56) { return 1.0; }
+         const Real u = (std::sqrt(r2)-0.50)/0.06;

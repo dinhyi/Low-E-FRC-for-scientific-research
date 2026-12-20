@@ -1,0 +1,20 @@
+{
+  "job": "1479010",
+  "steps": 0,
+  "accepted": 0,
+  "rejected": 0,
+  "charge_max": 2.394310060324879e-14,
+  "charge_L2": 4.1374668432461085e-15,
+  "flux0_mWb": 96.2412997529212,
+  "flux_error_pct": -0.04656426086682153,
+  "Emax": 73791.592381413,
+  "Bmax": 0.810309945443047,
+  "Epeak_ns": 0.0,
+  "min_density": 1.986911478804958e+20,
+  "low_samples": 0,
+  "count": 393216000,
+  "weight_change": 8.881784197001252e-16,
+  "energy_pct": 0.0,
+  "force_L2": 0.01051748294253779,
+  "passed": true
+}

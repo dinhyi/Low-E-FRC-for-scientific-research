@@ -1,0 +1,32 @@
+{
+  "job": "1468693",
+  "elapsed": "00:42:26",
+  "steps": 8000,
+  "substeps": 80000,
+  "rejected": 0,
+  "E_peak": 226053.201059276,
+  "E_peak_ns": 3684.9999999994798,
+  "B_peak": 0.96158008957936,
+  "wall_peak": 102814.82540774909,
+  "wall_peak_ns": 3649.9999999994952,
+  "fluid_min": 1.212681130318479e+20,
+  "wall_min": 1.212681130318479e+20,
+  "cut_min": 8.17956396939421e+19,
+  "max_below": 0,
+  "max_cut_below": 1257,
+  "count_min": 87490560,
+  "count_max": 87490560,
+  "weight_error": 6.661338147750939e-16,
+  "energy_final_pct": 1.576452122494687,
+  "energy_max_pct": 1.576452122494687,
+  "energy_min_pct": -0.3807122461567003,
+  "checks": {
+    "steps": true,
+    "particles": true,
+    "electric": true,
+    "density": true,
+    "heating": true,
+    "native": true
+  },
+  "passed": true
+}

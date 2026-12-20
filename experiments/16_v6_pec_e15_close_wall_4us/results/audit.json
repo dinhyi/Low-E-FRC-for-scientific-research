@@ -1,0 +1,11 @@
+{
+  "numerical_checks": "PASS",
+  "geometry_requirement": "NOT_MET",
+  "simulation_eligible": false,
+  "jobs": [],
+  "limiting_wall_m": 0.517605996748061,
+  "wall_difference_from_max_requested_mm": 45.60599674806098,
+  "best_sampled_radius_at_upper_wall_m": 0.3705912273993677,
+  "delta_rs_2d_mm": 0.0033804524411373826,
+  "delta_rw_2d_mm": 0.01355921346701816
+}

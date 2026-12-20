@@ -1,0 +1,31 @@
+{
+  "gate": {
+    "job": "1479010",
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "elapsed": "00:10:33",
+    "start": "2026-12-20T18:09:52",
+    "end": "2026-12-20T18:20:25"
+  },
+  "long": {
+    "job": "1479080",
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "elapsed": "02:02:15",
+    "start": "2026-12-20T18:20:56",
+    "end": "2026-12-20T20:23:11"
+  },
+  "frames_bytes": {
+    "step000000": 442396827,
+    "step003200": 442396922,
+    "step004800": 442396920,
+    "step006400": 442396922,
+    "step008000": 442396922
+  },
+  "historical_binaries_verified": true,
+  "acceptance": [
+    "gate 1479010 PASS",
+    "long 1479080 PASS",
+    "PASS | 2 jobs, zero + 800 + 8000 steps, 120 spectra, 4 cases, 2 primary windows, traces and polarizations"
+  ]
+}
