@@ -1,0 +1,50 @@
+ParticleCopyPlan::build                       230496       2   B      12   B      53   B    1280   B    1280   B    1280   B
+FabArray::ParallelCopy_nowait()                 2200       0   B       0   B       0   B     512   B     768   B    1280   B
+ParticleBufferMap::define                         32    1023   B    1023   B    1023   B    1024   B    1024   B    1024   B
+FabArray::ParallelCopy_finish()                    4       0   B     382   B    1020   B       0   B     384   B    1024   B
+amrex::communicateParticlesStart               38416       0   B       0   B       0   B     256   B     256   B     256   B
+----------------------------------------------------------------------------------------------------------------------------
+
+Managed Memory Usage:
+---------------------------------------------------------------------------------------------------------------
+Name                             Nalloc  AvgMem min  AvgMem avg  AvgMem max  MaxMem min  MaxMem avg  MaxMem max
+---------------------------------------------------------------------------------------------------------------
+The_Managed_Arena::Initialize()       8       0   B       0   B       0   B    8192 KiB    8192 KiB    8192 KiB
+---------------------------------------------------------------------------------------------------------------
+
+Pinned Memory Usage:
+-----------------------------------------------------------------------------------------------------------------------
+Name                                     Nalloc  AvgMem min  AvgMem avg  AvgMem max  MaxMem min  MaxMem avg  MaxMem max
+-----------------------------------------------------------------------------------------------------------------------
+WarpX::InitData()                           536     904 KiB    1981 KiB    2610 KiB    2078 MiB    2078 MiB    2078 MiB
+ParticleContainer::Redistribute_impl()    76819    1144   B     524 KiB    1039 KiB    1201 KiB    1750 MiB    2000 MiB
+amrex::communicateParticlesStart          38376     680   B     272 KiB     651 KiB    1198 KiB    1000 MiB    2000 MiB
+VisMF::Write(FabArray)                      528    1718   B    1997   B    2271   B      27 MiB      27 MiB      27 MiB
+The_Pinned_Arena::Initialize()                8       0   B       0   B       0   B    8192 KiB    8192 KiB    8192 KiB
+FillBoundary_nowait()                   9234840     244 KiB     255 KiB     304 KiB    5877 KiB    5877 KiB    5877 KiB
+FillBoundary_finish()                      4488      64 KiB      64 KiB      64 KiB      67 KiB      67 KiB      67 KiB
+FabArray::ParallelCopy_nowait()            4400       0   B       0   B       0   B      20 KiB      21 KiB      23 KiB
+main()                                      512      10 KiB      10 KiB      10 KiB      11 KiB      11 KiB      11 KiB
+MultiFab::is_finite()                    921624     765   B     765   B     765   B    1024   B    1024   B    1024   B
+FabArray::ParallelCopy_finish()               4       0   B     382   B    1020   B       0   B     384   B    1024   B
+MultiFab::max()                            3856       1   B       1   B       1   B     512   B     512   B     512   B
+MultiReducedDiags::ComputeDiags()        120048       0   B       1   B       5   B     256   B     256   B     256   B
+MultiFab::min()                            1928       0   B       0   B       0   B     256   B     256   B     256   B
+ParticleCopyPlan::build                   38416       0   B       2   B      10   B     256   B     256   B     256   B
+ParticleCopyPlan::buildMPIStart           38376       0   B       0   B       0   B     256   B     256   B     256   B
+Redistribute_partition                    38408       1   B       1   B       2   B     256   B     256   B     256   B
+Unprofiled                                   88       0   B       0   B       0   B     256   B     256   B     256   B
+FabArray::norminf()                        1928       0   B       0   B       0   B     256   B     256   B     256   B
+WarpXParticleContainer::DepositCharge     38408       0   B       0   B       0   B     256   B     256   B     256   B
+Diagnostics::FilterComputePackFlush()       464       0   B       0   B       0   B     256   B     256   B     256   B
+-----------------------------------------------------------------------------------------------------------------------
+
+Total GPU global memory (MB) spread across MPI: [65520 ... 65520]
+Free  GPU global memory (MB) spread across MPI: [57424 ... 62686]
+[The         Arena] max space (MB) allocated spread across MPI: [2262 ... 7513]
+[The         Arena] max space (MB) used      spread across MPI: [2235 ... 7169]
+[The Managed Arena] max space (MB) allocated spread across MPI: [8 ... 8]
+[The Managed Arena] max space (MB) used      spread across MPI: [0 ... 0]
+[The  Pinned Arena] max space (MB) allocated spread across MPI: [2109 ... 6109]
+[The  Pinned Arena] max space (MB) used      spread across MPI: [2078 ... 6078]
+AMReX (26.11) finalized

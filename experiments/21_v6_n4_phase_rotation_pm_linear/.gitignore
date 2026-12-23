@@ -1,0 +1,11 @@
+private/
+logs/
+__pycache__/
+*.pyc
+fields/
+*.bin
+*.npz
+*.npy
+*.tar.gz
+*.log
+*.tmp

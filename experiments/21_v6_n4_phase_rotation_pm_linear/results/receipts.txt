@@ -1,0 +1,9 @@
+1498961           COMPLETED   00:41:38      0:0 
+1498962           COMPLETED   00:41:40      0:0 
+1498963           COMPLETED   00:41:38      0:0 
+1498964           COMPLETED   00:41:44      0:0 
+C1.tar.gz 29707465 4f3629a1207cabad45fedd9e76011241798a3fe6014d53e2166d6d8188a629fd {'Emax': 129180.795950977, 'weight': 0.0, 'energy_change': -0.009794230914582425, 'nmin': 1.597927532080636e+20, 'job': '1498961', 'case': '1'}
+C2.tar.gz 29703530 75c6312b5c27ed06132280ab3bae8bcb473d5b46bfdd0aceda592e2f29c82705 {'Emax': 131191.547151181, 'weight': 0.0, 'energy_change': -0.009829491234777832, 'nmin': 1.6169985976644757e+20, 'job': '1498962', 'case': '2'}
+C3.tar.gz 29701618 a4e0c423880f5c5b625fa058fd6b448d63f91ca3012c6393e8bc5718abaea46f {'Emax': 131690.76415844, 'weight': 0.0, 'energy_change': -0.00979375852867892, 'nmin': 1.612358080373097e+20, 'job': '1498963', 'case': '3'}
+C4.tar.gz 29708184 db5dbb85de83bac08f6bed1f25b595fa3eeccb7fd0c75008b4dc82d5fbeda168 {'Emax': 136973.116624935, 'weight': 0.0, 'energy_change': -0.009777970436048777, 'nmin': 1.5951336664261453e+20, 'job': '1498964', 'case': '4'}
+cbd0cdf1c9d8b8843e36692a8011bc378759cab1c5ed70d72be1e065742ea6b9  experiments/21_v6_n4_phase_rotation_pm_linear/C0.npz
