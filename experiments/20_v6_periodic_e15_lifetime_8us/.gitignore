@@ -42,3 +42,6 @@ plt[0-9]*/
 chk[0-9]*/
 Level_*/
 diags/
+
+# Compact 2D slices and subsampled field lines only
+!/results/evolution/slice[0-9]*.npz
