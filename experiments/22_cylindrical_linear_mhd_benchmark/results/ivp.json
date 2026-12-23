@@ -1,0 +1,116 @@
+{
+  "equilibrium": "v1.Hill",
+  "n": 1,
+  "parity": "odd",
+  "nr": 12,
+  "nz": 12,
+  "order": 4,
+  "tau_s": 1.1352752931467775e-06,
+  "seed": "smooth local rotation",
+  "runs": [
+    {
+      "dt_tau": 0.003125,
+      "steps": 5760,
+      "fits": [
+        {
+          "start_tau": 9.0,
+          "stop_tau": 13.5,
+          "gamma_tau": 0.9922303152409304,
+          "gamma_s": 873999.7437015014,
+          "max_abs_log_residual": 5.825549657112461e-07
+        },
+        {
+          "start_tau": 13.5,
+          "stop_tau": 18.0,
+          "gamma_tau": 0.992230243140449,
+          "gamma_s": 873999.6801922524,
+          "max_abs_log_residual": 1.507435509751076e-09
+        }
+      ]
+    },
+    {
+      "dt_tau": 0.0015625,
+      "steps": 11520,
+      "fits": [
+        {
+          "start_tau": 9.0,
+          "stop_tau": 13.5,
+          "gamma_tau": 0.992230613361306,
+          "gamma_s": 874000.0062989326,
+          "max_abs_log_residual": 5.825378578405704e-07
+        },
+        {
+          "start_tau": 13.5,
+          "stop_tau": 18.0,
+          "gamma_tau": 0.9922305412578823,
+          "gamma_s": 873999.9427870917,
+          "max_abs_log_residual": 1.5083833071471986e-09
+        }
+      ]
+    }
+  ],
+  "gamma_ivp": 873999.9427870917,
+  "dt_rel": 3.004517808991025e-07,
+  "window_rel": 7.26680149387704e-08,
+  "gamma_eig": 877326.5163548887,
+  "rel_error": 0.0037917166594009233,
+  "velocity_overlap": 0.9997779564947423,
+  "q8": {
+    "equilibrium": "v1.Hill",
+    "n": 1,
+    "parity": "odd",
+    "nr": 12,
+    "nz": 12,
+    "order": 8,
+    "tau_s": 1.1352752931467775e-06,
+    "seed": "smooth local rotation",
+    "runs": [
+      {
+        "dt_tau": 0.003125,
+        "steps": 5760,
+        "fits": [
+          {
+            "start_tau": 9.0,
+            "stop_tau": 13.5,
+            "gamma_tau": 0.9872942660774119,
+            "gamma_s": 869651.8562830791,
+            "max_abs_log_residual": 1.2453418229974034e-07
+          },
+          {
+            "start_tau": 13.5,
+            "stop_tau": 18.0,
+            "gamma_tau": 0.9872942553785689,
+            "gamma_s": 869651.8468590715,
+            "max_abs_log_residual": 4.772771067251824e-10
+          }
+        ]
+      },
+      {
+        "dt_tau": 0.0015625,
+        "steps": 11520,
+        "fits": [
+          {
+            "start_tau": 9.0,
+            "stop_tau": 13.5,
+            "gamma_tau": 0.9872945597685417,
+            "gamma_s": 869652.1149790374,
+            "max_abs_log_residual": 1.2452766917636637e-07
+          },
+          {
+            "start_tau": 13.5,
+            "stop_tau": 18.0,
+            "gamma_tau": 0.9872945490690264,
+            "gamma_s": 869652.1055544375,
+            "max_abs_log_residual": 4.77263562004282e-10
+          }
+        ]
+      }
+    ],
+    "gamma_ivp": 869652.1055544375,
+    "dt_rel": 2.9746994723023334e-07,
+    "window_rel": 1.0837207131686455e-08,
+    "gamma_eig": 869832.2971894994,
+    "rel_error": 0.00020715675382954046,
+    "velocity_overlap": 0.9999956422705676
+  }
+}

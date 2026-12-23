@@ -1,0 +1,9 @@
+.mplcache/
+__pycache__/
+*.pyc
+private/
+logs/
+*.npz
+*.npy
+*.log
+*.tmp

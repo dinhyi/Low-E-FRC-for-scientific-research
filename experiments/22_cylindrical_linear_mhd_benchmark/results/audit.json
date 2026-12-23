@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "figures": 4,
+  "modes": 476,
+  "max_W_asym": 5.897217981579681e-17,
+  "max_K_asym": 5.0905254634643486e-17,
+  "max_residual": 1.141965420385852e-11,
+  "max_curvature_fraction": 0.010929452185994738,
+  "primary_pairs": 44,
+  "secondary_pairs": 30,
+  "max_delta_B_mesh": 0.02861269229687391
+}
