@@ -259,33 +259,54 @@ PEC14 = Grid((128, 128, 160), .01)
 PEC14_RADIUS = .521894377364455
 
 
-def _write_pec14(state, target, *, allow_large=False):
+def _draw(slab, rng, dx):
+    """Moment-matched quiet-start 3D Maxwellian draw on arbitrary (2*m, 2*ny, 2*nz)."""
+    from .pressure import MP
+    m, ny, nz = slab.shape[0] // 2, slab.shape[1] // 2, slab.shape[2] // 2
+    w = slab.reshape(m, 2, ny, 2, nz, 2).transpose(0, 2, 4, 1, 3, 5).reshape(-1, 8)
+    p = np.repeat(w, 4, axis=1)
+    p[p.sum(axis=1) == 0] = 1
+    p /= p.sum(axis=1, keepdims=True)
+    u = rng.standard_normal((len(w), 32, 3))
+    v = (u * u).sum(axis=2)
+    u *= (1 + .01327319 * (v - 5) + .00085672 * (v**2 - 14 * v + 35))[..., None]
+    val, vec = np.linalg.eigh(u.swapaxes(1, 2) @ (p[..., None] * u))
+    if not val.min() > 1e-12:
+        raise ValueError("singular velocity covariance in quiet-start draw")
+    u = u @ ((vec / np.sqrt(val[:, None, :])) @ vec.swapaxes(1, 2))
+    rec = np.empty((len(w), 8, 13))
+    rec[..., 0] = w * dx**3 / 64
+    rec[..., 1:] = u.reshape(-1, 8, 12) * np.sqrt(TI * QE / MP)
+    return rec.reshape(m, ny, nz, 8, 13)
+
+
+def _write_blocks(state, target, *, loader="pec14", allow_large=False):
     state.grid.check(allow_large)
-    if state.grid != PEC14 or TI != 750.:
+    if loader == "pec14" and (state.grid != PEC14 or TI != 750.):
         raise ValueError("incompatible pec14 geometry or ion temperature")
     shape = state.grid.shape
     check_external_current(state.J_ext, shape)
-    half = tuple(n//2 for n in shape)
-    paths = {i: target/("block_%d%d%d.bin" % i) for i in product(range(2), repeat=3)}
+    half = tuple(n // 2 for n in shape)
+    paths = {i: target / ("block_%d%d%d.bin" % i) for i in product(range(2), repeat=3)}
     for idx, path in paths.items():
-        sl = tuple(slice(i*n, (i+1)*n) for i, n in zip(idx, half))
+        sl = tuple(slice(i * n, (i + 1) * n) for i, n in zip(idx, half))
         with path.open("xb") as f:
-            for a in state.B+state.E+state.J_ext:
+            for a in state.B + state.E + state.J_ext:
                 np.ascontiguousarray(a[sl], dtype="<f8").tofile(f)
     rng = np.random.default_rng(17)
-    draw = module("load14").draw
     nx, ny, nz = half
-    for k in range(0, shape[0], 4):
-        rec = draw(state.sites[2*k:2*k+8], rng)
+    step = 4 if shape[0] % 4 == 0 else 2
+    for k in range(0, shape[0], step):
+        rec = _draw(state.sites[2 * k:2 * (k + step)], rng, state.grid.dx)
         if not np.isfinite(rec).all():
             raise ValueError("nonfinite particle data")
         for j, l in product(range(2), repeat=2):
-            slab = rec[:, j*ny:(j+1)*ny, l*nz:(l+1)*nz]
-            with paths[k//nx, j, l].open("ab") as f:
+            slab = rec[:, j * ny:(j + 1) * ny, l * nz:(l + 1) * nz]
+            with paths[k // nx, j, l].open("ab") as f:
                 np.ascontiguousarray(slab, dtype="<f8").tofile(f)
     blocks = {}
     for path in paths.values():
-        if path.stat().st_size != nx*ny*nz*113*8:
+        if path.stat().st_size != nx * ny * nz * 113 * 8:
             raise ValueError("truncated block")
         digest = sha256()
         with path.open("rb") as stream:
@@ -295,33 +316,98 @@ def _write_pec14(state, target, *, allow_large=False):
     return blocks
 
 
-def _prepare(g, work, *, allow_large=False):
-    PEC14.check(allow_large)
-    if not 0 < g.rw <= PEC14_RADIUS:
+def _write_pec14(state, target, *, allow_large=False):
+    return _write_blocks(state, target, loader="pec14", allow_large=allow_large)
+
+
+def _render_inputs(grid, rw, stage):
+    template = (Path(__file__).with_name("hpc") / "inputs.template").read_text()
+    nx, ny, nz = grid.shape
+    hx, hy, hz = 0.5 * nx * grid.dx, 0.5 * ny * grid.dx, 0.5 * nz * grid.dx
+    mg = max(nx // 2, ny // 2, nz // 2)
+    lines = []
+    for line in template.splitlines():
+        if line.startswith("geometry.prob_lo ="):
+            line = f"geometry.prob_lo = {-hx:g} {-hy:g} {-hz:g}"
+        elif line.startswith("geometry.prob_hi ="):
+            line = f"geometry.prob_hi = {hx:g} {hy:g} {hz:g}"
+        elif line.startswith("amr.n_cell ="):
+            line = f"amr.n_cell = {nx} {ny} {nz}"
+        elif line.startswith("amr.max_grid_size ="):
+            line = f"amr.max_grid_size = {mg}"
+        elif line.startswith("eb2.cylinder_radius ="):
+            line = f"eb2.cylinder_radius = {rw}"
+        elif stage == "gate" and line.startswith("max_step ="):
+            line = "max_step = 800"
+        elif stage == "gate" and line.startswith("snapshots.intervals ="):
+            line = "snapshots.intervals = 0:800:20"
+        elif stage == "gate" and line.startswith("snapshots.fields_to_plot ="):
+            line = "snapshots.fields_to_plot = rho Ex Ey Ez Bx By Bz"
+        elif stage == "gate" and line.startswith("diagnostics.diags_names ="):
+            line = "diagnostics.diags_names = snapshots density_mon"
+        elif stage == "long" and line.startswith("max_step ="):
+            line = "max_step = 8000"
+        elif stage == "long" and line.startswith("snapshots.intervals ="):
+            line = "snapshots.intervals = 0:0:1,3200:8000:1600"
+        elif stage == "long" and line.startswith("snapshots.fields_to_plot ="):
+            line = "snapshots.fields_to_plot = rho Ex Ey Ez Bx By Bz T_proton divB"
+        elif stage == "long" and line.startswith("diagnostics.diags_names ="):
+            line = "diagnostics.diags_names = snapshots monitor"
+        lines.append(line)
+    if stage == "gate":
+        lines.extend([
+            "density_mon.diag_type = Full",
+            "density_mon.format = plotfile",
+            "density_mon.file_prefix = density/step",
+            "density_mon.intervals = 1",
+            "density_mon.write_species = 0",
+            "density_mon.fields_to_plot = rho",
+        ])
+    elif stage == "long":
+        lines.extend([
+            "monitor.diag_type = Full",
+            "monitor.format = plotfile",
+            "monitor.file_prefix = monitor/step",
+            "monitor.intervals = 0:8000:100",
+            "monitor.write_species = 0",
+            "monitor.fields_to_plot = rho Ex Ey Ez",
+        ])
+    return "\n".join(lines) + "\n"
+
+
+def _prepare(g, work, *, grid=PEC14, loader="pec14", stage="zero", allow_large=False):
+    grid.check(allow_large)
+    if loader == "pec14" and not 0 < g.rw <= PEC14_RADIUS:
         raise ValueError("pec14 active particle radius exceeded")
+    if loader not in ("pec14", "pec7") or stage not in ("zero", "gate", "long"):
+        raise ValueError("invalid loader or stage")
     from .cases import load
     from .diagnostics import gs_residual, wall_guard
 
     criteria = load()[1]["gs"]
     residual = float(abs(gs_residual(g)).max())
-    wall_u = wall_guard(g, max(2*PEC14.dx, criteria["guard_mm"]*.001))
+    wall_u = wall_guard(g, max(2 * grid.dx, criteria["guard_mm"] * .001))
     if (not residual < criteria["residual"] or not wall_u <= -g.law.b or
-            not abs(g.rs-RS)*1000 < criteria["rs_error_mm"]):
+            not abs(g.rs - RS) * 1000 < criteria["rs_error_mm"]):
         raise ValueError("GS residual, radius or current-free guard failed")
-    state = build(g, PEC14.shape, PEC14.dx, allow_large=allow_large)
-    target = work/"init"
+    state = build(g, grid.shape, grid.dx, allow_large=allow_large)
+    target = work / "init"
     target.mkdir()
-    blocks = _write_pec14(state, target, allow_large=allow_large)
-    np.save(target/"target.npy", state.n_tsc)
-    count = int(np.count_nonzero(state.sites)*8)
-    metadata = dict(count=count, weight=float(state.sites.sum()*PEC14.dx**3/8),
+    blocks = _write_blocks(state, target, loader=loader, allow_large=allow_large)
+    np.save(target / "target.npy", state.n_tsc)
+    count = int(np.count_nonzero(state.sites) * 8)
+    metadata = dict(count=count, weight=float(state.sites.sum() * grid.dx**3 / 8),
+                    loader=loader, stage=stage, grid=list(grid.shape), dx=grid.dx,
                     gs_max=residual, guard_max_u=wall_u,
                     blocks=blocks, errors_bg=state.errors, rw_m=float(g.rw),
-                    phi_mWb=float(2e3*np.pi*RS**2*g.K*g.M))
-    (work/"stats.json").write_text(json.dumps(metadata, indent=2, allow_nan=False))
-    template = Path(__file__).with_name("hpc")/"inputs.template"
-    (work/"inputs").write_text(template.read_text().replace("@WALL_M@", str(g.rw)))
-    (target/"ready.txt").write_text(f"{PEC14.shape[0]} {count}\n")
+                    phi_mWb=float(2e3 * np.pi * RS**2 * g.K * g.M))
+    (work / "stats.json").write_text(json.dumps(metadata, indent=2, allow_nan=False))
+    (work / "inputs").write_text(_render_inputs(grid, g.rw, stage))
+    if loader == "pec14":
+        (target / "ready.txt").write_text(f"{grid.shape[0]} {count}\n")
+    else:
+        nx, ny, nz = grid.shape
+        (target / "ready.txt").write_text(f"{nx} {ny} {nz} {grid.dx:.17g} {g.rw:.17g} {count}\n")
 
 
 def _force_error(B, density, rw, grid):
@@ -332,87 +418,87 @@ def _force_error(B, density, rw, grid):
     current = op.curl(B, h, -1)
     bn = []
     for i in range(3):
-        current[i] = op.average(current[i], i, -1)/MU0
-        bn.append(op.average(op.average(B[i], (i+1)%3, -1), (i+2)%3, -1))
+        current[i] = op.average(current[i], i, -1) / MU0
+        bn.append(op.average(op.average(B[i], (i + 1) % 3, -1), (i + 2) % 3, -1))
     x, y, _ = grid.axes()
-    valid = np.hypot(x[:, None], y) < rw-2*h
+    valid = np.hypot(x[:, None], y) < rw - 2 * h
     err = norm = 0.
     for i in range(3):
-        j, k = (i+1)%3, (i+2)%3
-        f = op.average(current[j]*bn[k]-current[k]*bn[j], i, 1)
-        grad = (TI+TE)*QE*(np.roll(density, -1, i)-density)/h
+        j, k = (i + 1) % 3, (i + 2) % 3
+        f = op.average(current[j] * bn[k] - current[k] * bn[j], i, 1)
+        grad = (TI + TE) * QE * (np.roll(density, -1, i) - density) / h
         norm += np.sum(grad[valid]**2)
-        err += np.sum((f-grad)[valid]**2)
+        err += np.sum((f - grad)[valid]**2)
     if not norm > 0:
         raise ValueError("vanishing pressure gradient")
-    return float(np.sqrt(err/norm))
+    return float(np.sqrt(err / norm))
 
 
-def _native_checks(work, density, rw, *, allow_large=False):
-    """Evaluate Et on the actual pec14 EB staircase (Exp 18 native.py)."""
-    PEC14.check(allow_large)
-    shape = PEC14.shape
+def _native_checks(work, density, rw, grid=PEC14, *, allow_large=False):
+    """Evaluate Et on the actual EB staircase (Exp 18 native.py)."""
+    grid.check(allow_large)
+    shape = grid.shape
     fields = np.empty((6, *shape))
     flags = np.empty_like(fields, dtype=np.int32)
     covered = np.zeros(shape, dtype=bool)
     for path in work.glob("native_0_*.bin"):
         with path.open("rb") as f:
             head = np.fromfile(f, "<i4", 6).astype(int)
-            if len(head) != 6 or np.any(head < 0) or np.any(head[3:] == 0) or np.any(head[:3]+head[3:] > shape):
+            if len(head) != 6 or np.any(head < 0) or np.any(head[3:] == 0) or np.any(head[:3] + head[3:] > shape):
                 raise ValueError("bad native patch")
-            sl = tuple(slice(i, i+n) for i, n in zip(head[:3], head[3:]))
+            sl = tuple(slice(i, i + n) for i, n in zip(head[:3], head[3:]))
             if covered[sl].any():
                 raise ValueError("overlapping native patches")
             covered[sl] = True
             i, j, k = head[3:]
             for arr in fields, flags:
-                arr[(slice(None),)+sl] = np.fromfile(f, arr.dtype, 6*i*j*k).reshape(6,k,j,i).transpose(0,3,2,1)
+                arr[(slice(None),) + sl] = np.fromfile(f, arr.dtype, 6 * i * j * k).reshape(6, k, j, i).transpose(0, 3, 2, 1)
     if not covered.all() or not np.isfinite(fields).all():
         raise ValueError("missing or nonfinite native snapshot")
     active = flags[2, :, :, 0].astype(bool)
     et = []
     for axis in (0, 1):
         face = active ^ np.roll(active, 1, axis)
-        for j, mask in [(1-axis, face), (2, face | np.roll(face, 1, 1-axis))]:
-            if not mask.any() or flags[3+j][mask].any():
+        for j, mask in [(1 - axis, face), (2, face | np.roll(face, 1, 1 - axis))]:
+            if not mask.any() or flags[3 + j][mask].any():
                 raise ValueError("unexpected EB electric update mask")
-            et.append(float(abs(fields[3+j][mask]).max()))
-    return max(et), _force_error(fields[:3], density, rw, PEC14)
+            et.append(float(abs(fields[3 + j][mask]).max()))
+    return max(et), _force_error(fields[:3], density, rw, grid)
 
 
-def _check(g, work, *, allow_large=False):
-    PEC14.check(allow_large)
+def _check(g, work, *, grid=PEC14, allow_large=False):
+    grid.check(allow_large)
     from scipy.integrate import cumulative_trapezoid
     from scipy.ndimage import map_coordinates
     from v1.plotfile import read_plot
     from .cases import load
 
     criteria = load()[1]["warpx"]
-    stats = json.loads((work/"stats.json").read_text())
-    step, _, xyz, data = read_plot(work/"fields/step000000", ["rho", "Bz"])
-    if step != 0 or data["rho"].shape != PEC14.shape or stats["rw_m"] != g.rw:
+    stats = json.loads((work / "stats.json").read_text())
+    step, _, xyz, data = read_plot(work / "fields/step000000", ["rho", "Bz"])
+    if step != 0 or data["rho"].shape != grid.shape or stats["rw_m"] != g.rw:
         raise ValueError("zero-step output geometry mismatch")
-    ref = np.load(work/"init/target.npy", mmap_mode="r", allow_pickle=False)
-    stats["errors_bg"]["tsc_to_warpx"] = verify_warpx(ref, data["rho"]/QE, allow_large=allow_large)
-    count = np.loadtxt(work/"diags/reducedfiles/count.txt", ndmin=2)[0]
+    ref = np.load(work / "init/target.npy", mmap_mode="r", allow_pickle=False)
+    stats["errors_bg"]["tsc_to_warpx"] = verify_warpx(ref, data["rho"] / QE, allow_large=allow_large)
+    count = np.loadtxt(work / "diags/reducedfiles/count.txt", ndmin=2)[0]
     rr = np.linspace(0., g.rw, 241)
-    th = np.arange(128)*np.pi/64
-    x, y = rr[:, None]*np.cos(th), rr[:, None]*np.sin(th)
-    coords = [(v-axis[0])/PEC14.dx for v, axis in zip((x, y, np.zeros_like(x)), xyz)]
+    th = np.arange(128) * np.pi / 64
+    x, y = rr[:, None] * np.cos(th), rr[:, None] * np.sin(th)
+    coords = [(v - axis[0]) / grid.dx for v, axis in zip((x, y, np.zeros_like(x)), xyz)]
     bz = map_coordinates(data["Bz"], coords, order=1)
-    phi = -2e3*np.pi*cumulative_trapezoid(bz.mean(1)*rr, rr, initial=0.).min()
-    et, force = _native_checks(work, ref, g.rw, allow_large=allow_large)
+    phi = -2e3 * np.pi * cumulative_trapezoid(bz.mean(1) * rr, rr, initial=0.).min()
+    et, force = _native_checks(work, ref, g.rw, grid, allow_large=allow_large)
     stats.update(Et=et, force_rel=force,
-                 weight_error=float(abs(count[4]/stats["weight"]-1)),
-                 phi_error=float(abs(phi/stats["phi_mWb"]-1)))
+                 weight_error=float(abs(count[4] / stats["weight"] - 1)),
+                 phi_error=float(abs(phi / stats["phi_mWb"] - 1)))
     stats["passed"] = bool(count[2] == stats["count"] and stats["Et"] == 0
                            and force < criteria["force_rel"]
                            and stats["weight_error"] < criteria["weight_rel"]
                            and stats["errors_bg"]["tsc_to_warpx"] < criteria["charge_bg"]
                            and stats["phi_error"] < criteria["flux_rel"])
-    (work/"zero.json").write_text(json.dumps(stats, indent=2, allow_nan=False))
+    (work / "zero.json").write_text(json.dumps(stats, indent=2, allow_nan=False))
     if not stats["passed"]:
-        raise ValueError("pec14 zero-step gate failed")
+        raise ValueError("zero-step gate failed")
 
 
 def main():
@@ -423,12 +509,19 @@ def main():
     parser.add_argument("table", type=Path)
     parser.add_argument("work", type=Path)
     parser.add_argument("--allow-large", action="store_true")
+    parser.add_argument("--loader", choices=("pec14", "pec7"), default="pec14")
+    parser.add_argument("--grid", type=int, nargs=3, default=[128, 128, 160])
+    parser.add_argument("--stage", choices=("zero", "gate", "long"), default="zero")
     args = parser.parse_args()
-    PEC14.check(args.allow_large)
+    grid = Grid(tuple(args.grid), .01)
+    grid.check(args.allow_large)
     if args.work.resolve().parent != Path("/dev/shm"):
-        parser.error("pec14 work must be a new job directory in /dev/shm")
-    action = _prepare if args.mode == "prepare" else _check
-    action(load_npz(args.table), args.work, allow_large=args.allow_large)
+        parser.error("work must be a new job directory in /dev/shm")
+    g = load_npz(args.table)
+    if args.mode == "prepare":
+        _prepare(g, args.work, grid=grid, loader=args.loader, stage=args.stage, allow_large=args.allow_large)
+    else:
+        _check(g, args.work, grid=grid, allow_large=args.allow_large)
 
 
 if __name__ == "__main__":
