@@ -1,0 +1,30 @@
+{
+  "mode": "long",
+  "steps": 8000,
+  "substeps": 80000,
+  "rejected": 0,
+  "phi0_mWb": 94.27143051967064,
+  "phi_error": 0.001582937512635163,
+  "force_rel_0": 0.013565503303515997,
+  "tsc_to_warpx": 1.769472e-13,
+  "E_peak": 156642.454579644,
+  "E_peak_ns": 3959.99999999951,
+  "B_peak": 0.932488732672232,
+  "wall_peak": 128345.79279470269,
+  "fluid_min": 1.2468062297822205e+20,
+  "cut_min": 8.212104747541152e+19,
+  "max_below": 0,
+  "weight_error": 6.661338147750939e-16,
+  "energy_final_pct": 0.9800542787244737,
+  "energy_max_pct": 0.9800542787244737,
+  "checks": {
+    "steps": true,
+    "particles": true,
+    "zero": true,
+    "native": true,
+    "electric": true,
+    "density": true,
+    "heating": true
+  },
+  "passed": true
+}

@@ -27,11 +27,11 @@
 | [21](21_v6_n4_phase_rotation_pm_linear/README.md) | V6，独立加载器 `exp21`，Hill 160³ TSC（2.4 µs） | 施加 ±0°/±22.5° 精确无散速度微扰，联合检验 n=4 方位各向同性与线性增长 | 零步 1498904，[C1–C4](21_v6_n4_phase_rotation_pm_linear/README.md) 已完成 | 50 mm 增长率差仅 0.045%，物理相位差 22.43°–22.56°，旋转复重叠 0.9991，扣除本底后四方向塌缩至 1% 内，确认 n=4 增长为物理主导而非方形网格各向异性锁相。 |
 | [22](22_cylindrical_linear_mhd_benchmark/README.md) | V6，纯柱坐标 Q2 有限元广义本征值求解器 + 独立 IVP | 彻底脱离方形网格，独立计算五组历史平衡 n=1–4 线性 MHD 全谱并与 WarpX 三维场做复重叠 | 本地 CPU 已完成，[audit.json](22_cylindrical_linear_mhd_benchmark/results/audit.json) PASS | 波导误差 0.0020%、IVP 偏差 0.0207%；无方形网格下五组平衡 n=1–4 全谱均为阿尔芬级不稳定，WarpX 末帧与线性偶支复重叠达 0.952–0.996，闭环证实网格偶宇称播种与物理本征放大。 |
 | [23](23_v7_gs_sol_linear_benchmark/README.md) | V7 共享包（`v7/`），跨分离面光滑 SOL 二维 G–S + `Exp 22` 线性 MHD | 将工程基准从 Hill 阶跃统一升级为光滑 SOL（方案三），完成 45 组合 135 网格 G–S 筛选与 648 主根线性标定 | 本地 CPU 已完成，[manifest.json](23_v7_gs_sol_linear_benchmark/results/manifest.json) PASS（15.09 MB，峰值 476 MiB） | `P15 / P18 / F18`（$b=0.70$）全项达标：分离面力残差降 220–380 倍至 0.017%–0.033%，$|J_\phi|$ 宽度 42.8–43.1 mm，物理时间 $n=1\text{–}4$ 偶/奇支均低于同壁 Hill，`F18/F20` 远壁收敛达 0.017%/1.08%，具备第二阶段超算零步准入资格。 |
+| [24](24_v7_warpx_3d_calibration/README.md) | V7 共享包（`pec14` 零重编 + `pec7` 参数化远壁），光滑 SOL 三维 Hybrid-PIC | 对 `P18 / P15 / F18`（$E=1.5,\,b=0.70$）执行零步→400 ns→4.0 µs 全链路三维标定，并与历史 Hill 基准对照 | [9 项作业](24_v7_warpx_3d_calibration/results/accounting.txt) 全部 PASS（`1509538–1509540`，`/dev/shm` 就地后处理） | 初始三维力残差 1.35%–1.37%，4 µs 磁通保持率 99.83%–99.87%、双向 10 mm 返回 48–51/64、25 mm $n=4$ 幅值降至 2.70%–3.82%（较同壁 Hill 降 2.7–3.5 倍），峰值电场 0.129–0.157 MV/m，质子加热 <1%，确立 V7 工程装置基准平台。 |
 
-**当前基准保留策略：**
-- **低本底高磁通拉长基准候选**：[实验 19（V6 周期盒 $E=1.5$，$160\times 160\times 240$ TSC）](19_v6_periodic_e15_tsc_4us/README.md)（4 µs 捕获磁通保持率 99.76%，磁场 $n=4$ 仅 5.57% [25 mm]，每米偏移中位数 5.85 mm/m，等阿尔芬窗 $\gamma_4\tau_A = 0.850$ 较实验 03 降 22.4%；[实验 20](20_v6_periodic_e15_lifetime_8us/README.md) 已标定其常规可用窗口为 0–4.0 µs）。
-- **$E=1.0$ 磁力线返回基准**：[实验 03（V6-a 周期盒 Hill 160³ TSC）](03_v5_tsc_4us/README.md)（4 µs 捕获磁通损失 0.53%，64 起点中 54 个正反双向 10 mm 内返回）。
-- **拉长圆柱导体壁基准**：[实验 15（圆柱 EB PEC，$R_w=0.522\ \mathrm{m}$，$E=1.5$）](15_v6_pec_e15_4us/README.md)（捕获磁通保持率 99.55%，低阶模 $n=1,2,3$ 最弱，25 mm 平滑同阿尔芬窗下 $\gamma_4\tau_A = 0.833$）。
+**当前基准保留策略（V7 正式版）：**
+- **工程装置主基准（V7 光滑 SOL PEC 系列）**：[实验 24（`P18` 近壁 0.460 m / `P15` 标准壁 0.522 m / `F18` 收敛远壁 0.720 m，$E=1.5,\,b=0.70$）](24_v7_warpx_3d_calibration/README.md)——消除分离面电流跳变与周期屏蔽层，4 µs 磁通保持率 99.83%–99.87%，双向 10 mm 返回 48–51/64，$n=4$ 幅值 2.70%–3.82%，可直接用于下一阶段主动控制（剪切流 / NBI）定量标定。
+- **历史 Hill 参照（V6 冻结于 `v6.0.0`）**：[实验 19 / 20（周期盒 $E=1.5$）](19_v6_periodic_e15_tsc_4us/README.md)、[实验 15 / 18（Hill PEC）](15_v6_pec_e15_4us/README.md) 与 [实验 03（$E=1.0$ Hill）](03_v5_tsc_4us/README.md) 保留为历史同壁对照。
 
 实验 08–12 完成了静态压力剖面优化、电流展宽与模态结构的[系统对照](12_v6_r25_broad_current_tsc_4us/results/decision.csv)；实验 13–20 完成了圆柱 EB PEC 平台验证、近壁磁镜对照、周期盒/PEC × $E=1.0/1.5$ 的完整 $2\times 2$ 因子对照及 8.0 µs 可用寿命边界摸底（见[V4 至实验 20 系统总结报告](SUMMARY_V4_TO_EXP20.md)）。各单篇实验报告中的“下一步建议”反映当时的阶段性判断。
 

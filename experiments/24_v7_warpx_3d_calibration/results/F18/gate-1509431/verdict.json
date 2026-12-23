@@ -1,0 +1,29 @@
+{
+  "case": "F18",
+  "mode": "gate",
+  "steps": 800,
+  "substeps": 8000,
+  "rejected": 0,
+  "force_rel_0": 0.013453953136253603,
+  "E_peak": 69518.6588679725,
+  "E_peak_ns": 386.999999999998,
+  "wall_peak": 50875.48184842017,
+  "fluid_min": 1.4342824264587148e+20,
+  "cut_min": 8.599908086742244e+19,
+  "max_below": 0,
+  "weight_error": 0.0,
+  "energy_final_pct": -0.301622882767727,
+  "energy_max_pct": 0.0,
+  "checks": {
+    "same_blocks": true,
+    "steps": true,
+    "particles": true,
+    "zero": true,
+    "native10": true,
+    "electric": true,
+    "density": true,
+    "cut": true,
+    "heating": true
+  },
+  "passed": true
+}

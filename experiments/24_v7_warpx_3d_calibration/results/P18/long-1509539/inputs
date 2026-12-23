@@ -1,0 +1,74 @@
+geometry.dims = 3
+geometry.prob_lo = -0.64 -0.64 -0.8
+geometry.prob_hi = 0.64 0.64 0.8
+amr.n_cell = 128 128 160
+amr.max_level = 0
+amr.blocking_factor = 8
+amr.max_grid_size = 80
+boundary.field_lo = periodic periodic periodic
+boundary.field_hi = periodic periodic periodic
+boundary.particle_lo = periodic periodic periodic
+boundary.particle_hi = periodic periodic periodic
+algo.maxwell_solver = hybrid
+algo.current_deposition = direct
+algo.particle_shape = 2
+warpx.grid_type = staggered
+warpx.use_filter = 0
+warpx.const_dt = 5.e-10
+warpx.random_seed = 17
+max_step = 8000
+warpx.verbose = 1
+
+# Massless isothermal electrons. The parser allocates external arrays. The loader fills them with exact zeros.
+hybrid_pic_model.gamma = 1.
+hybrid_pic_model.elec_temp = 150.0
+hybrid_pic_model.n0_ref = 2e+21
+hybrid_pic_model.n_floor = 1e+20
+hybrid_pic_model.holmstrom_vacuum_region = 0
+# Zero resistivity (WarpX default); verify this in the startup log.
+hybrid_pic_model.substeps = 10
+hybrid_pic_model.add_external_fields = 0
+warpx.sort_intervals = -1
+particles.species_names = proton
+proton.species_type = proton
+proton.injection_style = none
+
+warpx.reduced_diags_names = extrema count energy rho_bounds
+extrema.type = FieldMaximum
+count.type = ParticleNumber
+energy.type = ParticleEnergy
+extrema.intervals = 1
+count.intervals = 1
+energy.intervals = 1
+diagnostics.diags_names = snapshots monitor
+snapshots.diag_type = Full
+snapshots.format = plotfile
+snapshots.file_prefix = fields/step
+snapshots.intervals = 0:0:1,3200:8000:1600
+snapshots.write_species = 0
+snapshots.fields_to_plot = rho Ex Ey Ez Bx By Bz T_proton divB
+hybrid_pic_model.Jx_external_grid_function(x,y,z,t) = "1.e-80"
+hybrid_pic_model.Jy_external_grid_function(x,y,z,t) = "1.e-80"
+hybrid_pic_model.Jz_external_grid_function(x,y,z,t) = "1.e-80"
+
+amrex.the_arena_init_size = 536870912
+amrex.abort_on_out_of_gpu_memory = 1
+amrex.use_gpu_aware_mpi = 0
+rho_bounds.type = RhoMaximum
+rho_bounds.intervals = 1
+
+hybrid_pic_model.plasma_hyper_resistivity(rho,B) = 0.
+
+eb2.geom_type = cylinder
+eb2.cylinder_center = 0 0 0
+eb2.cylinder_direction = 2
+eb2.cylinder_radius = 0.46
+eb2.cylinder_height = -1
+eb2.cylinder_has_fluid_inside = 1
+boundary.particle_eb = reflecting
+monitor.diag_type = Full
+monitor.format = plotfile
+monitor.file_prefix = monitor/step
+monitor.intervals = 0:8000:100
+monitor.write_species = 0
+monitor.fields_to_plot = rho Ex Ey Ez
