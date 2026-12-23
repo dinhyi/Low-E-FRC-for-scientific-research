@@ -1,0 +1,457 @@
+{
+  "version": "33cdae55e833bb916ac16a8dd4eb0d6e8c05fac9031cbace4b705b9dc3130841",
+  "inputs": {
+    "legacy": "f91661d8c15d5a4d0abf3c883685bca88580d375afea9ad7ec73f0f80c6820cc",
+    "equilibria": "005244f45cc0df332c4065b7bfefdb32ecb90889813821879c9947836f6afb56",
+    "convergence": "f3f16411f188dd429ff1683a4b9913b4064994f3b158bb81307211e5aebc91b7",
+    "spectrum": "9d073a9437da335240d25878133fc476cc23524f47c0fe7dbb5bc6ff46b55da5",
+    "energy": "9a48bd9d2140b24cb4146dbc86e841441106c686cce3be415a811ec0a87a25ef",
+    "mesh_convergence": "964ad89105b67d3ad9d7846ee47aa3be5d747c2e62ef36bc8466ac2018beb70d"
+  },
+  "tables": {
+    "comparison": "28fceaa292b809bbe383d0cac254ccfa682641fc2f1ac3f549ebe56f9204f43e",
+    "paired_spectrum": "a635336575a6eda5583bfda50108487387df159bf130360d40650479cd486cb9"
+  },
+  "selected": {
+    "P15": {
+      "id": "P15_fixed_shaped_b70",
+      "case": "P15",
+      "mode": "fixed_shaped",
+      "law": "SOL",
+      "b": 0.7,
+      "rw_target": 0.521894377364455,
+      "rw_m": 0.521894377364455,
+      "rs_m": 0.4,
+      "E": 1.5,
+      "zs_m": 0.6000000000000001,
+      "ns_over_np": 0.21812499999999996,
+      "A": 0.004311702263271421,
+      "C": -0.04719940065990064,
+      "K_t": 3.472698026358527,
+      "M": 0.027045887162175833,
+      "bn_max_t": 0.030687272352279048,
+      "psi_cos_wb_rad": -0.004078317379189574,
+      "phi_mwb": 94.42089289300749,
+      "bc_t": 0.6949654749554135,
+      "tau_us": 1.1800912331205218,
+      "d_min": -0.5822652200709842,
+      "d_edge_min": 10.454337753283212,
+      "hall": 0.09128866793178558,
+      "force_l2": 0.00016483640907026127,
+      "j_width_mm": 42.98393284253139,
+      "wall_gap_mm": 87.54410336312013,
+      "j_peak_ma_m2": 6.143902370372286,
+      "guard_max_u": -2.2172606710904894,
+      "x_sol_cells": 238.88034019699177,
+      "extra_o": 0,
+      "gs_pass": true,
+      "hill_id": "P15_fixed_shaped_hill",
+      "hill_phi_mwb": 97.57298858703726,
+      "hill_d_min": -1.6071319718221841,
+      "delta_phi_mwb": -3.152095694029768,
+      "roots": 32,
+      "focus": true,
+      "passed": true,
+      "reasons": "",
+      "gamma1_max": 0.8702924232918736,
+      "gamma2_max": 1.060286167234512,
+      "gamma3_max": 1.140615661762308,
+      "gamma4_max": 1.1827024389751188,
+      "sha256": "d14cce1ca83e0a660393428f2f06293e050f3a0b45fede774b5a6a0a188bbfc0",
+      "table": "selected/P15.npz",
+      "N": 320,
+      "nr": 416,
+      "nz": 640,
+      "wall_bcs": [
+        "slip",
+        "tied"
+      ]
+    },
+    "P18": {
+      "id": "P18_fixed_shaped_b70",
+      "case": "P18",
+      "mode": "fixed_shaped",
+      "law": "SOL",
+      "b": 0.7,
+      "rw_target": 0.46,
+      "rw_m": 0.46,
+      "rs_m": 0.4,
+      "E": 1.5,
+      "zs_m": 0.6000000000000663,
+      "ns_over_np": 0.21812499999999996,
+      "A": 0.01299433672818563,
+      "C": -0.0393355211508939,
+      "K_t": 3.4458870334382325,
+      "M": 0.027468389720217513,
+      "bn_max_t": 0.08088590889026213,
+      "psi_cos_wb_rad": -0.009474816678658517,
+      "phi_mwb": 95.1555420171131,
+      "bc_t": 0.6998471737952537,
+      "tau_us": 1.1718596502559526,
+      "d_min": -0.6397857024933427,
+      "d_edge_min": 9.897356837106539,
+      "hall": 0.0926349793967027,
+      "force_l2": 0.00012860620332090823,
+      "j_width_mm": 42.83248391080363,
+      "wall_gap_mm": 25.843698810488924,
+      "j_peak_ma_m2": 6.0981258588152185,
+      "guard_max_u": -0.8263185851596847,
+      "x_sol_cells": 270.89793207125246,
+      "extra_o": 0,
+      "gs_pass": true,
+      "hill_id": "P18_fixed_shaped_hill",
+      "hill_phi_mwb": 97.79322260224306,
+      "hill_d_min": -1.630488624841201,
+      "delta_phi_mwb": -2.6376805851299565,
+      "roots": 32,
+      "focus": true,
+      "passed": true,
+      "reasons": "",
+      "gamma1_max": 0.8797507051801343,
+      "gamma2_max": 1.0399946410727188,
+      "gamma3_max": 1.112822225165136,
+      "gamma4_max": 1.1530912676923348,
+      "sha256": "20fbedbece71ce852e0422b2be878679ff1ab06ee860e5a8f2179269e7a076b5",
+      "table": "selected/P18.npz",
+      "N": 320,
+      "nr": 416,
+      "nz": 640,
+      "wall_bcs": [
+        "slip",
+        "tied"
+      ]
+    },
+    "F18": {
+      "id": "F18_fixed_shaped_b70",
+      "case": "F18",
+      "mode": "fixed_shaped",
+      "law": "SOL",
+      "b": 0.7,
+      "rw_target": 0.72,
+      "rw_m": 0.72,
+      "rs_m": 0.39999999999999347,
+      "E": 1.5,
+      "zs_m": 0.6000000000000001,
+      "ns_over_np": 0.21812499999999996,
+      "A": -0.008577515477880698,
+      "C": -0.05991106287267911,
+      "K_t": 3.4912378400119537,
+      "M": 0.026759401766759942,
+      "bn_max_t": 0.08467073475706317,
+      "psi_cos_wb_rad": 0.015524082402450495,
+      "phi_mwb": 93.91948169175271,
+      "bc_t": 0.691691800425783,
+      "tau_us": 1.185676429605597,
+      "d_min": -0.5491697112111198,
+      "d_edge_min": 10.851270367715594,
+      "hall": 0.09035048331878479,
+      "force_l2": 0.0002556816558384243,
+      "j_width_mm": 43.09794246318486,
+      "wall_gap_mm": 285.5033430458884,
+      "j_peak_ma_m2": 6.175651747092541,
+      "guard_max_u": -5.876361941474121,
+      "x_sol_cells": 191.49508232412003,
+      "extra_o": 0,
+      "gs_pass": true,
+      "hill_id": "F18_fixed_shaped_hill",
+      "hill_phi_mwb": 97.39162370568599,
+      "hill_d_min": -1.5929975626225341,
+      "delta_phi_mwb": -3.4721420139332793,
+      "roots": 32,
+      "focus": true,
+      "passed": true,
+      "reasons": "",
+      "gamma1_max": 0.893799465033276,
+      "gamma2_max": 1.0806912139496052,
+      "gamma3_max": 1.1621842789201744,
+      "gamma4_max": 1.205159961093669,
+      "sha256": "fe07fdacf972976b17add32e0215ce74ac0aaa866a8cd056b9a675b0811f27cf",
+      "table": "selected/F18.npz",
+      "N": 320,
+      "nr": 460,
+      "nz": 640,
+      "wall_bcs": [
+        "slip",
+        "tied"
+      ]
+    }
+  },
+  "unselected": [
+    "P16",
+    "F20",
+    "P17",
+    "F10"
+  ],
+  "decisions": [
+    {
+      "id": "P15_natural_hill",
+      "gs_pass": true,
+      "passed": true,
+      "reasons": ""
+    },
+    {
+      "id": "P15_natural_b50",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P15_natural_b60",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P15_natural_b70",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P15_natural_b80",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P15_fixed_shaped_hill",
+      "gs_pass": true,
+      "passed": true,
+      "reasons": ""
+    },
+    {
+      "id": "P15_fixed_shaped_b50",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "P15_fixed_shaped_b60",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "P15_fixed_shaped_b70",
+      "gs_pass": true,
+      "passed": true,
+      "reasons": ""
+    },
+    {
+      "id": "P15_fixed_shaped_b80",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "P16_natural_hill",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P16_natural_b50",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P16_natural_b60",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P16_natural_b70",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P16_natural_b80",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rw_error_mm"
+    },
+    {
+      "id": "P16_fixed_unshaped_hill",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rs_error_mm|elongation_rel"
+    },
+    {
+      "id": "P16_fixed_unshaped_b50",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rs_error_mm|elongation_rel|j_width_mm"
+    },
+    {
+      "id": "P16_fixed_unshaped_b60",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rs_error_mm|elongation_rel"
+    },
+    {
+      "id": "P16_fixed_unshaped_b70",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rs_error_mm|elongation_rel"
+    },
+    {
+      "id": "P16_fixed_unshaped_b80",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "rs_error_mm|elongation_rel"
+    },
+    {
+      "id": "P18_fixed_shaped_hill",
+      "gs_pass": true,
+      "passed": true,
+      "reasons": ""
+    },
+    {
+      "id": "P18_fixed_shaped_b50",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "P18_fixed_shaped_b60",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "P18_fixed_shaped_b70",
+      "gs_pass": true,
+      "passed": true,
+      "reasons": ""
+    },
+    {
+      "id": "P18_fixed_shaped_b80",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "F18_fixed_shaped_hill",
+      "gs_pass": true,
+      "passed": true,
+      "reasons": ""
+    },
+    {
+      "id": "F18_fixed_shaped_b50",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "F18_fixed_shaped_b60",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "F18_fixed_shaped_b70",
+      "gs_pass": true,
+      "passed": true,
+      "reasons": ""
+    },
+    {
+      "id": "F18_fixed_shaped_b80",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|secondary_pending"
+    },
+    {
+      "id": "F20_fixed_shaped_hill",
+      "gs_pass": false,
+      "passed": false,
+      "reasons": "hall"
+    },
+    {
+      "id": "F20_fixed_shaped_b50",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "no_matched_Hill|mesh_pending|secondary_pending"
+    },
+    {
+      "id": "F20_fixed_shaped_b60",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "no_matched_Hill|mesh_pending|secondary_pending"
+    },
+    {
+      "id": "F20_fixed_shaped_b70",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "no_matched_Hill"
+    },
+    {
+      "id": "F20_fixed_shaped_b80",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "no_matched_Hill|mesh_pending|secondary_pending"
+    },
+    {
+      "id": "P17_fixed_shaped_hill",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "curvature|Hill_spectrum"
+    },
+    {
+      "id": "P17_fixed_shaped_b50",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|Hill_spectrum|secondary_pending"
+    },
+    {
+      "id": "P17_fixed_shaped_b60",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|Hill_spectrum|secondary_pending"
+    },
+    {
+      "id": "P17_fixed_shaped_b70",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_change|Hill_spectrum"
+    },
+    {
+      "id": "P17_fixed_shaped_b80",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|Hill_spectrum|secondary_pending"
+    },
+    {
+      "id": "F10_fixed_shaped_hill",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "curvature|Hill_spectrum"
+    },
+    {
+      "id": "F10_fixed_shaped_b50",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|Hill_spectrum|secondary_pending"
+    },
+    {
+      "id": "F10_fixed_shaped_b60",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|Hill_spectrum|secondary_pending"
+    },
+    {
+      "id": "F10_fixed_shaped_b70",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "Hill_spectrum|mesh_change"
+    },
+    {
+      "id": "F10_fixed_shaped_b80",
+      "gs_pass": true,
+      "passed": false,
+      "reasons": "mesh_pending|Hill_spectrum|secondary_pending"
+    }
+  ]
+}

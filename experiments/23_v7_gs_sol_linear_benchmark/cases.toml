@@ -1,0 +1,51 @@
+# Exp 23. Distances in m. The full axial period is 2 * L * RS = 1.6 m.
+experiment = 23
+levels = [80, 160, 320]
+b = [0.50, 0.60, 0.70, 0.80]
+include_hill = true
+
+[linear]
+n_fem = 32
+closures = ["std"]
+focus_closures = ["std", "eff"]
+refine = [16, 24, 32, 40, 48, 56]
+focus_b = 0.70
+focus_cases = ["P15", "P18", "F18", "F20", "P17", "F10"]
+secondary_modes = [4]
+# If the focus law fails, refine the closest feasible width instead.
+# Refinement and secondary checks use std. eff is an independent main mesh check.
+
+[case.P15]
+E = 1.5
+rw = 0.521894377364455
+modes = ["natural", "fixed_shaped"]
+
+[case.P16]
+E = 1.5
+rw = 0.460
+modes = ["natural", "fixed_unshaped"]
+
+[case.P18]
+E = 1.5
+rw = 0.460
+modes = ["fixed_shaped"]
+
+[case.F18]
+E = 1.5
+rw = 0.720
+modes = ["fixed_shaped"]
+
+[case.F20]
+E = 1.5
+rw = 0.800
+modes = ["fixed_shaped"]
+
+[case.P17]
+E = 1.0
+rw = 0.521894377364455
+modes = ["fixed_shaped"]
+
+[case.F10]
+E = 1.0
+rw = 0.800
+modes = ["fixed_shaped"]

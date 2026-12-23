@@ -1,0 +1,277 @@
+{
+  "v6_commit": "da7f7a35a127421c278af2f519be9be7d50fb22e",
+  "code_id": "33cdae55e833bb916ac16a8dd4eb0d6e8c05fac9031cbace4b705b9dc3130841",
+  "history": {
+    "count": 9243,
+    "metadata_sha256": "e72392e7c0c1b9ebdf0395da7a948a0ab12c7205787b25330d6718db468e1ed2",
+    "unreadable": []
+  },
+  "python": "3.11.10 | packaged by conda-forge | (main, Oct 16 2024, 01:17:14) [MSC v.1941 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "criteria": {
+    "gs": {
+      "fixed": 1e-10,
+      "residual": 1e-06,
+      "shape_residual": 1e-06,
+      "rs_error_mm": 0.1,
+      "rw_error_mm": 0.1,
+      "elongation_rel": 0.001,
+      "flux_change_rel": 0.001,
+      "force_l2": 0.01,
+      "force_target": 0.005,
+      "hill_force_l2": 0.03,
+      "width_min_mm": 30.0,
+      "width_target_mm": 40.0,
+      "guard_mm": 20.0,
+      "extra_o": 0,
+      "hall": 0.1,
+      "bn_tolerance_t": 1e-08
+    },
+    "mhd": {
+      "asymmetry": 1e-12,
+      "energy": 1e-08,
+      "residual": 1e-07,
+      "curvature_rel": 0.02,
+      "mesh_rel": 0.02,
+      "near_zero_lambda": 1e-05,
+      "far_growth_rel": 0.02,
+      "far_equilibrium_rel": 0.01
+    },
+    "storage": {
+      "experiment_bytes": 30000000,
+      "table_bytes": 2500000,
+      "test_bytes": 1000000,
+      "fixtures_bytes": 2000000,
+      "scratch_bytes": 100000000,
+      "test_rss_mib": 512,
+      "gs_rss_mib": 1024,
+      "linear_rss_mib": 2048
+    },
+    "warpx": {
+      "charge_bg": 1e-10,
+      "weight_rel": 1e-10,
+      "flux_rel": 0.005,
+      "force_rel": 0.1,
+      "force_target": 0.03,
+      "electric_warn_v_m": 400000.0,
+      "electric_max_v_m": 500000.0,
+      "density_min_m3": 1e+20,
+      "kinetic_rise": 0.03,
+      "rejected_substeps": 0
+    }
+  },
+  "summary": {
+    "equilibria": 135,
+    "feasible": 30,
+    "main_roots": 648,
+    "selected": [
+      "P15",
+      "P18",
+      "F18"
+    ],
+    "unqualified": 38
+  },
+  "files": {
+    "experiments/23_v7_gs_sol_linear_benchmark/cases.toml": {
+      "bytes": 951,
+      "sha256": "55b1e160da642cb4b77d05eb431ec29eacdbfd296862fe65379e66ba8671cb31"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/criteria.toml": {
+      "bytes": 962,
+      "sha256": "679f2c9239092ddf2f47ab25c1eb37326d37fb30e0d4e55453425010431ab6c8"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/fig/flux.png": {
+      "bytes": 424712,
+      "sha256": "8956a09892d18bc651c309c0a19872f436e692b1ab0960753f5d53b5f86efe11"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/fig/profiles.png": {
+      "bytes": 219904,
+      "sha256": "5dfadaefe71ba1cd6f88f2a1f3a12d4e8d95ac1670b08b84a27dcc3a2d2cd28d"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/fig/spectrum.png": {
+      "bytes": 260871,
+      "sha256": "a2c85aac4e0fbe3079ddabf163908a7c2d5359c33b4185daf1475b3ab2c37568"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/fig/walls.png": {
+      "bytes": 161785,
+      "sha256": "bb9df03bcb327f16ed985ec98225be2350f92e05b9c1963aabab63af373a02f2"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/README.md": {
+      "bytes": 9575,
+      "sha256": "a1d3b486218c6078035aaa7b0bc14aca20a134b60b580e4d911e58e2ebe70311"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/comparison.csv": {
+      "bytes": 27113,
+      "sha256": "28fceaa292b809bbe383d0cac254ccfa682641fc2f1ac3f549ebe56f9204f43e"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/convergence.csv": {
+      "bytes": 26645,
+      "sha256": "f3f16411f188dd429ff1683a4b9913b4064994f3b158bb81307211e5aebc91b7"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/energy.csv": {
+      "bytes": 286878,
+      "sha256": "9a48bd9d2140b24cb4146dbc86e841441106c686cce3be415a811ec0a87a25ef"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/equilibria.csv": {
+      "bytes": 122273,
+      "sha256": "005244f45cc0df332c4065b7bfefdb32ecb90889813821879c9947836f6afb56"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/figures.json": {
+      "bytes": 430,
+      "sha256": "b7ac8ae0ac1909aad7789c04d02b2d0c2554a32f33d8f993e752c572649512bf"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/legacy.csv": {
+      "bytes": 7287,
+      "sha256": "f91661d8c15d5a4d0abf3c883685bca88580d375afea9ad7ec73f0f80c6820cc"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/mesh_convergence.csv": {
+      "bytes": 166540,
+      "sha256": "964ad89105b67d3ad9d7846ee47aa3be5d747c2e62ef36bc8466ac2018beb70d"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/paired_spectrum.csv": {
+      "bytes": 83853,
+      "sha256": "a635336575a6eda5583bfda50108487387df159bf130360d40650479cd486cb9"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/selected/F10.npz": {
+      "bytes": 2214204,
+      "sha256": "5a38e6b8b21f9343b2ee61714bd7df33999f2f69c4d37ca67740d225639aae2e"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/selected/F18.npz": {
+      "bytes": 2189211,
+      "sha256": "fe07fdacf972976b17add32e0215ce74ac0aaa866a8cd056b9a675b0811f27cf"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/selected/F20.npz": {
+      "bytes": 2186468,
+      "sha256": "31b00797477d35ab57d402ae02cc355b5a88103f446e9216a3ef2b4377bd2b34"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/selected/P15.npz": {
+      "bytes": 2020284,
+      "sha256": "d14cce1ca83e0a660393428f2f06293e050f3a0b45fede774b5a6a0a188bbfc0"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/selected/P17.npz": {
+      "bytes": 2022242,
+      "sha256": "fcd2f1a9143b575b8068f06fda4e973c94912ccde467be9e38db192706f4d2e2"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/selected/P18.npz": {
+      "bytes": 2029593,
+      "sha256": "20fbedbece71ce852e0422b2be878679ff1ab06ee860e5a8f2179269e7a076b5"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/selected.json": {
+      "bytes": 12104,
+      "sha256": "e00e208cf4a0b2082bd5abdcc3b999412b389b0e88f59e110a03fdadb4a553f9"
+    },
+    "experiments/23_v7_gs_sol_linear_benchmark/results/spectrum.csv": {
+      "bytes": 566046,
+      "sha256": "9d073a9437da335240d25878133fc476cc23524f47c0fe7dbb5bc6ff46b55da5"
+    },
+    "v7/__init__.py": {
+      "bytes": 90,
+      "sha256": "4a0433a59445a53e638194a02fa6c52a89c6a64331641a8ffed3b2ee08db8814"
+    },
+    "v7/__main__.py": {
+      "bytes": 3676,
+      "sha256": "a3450f44e0a4827a3304cc47640e56a546a9c84a3f7e43ed15dbd500061563ce"
+    },
+    "v7/cases.py": {
+      "bytes": 6559,
+      "sha256": "6f00d0d2c4c802b91050fc08efbef5b9b388ba2b86bd23c9e45163eceb94c680"
+    },
+    "v7/CONTRACT.md": {
+      "bytes": 4649,
+      "sha256": "c10a4adfba32bfe0f5345a3379950f2587f5dcff577d3d27103af651c756f525"
+    },
+    "v7/diagnostics.py": {
+      "bytes": 10122,
+      "sha256": "6b800be1466860c4807f469deb6f65d6da0d43cdd36d5e342cf1ec80487981e9"
+    },
+    "v7/equilibrium.py": {
+      "bytes": 6634,
+      "sha256": "95bef5964ebed70d7ca86fcecd279e737c69d3dfb918cdac29f46c597f33417e"
+    },
+    "v7/hpc/inputs.template": {
+      "bytes": 2160,
+      "sha256": "8e37114e03c480a2306c971c1e3f6ab5cbc0f24f03212f3fdc7065c276281377"
+    },
+    "v7/hpc/README.md": {
+      "bytes": 4912,
+      "sha256": "46da23d552646a4f45562ad54db502ab91a192bc78bee170fae7e376d8a23097"
+    },
+    "v7/hpc/run.sbatch": {
+      "bytes": 2413,
+      "sha256": "786cd66537d65f151e4c9d6db95e1dc511de4d1cf07226d76fa0c61b9ea1ed53"
+    },
+    "v7/legacy.py": {
+      "bytes": 3650,
+      "sha256": "a575b9570cc3e27a92b95df4f50184f76183740d5c052a5bfb3536745283227b"
+    },
+    "v7/linear.py": {
+      "bytes": 7009,
+      "sha256": "18b1ef1b02d4bad4f7878346e9a48ac88a1b769e89fcd82ee4ef97a29f8ab841"
+    },
+    "v7/loading.py": {
+      "bytes": 18273,
+      "sha256": "38efe2e84231a59730ad76fcc6ab46c9869ddd94b61126f4f4efc1ef8c8a7c0e"
+    },
+    "v7/plot.py": {
+      "bytes": 7975,
+      "sha256": "c0c1f4a699b90c88ce8b0ff3bceffb6438c5132b8fc28f5edc838d35f66d134f"
+    },
+    "v7/pressure.py": {
+      "bytes": 1901,
+      "sha256": "f31c6aaef10eab8a50a6c1f6801e32e48cee15e1c4fce61e0e65562f4ef2786d"
+    },
+    "v7/README.md": {
+      "bytes": 3503,
+      "sha256": "83e5fbe4f07041ebb761fd26e2ace44a8fc24b59b925f7ed5063fe48a40ff01b"
+    },
+    "v7/report.py": {
+      "bytes": 12223,
+      "sha256": "eb787539a0766ddb1177c284ed381cf6268ab61aad6afa6a22c49831ed2d6268"
+    },
+    "v7/STORAGE.md": {
+      "bytes": 2776,
+      "sha256": "16fd9ed84497c4041f9d2df05259b3da65f189ba896b3f53a9de51c3b6bbc4b2"
+    },
+    "v7/storage.py": {
+      "bytes": 6912,
+      "sha256": "a167b2dec047fb8eaa1928360accc79289e0bc27643df3bc45405fc0d9547e08"
+    },
+    "v7/tests/__init__.py": {
+      "bytes": 44,
+      "sha256": "1a248aaab3719795c586c36fa71a0f09593fae870b982d773b71b78891402106"
+    },
+    "v7/tests/fixtures.py": {
+      "bytes": 263,
+      "sha256": "949944ac947fed75f868f4e4a3be51ef1cbb5320bee81d9d8d017fb0045aeb2d"
+    },
+    "v7/tests/test_equilibrium.py": {
+      "bytes": 3208,
+      "sha256": "262124b60f00eb33fe5f345df36bd1f05e95f1119a8826fd2557066c21df2414"
+    },
+    "v7/tests/test_linear.py": {
+      "bytes": 4710,
+      "sha256": "17d4fd922da0c8dcd23a3ef7cd0c69bec8d9ede5e7502cdf1ded2eac72d49b3b"
+    },
+    "v7/tests/test_loading.py": {
+      "bytes": 4802,
+      "sha256": "0a20dab0fbfcfd1e18cb41825a7eeace8ee70b368bad19f92b78833f8c9c0a10"
+    },
+    "v7/tests/test_pressure.py": {
+      "bytes": 1248,
+      "sha256": "7b8884d294666b8c5876267d88d367101cd62ecb9d2860a743ee6050081d85ca"
+    },
+    "v7/tests/test_report.py": {
+      "bytes": 2892,
+      "sha256": "c7659f78d0de256ef6bda0b5631d67d63c8c5653a6944d8030b5fd1bb955b036"
+    },
+    "v7/tests/test_storage.py": {
+      "bytes": 1863,
+      "sha256": "8d2826cf6f6d83bc5d242f611f4dbfecb0c77581beaddd3da47a3e81e468224b"
+    },
+    "v7/workflow.py": {
+      "bytes": 11880,
+      "sha256": "5626b1f1d67be21ceacdd9081ae39e260de617dad4289d4018f48db81bc5d5d7"
+    }
+  }
+}
