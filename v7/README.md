@@ -17,7 +17,7 @@ python -B -m v7 audit --experiment 23
 
 先核对 legacy.csv 的 36 个量和粗筛的失败原因，再运行正式扫描。用户可按构型分批，重复指定的构型会替换该构型已有记录，其他构型保留。线性程序单进程、BLAS 单线程，各平衡结束后更新标量表。部分扫描完成时不应将整套结果定版。19 项单测在本机 `warpx-env` 实测约 2.5–2.8 s；完整扫描各平衡耗时从终端行读取。
 
-> **状态与主入口**：V7 已完成第一阶段（[Exp 23](../experiments/23_v7_gs_sol_linear_benchmark/README.md)）与第二阶段超算 4.0 µs 三维标定（[Exp 24](../experiments/24_v7_warpx_3d_calibration/README.md)）并合并至 `main`（`v7.0.0`）。完整物理推导、标定数据与模型适用边界见 **[V7 技术报告](V7_TECHNICAL_REPORT.md)**。
+> **状态与主入口**：V7 已完成第一阶段（[Exp 23](../experiments/23_v7_gs_sol_linear_benchmark/README.md)）与第二阶段超算 4.0 µs 三维标定（[Exp 24](../experiments/24_v7_warpx_3d_calibration/README.md)）并合并至 `main`（`v7.0.0`）。三组定型基准已正式提取为 **[V7-CW / V7-SW / V7-FW](baselines/README.md)**（分别对应实验期代号 `P18 / P15 / F18`），可通过 `python -B -m v7.baselines` 校验并调用。完整物理推导、标定数据与模型适用边界见 **[V7 技术报告](V7_TECHNICAL_REPORT.md)**。
 
 ```powershell
 python -B -m v7 equilibrium --experiment 23 --cases P15,P18 --only-coarse
@@ -31,6 +31,7 @@ python -B -m v7 linear --experiment 23 --cases P18 --closures std eff
 
 | 模块 | 公共入口与依赖 |
 |---|---|
+| baselines/ | 正式工程基准库（`V7-CW / V7-SW / V7-FW` 平衡 NPZ、`registry.json` 与 `load_baseline` 校验接口） |
 | cases / pressure | load、matrix、gs_reasons、mhd_reasons 和 law_for，统一配置、门控及工程常数 |
 | legacy | module 按文件白名单装入旧定义，bind 为函数创建独立全局命名空间。只在串行程序中使用 |
 | equilibrium | solve、encode_npz、load_npz。Exp 13 scripts/design.py 第 13–104 行的 Tube、Exp 16 scripts/solve16.py 第 38–57 行的无调形迭代、Exp 17 和 18 scripts/solve.py 第 10–20 行的齐次调形 |
@@ -43,4 +44,4 @@ python -B -m v7 linear --experiment 23 --cases P18 --closures std eff
 
 Exp 22 的 secondary.py 第 9–53 行把读模态、次根检测与磁盘写入放在一个 main 内。V7 从该模块取稀疏分解及本征求解函数，沿用阈值与正交性检查，直接使用当前已约化的矩阵。波导测试替换 validate.dispersion 的表格输出函数。所有历史 main、绘图和写盘入口均保持关闭。
 
-详见 [V7 技术报告](V7_TECHNICAL_REPORT.md)、[数据与物理契约](CONTRACT.md)、[资源红线](STORAGE.md)、[Exp 23 标定](../experiments/23_v7_gs_sol_linear_benchmark/README.md)、[Exp 24 三维标定](../experiments/24_v7_warpx_3d_calibration/README.md) 和 [超算部署说明](hpc/README.md)。
+详见 [正式基准库](baselines/README.md)、[V7 技术报告](V7_TECHNICAL_REPORT.md)、[数据与物理契约](CONTRACT.md)、[资源红线](STORAGE.md)、[Exp 23 标定](../experiments/23_v7_gs_sol_linear_benchmark/README.md)、[Exp 24 三维标定](../experiments/24_v7_warpx_3d_calibration/README.md) 和 [超算部署说明](hpc/README.md)。

@@ -53,6 +53,7 @@ __pycache__/
 /experiments/*_v7_*/**/slurm-*.out
 /v7/**/slurm-*.err
 /experiments/*_v7_*/**/slurm-*.err
+!/v7/baselines/*.npz
 !/experiments/*_v7_*/results/selected/*.npz
 /experiments/*_v7_*/results/coarse/
 /experiments/*_v7_*/results/history.json

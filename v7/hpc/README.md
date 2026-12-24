@@ -1,6 +1,6 @@
 # 第二阶段 · 超算 PEC 加载与三阶段执行
 
-> **最新状态（`v7.0.0`）**：第二阶段已于超算完成全链路标定（`P18` / `P15` 复用 `pec14`，`F18` 采用增量编译的参数化 `pec7`，经由 `run_stage.sbatch` 与 `v7/analysis.py` 在 `/dev/shm` 内完成零步 → 400 ns 门控 → 4.0 µs 正式演化；详见 [Exp 24 报告](../../experiments/24_v7_warpx_3d_calibration/README.md) 与 [V7 技术报告](../V7_TECHNICAL_REPORT.md)）。下文保留原始第一阶段末期形成的零步模板（`run.sbatch`）与 `pec7` 增量设计规范，供后续新构型复核参照。
+> **最新状态（`v7.0.0`）**：第二阶段已于超算完成全链路标定（`V7-CW` [原 `P18`] / `V7-SW` [原 `P15`] 复用 `pec14`，`V7-FW` [原 `F18`] 采用增量编译的参数化 `pec7`，经由 `run_stage.sbatch` 与 `v7/analysis.py` 在 `/dev/shm` 内完成零步 → 400 ns 门控 → 4.0 µs 正式演化；详见 [正式基准库](../baselines/README.md)、[Exp 24 报告](../../experiments/24_v7_warpx_3d_calibration/README.md) 与 [V7 技术报告](../V7_TECHNICAL_REPORT.md)）。下文保留原始第一阶段末期形成的零步模板（`run.sbatch`）与 `pec7` 增量设计规范，供后续新构型复核参照。
 
 ## 何时可直接复用 pec14
 
