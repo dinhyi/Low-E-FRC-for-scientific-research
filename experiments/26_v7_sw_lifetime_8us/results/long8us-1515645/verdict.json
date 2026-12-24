@@ -1,0 +1,133 @@
+{
+  "case": "V7-SW",
+  "baseline_sha": "d14cce1ca83e0a660393428f2f06293e050f3a0b45fede774b5a6a0a188bbfc0",
+  "steps": 16000,
+  "accepted": 160000,
+  "rejected": 0,
+  "checks": {
+    "termination": true,
+    "steps": true,
+    "substeps": true,
+    "snapshots": true,
+    "monitor": true,
+    "configuration": true,
+    "count": true,
+    "energy": true,
+    "extrema": true,
+    "rho_bounds": true,
+    "initial": true,
+    "native0": true,
+    "native10": true,
+    "particles": true,
+    "heating": false,
+    "electric": false,
+    "rho_order": true,
+    "density": false,
+    "wall_runaway": true
+  },
+  "integrity": true,
+  "numerical_health": false,
+  "passed": false,
+  "first_failure_us": 6.847,
+  "first_alert_us": {
+    "particles": null,
+    "heating": 6.847,
+    "E_warning": 7.102,
+    "electric": 7.132,
+    "rho_order": null,
+    "density": 7.4,
+    "wall_runaway": null,
+    "flux_loss_1pct": 5.75,
+    "flux_loss_5pct": 7.0,
+    "flux_loss_10pct": 7.75,
+    "B4_0_10pct": 5.5,
+    "B4_0_20pct": 6.5,
+    "B4_25_10pct": 5.5,
+    "B4_25_20pct": 6.5,
+    "B4_50_10pct": 6.0,
+    "B4_50_20pct": 7.0,
+    "both10_below58": 2.25
+  },
+  "phi_error": 0.001582937512635274,
+  "tsc_to_warpx": 1.769472e-13,
+  "native0": {
+    "Et": 0.0,
+    "deltaBn": 0.0,
+    "normal": 0.036860658793010134,
+    "force_rel": 0.013565503303515997
+  },
+  "native10": {
+    "Et": 0.0,
+    "deltaBn": 0.0,
+    "normal": 0.036860658793010134
+  },
+  "weight_error": 6.661338147750939e-16,
+  "particles_min": 87490560.0,
+  "energy_max_pct": 4.637864559168192,
+  "energy_final_pct": 4.637864559168192,
+  "E_peak": 1251331.35716745,
+  "B_peak": 1.16251855182502,
+  "global_nmin": 0.0,
+  "global_nmax": 2.2520510197780293e+21,
+  "fluid_min": 7.052926594191483e+19,
+  "wall_peak": 734539.3361475464,
+  "lifetime": {
+    "standard_us": 5.25,
+    "topology_sensitive_us": 2.0,
+    "trustworthy_us": 6.75,
+    "standard_right_censored": false,
+    "topology_right_censored": false
+  },
+  "replay": {
+    "passed": true,
+    "metrics": {
+      "retain": {
+        "value": 99.86013185425406,
+        "reference": 99.86013091804462,
+        "tolerance": 0.05,
+        "passed": true
+      },
+      "B4_25": {
+        "value": 3.1717941027986822,
+        "reference": 3.1717879502790405,
+        "tolerance": 0.15858939751395204,
+        "passed": true
+      },
+      "B4_50": {
+        "value": 2.527689643967536,
+        "reference": 2.527663896426926,
+        "tolerance": 0.1263831948213463,
+        "passed": true
+      },
+      "N4_25": {
+        "value": 1.7260042898235184,
+        "reference": 1.726009096872347,
+        "tolerance": 0.08630045484361736,
+        "passed": true
+      },
+      "both10": {
+        "value": 51,
+        "reference": 51,
+        "tolerance": 3,
+        "passed": true
+      },
+      "both15": {
+        "value": 61,
+        "reference": 61,
+        "tolerance": 3,
+        "passed": true
+      },
+      "both20": {
+        "value": 62,
+        "reference": 62,
+        "tolerance": 3,
+        "passed": true
+      }
+    }
+  },
+  "rate_noise_floor": "max(initial absolute amplitude, instantaneous RMS of n=7..64)",
+  "slices_verified": true,
+  "parity_verified": true,
+  "frames": 33,
+  "axial_status": "right-censored at periodic seam"
+}

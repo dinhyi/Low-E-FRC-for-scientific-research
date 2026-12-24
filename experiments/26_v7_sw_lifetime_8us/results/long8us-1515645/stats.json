@@ -1,0 +1,38 @@
+{
+  "count": 87490560,
+  "weight": 6.156247718044254e+20,
+  "loader": "pec14",
+  "stage": "long",
+  "grid": [
+    128,
+    128,
+    160
+  ],
+  "dx": 0.01,
+  "gs_max": 8.300055087673286e-11,
+  "guard_max_u": -2.2172606710904894,
+  "blocks": {
+    "block_000.bin": "1e499b02c81838a4ee3e031897057e9b02e5f2f7e4b2aaa732243db7d1eaf522",
+    "block_001.bin": "1aa9b5e5818788ce6e2944e4bb74b188e448f9c984733a3483229f58b58873e7",
+    "block_010.bin": "ac5448fd7b4aa41ab0be045655d34f7d5d086cde50809ca99f36e25668d4f261",
+    "block_011.bin": "3b21d7fad33daffad63c437e27cba4adc36c138e4d398aa63d9ee0be2b037cbc",
+    "block_100.bin": "0b3e8763e9f2a50c582fc27bc03e052c754cac51d55c084192cf668527651c77",
+    "block_101.bin": "07cd98f32ab031e05256e587c514b2cacd12f161c20fcfb130fb2551ba8ea9c1",
+    "block_110.bin": "d3ab86f6e3e411926d4368dc479a7b618bbbac36f862ac0ec0a0c5f206b72e38",
+    "block_111.bin": "604e06f8b413301df562f9f90f86b87eac6727b555293231fc29e38b5609d097"
+  },
+  "errors_bg": {
+    "gs_nodes": 0.0,
+    "gs_sites": 0.0,
+    "tsc_operator": 5.24288e-15,
+    "gs_to_tsc": 5.24288e-15,
+    "tsc_to_warpx": null
+  },
+  "rw_m": 0.521894377364455,
+  "phi_mWb": 94.42089289300749,
+  "schedule": {
+    "nsteps": 16000,
+    "snap_stride": 500,
+    "monitor_stride": 100
+  }
+}

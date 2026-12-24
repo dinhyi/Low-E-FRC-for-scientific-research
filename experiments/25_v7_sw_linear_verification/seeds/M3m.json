@@ -1,0 +1,10 @@
+{
+  "case": "M3m",
+  "n": 3,
+  "parity": "even",
+  "kind": "analytical",
+  "epsilon": 0.002,
+  "polarity": -1,
+  "alpha_deg": 0.0,
+  "fit_path": ""
+}

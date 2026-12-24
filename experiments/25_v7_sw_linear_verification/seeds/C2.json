@@ -1,0 +1,10 @@
+{
+  "case": "C2",
+  "n": 4,
+  "parity": "even",
+  "kind": "analytical",
+  "epsilon": 0.002,
+  "polarity": -1,
+  "alpha_deg": 0.0,
+  "fit_path": ""
+}

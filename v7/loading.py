@@ -6,7 +6,7 @@ builder, binary writer and WarpX reader all check storage policy first.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from hashlib import sha256
 from itertools import product
 import json
@@ -16,6 +16,7 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import spsolve
 
+from .campaign_types import SeedSpec
 from .legacy import module
 from .pressure import RS, NP, NB, TI, TE, QE, MU0
 from .storage import guard_3d, require_hpc
@@ -280,11 +281,26 @@ def _draw(slab, rng, dx):
     return rec.reshape(m, ny, nz, 8, 13)
 
 
-def _write_blocks(state, target, *, loader="pec14", allow_large=False):
+def _pack_drift(rec, drift):
+    """Extend the unchanged quiet draw with physical velocities in site-bit order."""
+    nx, ny, nz = rec.shape[:3]
+    if rec.shape[3:] != (8, 13) or drift.shape != (2*nx, 2*ny, 2*nz, 3):
+        raise ValueError("drift slab shape mismatch")
+    out = np.empty((*rec.shape[:4], 16), dtype="<f8")
+    out[..., :13] = rec
+    out[..., 13:] = (drift.reshape(nx, 2, ny, 2, nz, 2, 3)
+                     .transpose(0, 2, 4, 1, 3, 5, 6).reshape(nx, ny, nz, 8, 3))
+    return out
+
+
+def _write_blocks(state, target, *, loader="pec14", allow_large=False, drift=None):
     state.grid.check(allow_large)
     if loader == "pec14" and (state.grid != PEC14 or TI != 750.):
         raise ValueError("incompatible pec14 geometry or ion temperature")
     shape = state.grid.shape
+    extended = loader == "pec7_drift"
+    if drift is not None and (not extended or drift.shape != state.sites.shape+(3,)):
+        raise ValueError("drift requires pec7_drift and three velocities per site")
     check_external_current(state.J_ext, shape)
     half = tuple(n // 2 for n in shape)
     paths = {i: target / ("block_%d%d%d.bin" % i) for i in product(range(2), repeat=3)}
@@ -292,21 +308,26 @@ def _write_blocks(state, target, *, loader="pec14", allow_large=False):
         sl = tuple(slice(i * n, (i + 1) * n) for i, n in zip(idx, half))
         with path.open("xb") as f:
             for a in state.B + state.E + state.J_ext:
-                np.ascontiguousarray(a[sl], dtype="<f8").tofile(f)
+                f.write(np.ascontiguousarray(a[sl], dtype="<f8"))
     rng = np.random.default_rng(17)
     nx, ny, nz = half
-    step = 4 if shape[0] % 4 == 0 else 2
+    # A slab must never straddle two x blocks, including small test grids.
+    step = 4 if nx % 4 == 0 else (2 if nx % 2 == 0 else 1)
     for k in range(0, shape[0], step):
         rec = _draw(state.sites[2 * k:2 * (k + step)], rng, state.grid.dx)
+        if extended:
+            dv = (np.zeros((2*len(rec), *state.sites.shape[1:], 3)) if drift is None
+                  else drift[2*k:2*(k+step)])
+            rec = _pack_drift(rec, dv)
         if not np.isfinite(rec).all():
             raise ValueError("nonfinite particle data")
         for j, l in product(range(2), repeat=2):
             slab = rec[:, j * ny:(j + 1) * ny, l * nz:(l + 1) * nz]
             with paths[k // nx, j, l].open("ab") as f:
-                np.ascontiguousarray(slab, dtype="<f8").tofile(f)
+                f.write(np.ascontiguousarray(slab, dtype="<f8"))
     blocks = {}
     for path in paths.values():
-        if path.stat().st_size != nx * ny * nz * 113 * 8:
+        if path.stat().st_size != nx * ny * nz * (137 if extended else 113) * 8:
             raise ValueError("truncated block")
         digest = sha256()
         with path.open("rb") as stream:
@@ -320,7 +341,12 @@ def _write_pec14(state, target, *, allow_large=False):
     return _write_blocks(state, target, loader="pec14", allow_large=allow_large)
 
 
-def _render_inputs(grid, rw, stage):
+def _render_inputs(grid, rw, stage, *, loader="pec14", nsteps=None,
+                   snap_stride=None, monitor_stride=None):
+    steps = {"zero": 0, "gate": 800, "long": 8000}[stage] if nsteps is None else nsteps
+    if (steps < 0 or (stage == "zero") != (steps == 0)
+            or any(s is not None and s <= 0 for s in (snap_stride, monitor_stride))):
+        raise ValueError("invalid step count or diagnostic stride for stage")
     template = (Path(__file__).with_name("hpc") / "inputs.template").read_text()
     nx, ny, nz = grid.shape
     hx, hy, hz = 0.5 * nx * grid.dx, 0.5 * ny * grid.dx, 0.5 * nz * grid.dx
@@ -337,18 +363,21 @@ def _render_inputs(grid, rw, stage):
             line = f"amr.max_grid_size = {mg}"
         elif line.startswith("eb2.cylinder_radius ="):
             line = f"eb2.cylinder_radius = {rw}"
-        elif stage == "gate" and line.startswith("max_step ="):
-            line = "max_step = 800"
+        elif line.startswith("max_step ="):
+            line = f"max_step = {steps}"
+        elif stage == "zero" and loader == "pec7_drift" and line.startswith("snapshots.fields_to_plot ="):
+            line = "snapshots.fields_to_plot = rho Bx By Bz Ex Ey Ez"
         elif stage == "gate" and line.startswith("snapshots.intervals ="):
-            line = "snapshots.intervals = 0:800:20"
+            line = f"snapshots.intervals = 0:{steps}:{snap_stride or 20}"
         elif stage == "gate" and line.startswith("snapshots.fields_to_plot ="):
             line = "snapshots.fields_to_plot = rho Ex Ey Ez Bx By Bz"
         elif stage == "gate" and line.startswith("diagnostics.diags_names ="):
             line = "diagnostics.diags_names = snapshots density_mon"
-        elif stage == "long" and line.startswith("max_step ="):
-            line = "max_step = 8000"
         elif stage == "long" and line.startswith("snapshots.intervals ="):
-            line = "snapshots.intervals = 0:0:1,3200:8000:1600"
+            if nsteps is None and snap_stride is None:
+                line = "snapshots.intervals = 0:0:1,3200:8000:1600"
+            else:
+                line = f"snapshots.intervals = 0:{steps}:{snap_stride or 1600}"
         elif stage == "long" and line.startswith("snapshots.fields_to_plot ="):
             line = "snapshots.fields_to_plot = rho Ex Ey Ez Bx By Bz T_proton divB"
         elif stage == "long" and line.startswith("diagnostics.diags_names ="):
@@ -359,7 +388,7 @@ def _render_inputs(grid, rw, stage):
             "density_mon.diag_type = Full",
             "density_mon.format = plotfile",
             "density_mon.file_prefix = density/step",
-            "density_mon.intervals = 1",
+            f"density_mon.intervals = {monitor_stride or 1}",
             "density_mon.write_species = 0",
             "density_mon.fields_to_plot = rho",
         ])
@@ -368,21 +397,28 @@ def _render_inputs(grid, rw, stage):
             "monitor.diag_type = Full",
             "monitor.format = plotfile",
             "monitor.file_prefix = monitor/step",
-            "monitor.intervals = 0:8000:100",
+            f"monitor.intervals = 0:{steps}:{monitor_stride or 100}",
             "monitor.write_species = 0",
             "monitor.fields_to_plot = rho Ex Ey Ez",
         ])
     return "\n".join(lines) + "\n"
 
 
-def _prepare(g, work, *, grid=PEC14, loader="pec14", stage="zero", allow_large=False):
+def _prepare(g, work, *, grid=PEC14, loader="pec14", stage="zero", allow_large=False,
+             seed_spec: SeedSpec | None = None, fit_table=None, nsteps=None,
+             snap_stride=None, monitor_stride=None):
     grid.check(allow_large)
     if loader == "pec14" and not 0 < g.rw <= PEC14_RADIUS:
         raise ValueError("pec14 active particle radius exceeded")
-    if loader not in ("pec14", "pec7") or stage not in ("zero", "gate", "long"):
+    if loader not in ("pec14", "pec7", "pec7_drift") or stage not in ("zero", "gate", "long"):
         raise ValueError("invalid loader or stage")
     from .cases import load
     from .diagnostics import gs_residual, wall_guard
+
+    if loader != "pec7_drift" and (seed_spec is not None or fit_table is not None):
+        raise ValueError("a seed requires pec7_drift")
+    schedule = dict(nsteps=nsteps, snap_stride=snap_stride, monitor_stride=monitor_stride)
+    inputs = _render_inputs(grid, g.rw, stage, loader=loader, **schedule)
 
     criteria = load()[1]["gs"]
     residual = float(abs(gs_residual(g)).max())
@@ -391,9 +427,19 @@ def _prepare(g, work, *, grid=PEC14, loader="pec14", stage="zero", allow_large=F
             not abs(g.rs - RS) * 1000 < criteria["rs_error_mm"]):
         raise ValueError("GS residual, radius or current-free guard failed")
     state = build(g, grid.shape, grid.dx, allow_large=allow_large)
+    drift = None
+    if loader == "pec7_drift":
+        from .perturb import particle_drift, resolve_fit
+
+        if seed_spec is None:
+            seed_spec = SeedSpec("C0", 0, "even", "zero", 0., 0)
+        if seed_spec.kind == "mode_informed":
+            fit_table = resolve_fit(seed_spec, fit_table)
+        drift, normalization = particle_drift(g, seed_spec, grid.axes(True), state.sites,
+                                              fit_table, allow_large=allow_large)
     target = work / "init"
     target.mkdir()
-    blocks = _write_blocks(state, target, loader=loader, allow_large=allow_large)
+    blocks = _write_blocks(state, target, loader=loader, allow_large=allow_large, drift=drift)
     np.save(target / "target.npy", state.n_tsc)
     count = int(np.count_nonzero(state.sites) * 8)
     metadata = dict(count=count, weight=float(state.sites.sum() * grid.dx**3 / 8),
@@ -401,13 +447,21 @@ def _prepare(g, work, *, grid=PEC14, loader="pec14", stage="zero", allow_large=F
                     gs_max=residual, guard_max_u=wall_u,
                     blocks=blocks, errors_bg=state.errors, rw_m=float(g.rw),
                     phi_mWb=float(2e3 * np.pi * RS**2 * g.K * g.M))
+    if loader == "pec7_drift":
+        metadata.update(abi="PEC7_DRIFT_V1", seed=asdict(seed_spec), fit_table=fit_table,
+                        drift=normalization, audit=stage == "zero")
+    if any(value is not None for value in schedule.values()):
+        metadata["schedule"] = schedule
     (work / "stats.json").write_text(json.dumps(metadata, indent=2, allow_nan=False))
-    (work / "inputs").write_text(_render_inputs(grid, g.rw, stage))
+    (work / "inputs").write_text(inputs)
     if loader == "pec14":
         (target / "ready.txt").write_text(f"{grid.shape[0]} {count}\n")
     else:
         nx, ny, nz = grid.shape
-        (target / "ready.txt").write_text(f"{nx} {ny} {nz} {grid.dx:.17g} {g.rw:.17g} {count}\n")
+        line = f"{nx} {ny} {nz} {grid.dx:.17g} {g.rw:.17g} {count}"
+        if loader == "pec7_drift":
+            line = f"PEC7_DRIFT_V1 {line} {int(stage == 'zero')}"
+        (target / "ready.txt").write_text(line+"\n")
 
 
 def _force_error(B, density, rw, grid):
@@ -466,7 +520,99 @@ def _native_checks(work, density, rw, grid=PEC14, *, allow_large=False):
     return max(et), _force_error(fields[:3], density, rw, grid)
 
 
-def _check(g, work, *, grid=PEC14, allow_large=False):
+def _unpack_moments(block, moments):
+    """Expand the loader's active-site-only audit into the doubled Cartesian grid."""
+    nx, ny, nz, sites, width = block.shape
+    if (sites, width) != (8, 16):
+        raise ValueError("bad PEC7_DRIFT block layout")
+    w = block[..., 0]
+    active = w > 0.
+    if (not np.isfinite(w).all() or np.any(w < 0.) or not active.any()
+            or moments.shape != (np.count_nonzero(active), 5)
+            or not np.isfinite(moments).all() or np.any(moments[:, 4] <= 0.)):
+        raise ValueError("invalid drift audit or weight")
+    v = np.zeros(w.shape+(3,))
+    v[active] = moments[:, :3]
+    trace = float(np.max(abs(moments[:, 3]/moments[:, 4]-1.)))
+    def unpack(a):
+        tail = a.shape[4:]
+        return (a.reshape(nx, ny, nz, 2, 2, 2, *tail)
+                .transpose(0, 3, 1, 4, 2, 5, *range(6, 6+len(tail)))
+                .reshape(2*nx, 2*ny, 2*nz, *tail))
+    return unpack(w), unpack(v), trace
+
+
+def _field_differences(data, reference):
+    diff = {}
+    for name in ("rho", "Bx", "By", "Bz"):
+        a, b = data[name], reference[name]
+        if a.shape != b.shape or not np.isfinite(b).all() or not np.isfinite(a).all():
+            raise ValueError("invalid C0 field comparison")
+        scale = float(np.max(abs(b)))
+        delta = float(np.max(abs(a-b)))
+        if not scale and delta:
+            raise ValueError(f"nonzero {name} against zero C0 reference")
+        diff[name] = delta/scale if scale else 0.
+    return diff
+
+
+def _drift_audit(g, work, grid, stats, data, c0_work, allow_large):
+    """Use actual site weights and C++ means, never the serialized drift as truth."""
+    from v1.plotfile import read_plot
+    from .perturb import audit_velocity
+
+    grid.check(allow_large)
+    spec = SeedSpec(**stats["seed"])
+    weights = np.empty(grid.site_shape)
+    velocity = np.empty(grid.site_shape+(3,))
+    half = tuple(n//2 for n in grid.shape)
+    vol = int(np.prod(half))
+    thermal = 0.
+    for rank, idx in enumerate(product(range(2), repeat=3)):
+        path = work / "init" / ("block_%d%d%d.bin" % idx)
+        if path.stat().st_size != vol*137*8:
+            raise ValueError("bad drift block size")
+        block = np.memmap(path, mode="r", dtype="<f8", offset=9*vol*8,
+                          shape=(*half, 8, 16))
+        audit = work / f"drift_moments_{rank}.bin"
+        if audit.stat().st_size != np.count_nonzero(block[..., 0])*5*8:
+            raise ValueError("wrong active-site moment count")
+        moments = np.fromfile(audit, dtype="<f8").reshape(-1, 5)
+        sl = tuple(slice(i*n, (i+1)*n) for i, n in zip(idx, grid.shape))
+        weights[sl], velocity[sl], err = _unpack_moments(block, moments)
+        thermal = max(thermal, err)
+        del block, moments
+    if np.count_nonzero(weights)*8 != stats["count"]:
+        raise ValueError("drift particle count mismatch")
+    if grid == PEC14 and g.rw == PEC14_RADIUS and stats["count"] != 87_490_560:
+        raise ValueError("unexpected V7-SW macroproton count")
+    audit = audit_velocity(g, spec, grid.axes(True), weights, velocity, stats["fit_table"],
+                           allow_large=allow_large)
+    audit["thermal_trace_rel"] = thermal
+    diff = {}
+    if spec.kind != "zero":
+        c0 = c0_work if c0_work is not None else work.parent / "C0"
+        if not (c0 / "stats.json").is_file():
+            raise ValueError("missing C0 zero-step reference, supply --c0-work DIR")
+        meta = json.loads((c0 / "stats.json").read_text())
+        if (meta.get("abi") != "PEC7_DRIFT_V1" or meta["stage"] != "zero"
+                or meta["seed"]["kind"] != "zero"
+                or any(meta[k] != stats[k] for k in ("grid", "dx", "rw_m", "count"))):
+            raise ValueError("incompatible C0 reference")
+        step, _, _, ref = read_plot(c0 / "fields/step000000", ["rho", "Bx", "By", "Bz"])
+        if step != 0:
+            raise ValueError("expected zero-step C0 reference")
+        diff = _field_differences(data, ref)
+    audit["relative_to_C0"] = diff
+    audit["passed"] = (audit["velocity_error_m_s"] < 1.e-6 and thermal < 1.e-10
+                       and audit["rms_rel"] < .001 and abs(audit["phase_error_deg"]) < .5
+                       and all(d < 1.e-12 for d in diff.values()))
+    return audit
+
+
+def _check(g, work, *, grid=PEC14, allow_large=False, loader=None, stage=None,
+           seed_spec=None, fit_table=None, nsteps=None, snap_stride=None,
+           monitor_stride=None, c0_work=None):
     grid.check(allow_large)
     from scipy.integrate import cumulative_trapezoid
     from scipy.ndimage import map_coordinates
@@ -475,7 +621,24 @@ def _check(g, work, *, grid=PEC14, allow_large=False):
 
     criteria = load()[1]["warpx"]
     stats = json.loads((work / "stats.json").read_text())
-    step, _, xyz, data = read_plot(work / "fields/step000000", ["rho", "Bz"])
+    extended = stats.get("loader") == "pec7_drift"
+    if ((loader is not None and loader != stats["loader"])
+            or (stage is not None and stage != stats["stage"])
+            or (seed_spec is not None and asdict(seed_spec) != stats.get("seed"))
+            or (fit_table is not None and fit_table != stats.get("fit_table"))):
+        raise ValueError("loader, stage or seed differs from prepare")
+    options = dict(nsteps=nsteps, snap_stride=snap_stride, monitor_stride=monitor_stride)
+    if any(value is not None for value in options.values()):
+        schedule = dict(stats.get("schedule", {}))
+        schedule.update({k: v for k, v in options.items() if v is not None})
+        expected = _render_inputs(grid, g.rw, stats["stage"], loader=stats["loader"], **schedule)
+        if (work / "inputs").read_text() != expected:
+            raise ValueError("schedule differs from prepare")
+    audit = extended and stats["stage"] == "zero"
+    if extended and (stats.get("abi") != "PEC7_DRIFT_V1" or stats.get("audit") != audit):
+        raise ValueError("incompatible drift initialization metadata")
+    names = ["rho", "Bx", "By", "Bz", "Ex", "Ey", "Ez"] if audit else ["rho", "Bz"]
+    step, _, xyz, data = read_plot(work / "fields/step000000", names)
     if step != 0 or data["rho"].shape != grid.shape or stats["rw_m"] != g.rw:
         raise ValueError("zero-step output geometry mismatch")
     ref = np.load(work / "init/target.npy", mmap_mode="r", allow_pickle=False)
@@ -496,32 +659,71 @@ def _check(g, work, *, grid=PEC14, allow_large=False):
                            and stats["weight_error"] < criteria["weight_rel"]
                            and stats["errors_bg"]["tsc_to_warpx"] < criteria["charge_bg"]
                            and stats["phi_error"] < criteria["flux_rel"])
+    if audit:
+        if any(data[k].shape != grid.shape or not np.isfinite(data[k]).all() for k in names):
+            raise ValueError("invalid PEC7_DRIFT zero-step fields")
+        stats["drift_audit"] = _drift_audit(g, work, grid, stats, data, c0_work, allow_large)
+        stats["passed"] = stats["passed"] and stats["drift_audit"]["passed"]
     (work / "zero.json").write_text(json.dumps(stats, indent=2, allow_nan=False))
     if not stats["passed"]:
         raise ValueError("zero-step gate failed")
 
 
+def _read_seed(path):
+    """Accept a SeedSpec JSON or a RunSpec with a nested seed and optional fit_table."""
+    if path is None:
+        return None, None
+    obj = json.loads(path.read_text(encoding="utf-8-sig"))
+    table = obj.pop("fit_table", None)
+    seed = obj.get("seed", obj)
+    if seed is None:
+        return None, None
+    spec = SeedSpec(**seed)
+    if spec.kind == "mode_informed":
+        from .perturb import read_fit, resolve_fit
+        if table is None and spec.fit_path:
+            candidate = path.parent / spec.fit_path
+            table = read_fit(candidate if candidate.is_file() else spec.fit_path)
+        table = resolve_fit(spec, table)
+    return spec, table
+
+
 def main():
+    from .baselines import NAMES, table_path
     from .equilibrium import load_npz
+    from .storage import digest
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("prepare", "check"))
-    parser.add_argument("table", type=Path)
+    parser.add_argument("table", type=Path, help="equilibrium NPZ or registered name such as V7-SW")
     parser.add_argument("work", type=Path)
     parser.add_argument("--allow-large", action="store_true")
-    parser.add_argument("--loader", choices=("pec14", "pec7"), default="pec14")
+    parser.add_argument("--loader", choices=("pec14", "pec7", "pec7_drift"))
     parser.add_argument("--grid", type=int, nargs=3, default=[128, 128, 160])
-    parser.add_argument("--stage", choices=("zero", "gate", "long"), default="zero")
+    parser.add_argument("--stage", choices=("zero", "gate", "long"))
+    parser.add_argument("--seed-json", type=Path, help="SeedSpec JSON (pec7_drift defaults to C0)")
+    parser.add_argument("--nsteps", type=int)
+    parser.add_argument("--snap-stride", type=int)
+    parser.add_argument("--monitor-stride", type=int)
+    parser.add_argument("--c0-work", type=Path,
+                        help="zero-step C0 work directory for check (default: sibling C0)")
     args = parser.parse_args()
     grid = Grid(tuple(args.grid), .01)
     grid.check(args.allow_large)
     if args.work.resolve().parent != Path("/dev/shm"):
         parser.error("work must be a new job directory in /dev/shm")
-    g = load_npz(args.table)
+    path = table_path(str(args.table)) if str(args.table) in NAMES else args.table
+    g = load_npz(path)
+    spec, table = _read_seed(args.seed_json)
+    if table is not None and table.get("baseline_sha") and table["baseline_sha"] != digest(path):
+        parser.error("frozen seed baseline SHA-256 mismatch")
+    options = dict(grid=grid, allow_large=args.allow_large, seed_spec=spec, fit_table=table,
+                   nsteps=args.nsteps, snap_stride=args.snap_stride, monitor_stride=args.monitor_stride)
     if args.mode == "prepare":
-        _prepare(g, args.work, grid=grid, loader=args.loader, stage=args.stage, allow_large=args.allow_large)
+        stage = args.stage or ("long" if args.nsteps else "zero")
+        _prepare(g, args.work, loader=args.loader or "pec14", stage=stage, **options)
     else:
-        _check(g, args.work, grid=grid, allow_large=args.allow_large)
+        _check(g, args.work, loader=args.loader, stage=args.stage, c0_work=args.c0_work, **options)
 
 
 if __name__ == "__main__":

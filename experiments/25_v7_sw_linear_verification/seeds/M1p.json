@@ -1,0 +1,10 @@
+{
+  "case": "M1p",
+  "n": 1,
+  "parity": "odd",
+  "kind": "mode_informed",
+  "epsilon": 0.002,
+  "polarity": 1,
+  "alpha_deg": 0.0,
+  "fit_path": "../results/seeds.json"
+}

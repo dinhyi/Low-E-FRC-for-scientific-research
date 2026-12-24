@@ -1,0 +1,73 @@
+{
+  "count": 87490560,
+  "weight": 6.156247718044254e+20,
+  "loader": "pec7_drift",
+  "stage": "zero",
+  "grid": [
+    128,
+    128,
+    160
+  ],
+  "dx": 0.01,
+  "gs_max": 8.300055087673286e-11,
+  "guard_max_u": -2.2172606710904894,
+  "blocks": {
+    "block_000.bin": "4bebacbf0c5810dde6e291601d69ca22406420afcee0234e860ba275914d36d7",
+    "block_001.bin": "b239d6f9485b08e0f76aae51ce762f6c4029ec33ce617b4e7e8167a4fe3d0eed",
+    "block_010.bin": "3df1c1ab5a72952970f12dad89b7d7ad4ba08dc92268dc90ab40db922c2ad104",
+    "block_011.bin": "82a3960a4d7f5571c4270502e89bd935d7f8cb1fdf8def02a6eefd01fcbdcffe",
+    "block_100.bin": "c4be19c62e8b0fa92e8b43d65c0c066ed0279cd40d0e59de4870fe2bc25e07ea",
+    "block_101.bin": "79d08924c7f1590e123339959b3f212e126919ed3f037836cea25f770f087ac0",
+    "block_110.bin": "e1c38a5bcd010a1880efafafc191e0516694fc79ba7c5abaf1f4815cebb741a7",
+    "block_111.bin": "cc5f798935e2c4c8b81e9392431521a0e62fc258c5855f8f55b6fd8b46afc726"
+  },
+  "errors_bg": {
+    "gs_nodes": 0.0,
+    "gs_sites": 0.0,
+    "tsc_operator": 5.24288e-15,
+    "gs_to_tsc": 5.24288e-15,
+    "tsc_to_warpx": 1.769472e-13
+  },
+  "rw_m": 0.521894377364455,
+  "phi_mWb": 94.42089289300749,
+  "abi": "PEC7_DRIFT_V1",
+  "seed": {
+    "case": "M3p",
+    "n": 3,
+    "parity": "even",
+    "kind": "analytical",
+    "epsilon": 0.002,
+    "polarity": 1,
+    "alpha_deg": 0.0,
+    "fit_path": ""
+  },
+  "fit_table": null,
+  "drift": {
+    "C_F": 3.4163959812942086,
+    "va_m_s": 338956.8439910174,
+    "rms_m_s": 677.9136879820348,
+    "closed_rms_m_s": 677.9136879820348,
+    "sol_energy_fraction": 0.0
+  },
+  "audit": true,
+  "Et": 0.0,
+  "force_rel": 0.013565503303515997,
+  "weight_error": 6.661338147750939e-16,
+  "phi_error": 0.001582937512635163,
+  "passed": true,
+  "drift_audit": {
+    "velocity_error_m_s": 1.0658935298846171e-10,
+    "rms_m_s": 677.9136879820347,
+    "rms_rel": 0.0,
+    "phase_error_deg": -1.402946484838994e-16,
+    "energy": 2.2661774655810953e+25,
+    "thermal_trace_rel": 1.2212453270876722e-15,
+    "relative_to_C0": {
+      "rho": 2.8424429901898732e-15,
+      "Bx": 0.0,
+      "By": 0.0,
+      "Bz": 0.0
+    },
+    "passed": true
+  }
+}

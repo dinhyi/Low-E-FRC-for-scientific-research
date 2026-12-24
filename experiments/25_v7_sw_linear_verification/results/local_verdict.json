@@ -1,0 +1,50 @@
+{
+  "baseline": "V7-SW",
+  "baseline_sha": "d14cce1ca83e0a660393428f2f06293e050f3a0b45fede774b5a6a0a188bbfc0",
+  "status": "PASS",
+  "passed": true,
+  "failed": [],
+  "fem": {
+    "passed": true,
+    "count": 40,
+    "failed": [],
+    "maxima": {
+      "residual": 8.57471508397575e-11,
+      "w_asym": 5.998974612391595e-17,
+      "k_asym": 4.432199850026957e-17,
+      "direct_error": 7.560618797697316e-14,
+      "curvature_rel": 0.0007572838088148472
+    },
+    "sha256": "d41cf1bf18bf74927781f8e9769687cef176f02d678c194f360d0e31405a2b86"
+  },
+  "ivp": {
+    "passed": true,
+    "failed": [],
+    "count": 8,
+    "max_fem_rel": 0.00018252512351679684,
+    "max_dt_rel": 2.6638781758236973e-07,
+    "max_window_rel": 0.0005136305169404221,
+    "min_velocity_overlap": 0.9989149693244729,
+    "sha256": "efa0d4146ced2c2c56c3afd7c2c46c1c3aeba328aac59fc9fac9044deb643f53"
+  },
+  "seeds": {
+    "passed": true,
+    "M1": {
+      "passed": true,
+      "mass_overlap": 0.9970124512675589,
+      "target": 0.95,
+      "kin_z_error": 0.010535753388344116,
+      "divergence_max": 2.4459967384871106e-10
+    },
+    "M2": {
+      "passed": true,
+      "mass_overlap": 0.980991940919181,
+      "target": 0.9,
+      "kin_z_error": 0.006200346416797342,
+      "divergence_max": 3.9221892400576053e-10
+    },
+    "sha256": "c9dd4a385c56cf942bdf6271f7df2c40d6b1cc783345a2785614da155a74d21c"
+  },
+  "mode_bytes": 2881915,
+  "total_bytes": 3918835
+}

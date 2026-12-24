@@ -1,0 +1,588 @@
+{
+  "primary": "cylinder_B_50",
+  "baseline_sha": "d14cce1ca83e0a660393428f2f06293e050f3a0b45fede774b5a6a0a188bbfc0",
+  "numerical_integrity": true,
+  "jobs": {
+    "C0": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": true,
+    "M3p": true,
+    "M3m": true,
+    "M1p": true,
+    "M1m": true,
+    "M2p": true,
+    "M2m": true
+  },
+  "rotation": true,
+  "amplitude_linearity": true,
+  "mode_detection": {
+    "C": true,
+    "S": true,
+    "M3": true,
+    "M1": true,
+    "M2": true
+  },
+  "structure_agreement": {
+    "C": true,
+    "S": true,
+    "half": true,
+    "M3": true,
+    "M1": true,
+    "M2": true
+  },
+  "target_parity": {
+    "C": true,
+    "S": true,
+    "half": true,
+    "M3": true,
+    "M1": true,
+    "M2": true
+  },
+  "growth_identification": {
+    "C": true,
+    "S": true,
+    "half": true,
+    "M3": true,
+    "M1": true,
+    "M2": true
+  },
+  "fitted_growth_agreement": true,
+  "log_growth_agreement": true,
+  "channels": {
+    "cylinder_B_0": {
+      "phase": true,
+      "overlap": false,
+      "fixed_alignment": false,
+      "half_amplitude": false,
+      "log_difference": 0.0010255801007033557,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "detection": {
+        "C": false,
+        "S": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "rotation": false,
+      "linearity": false,
+      "structure": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "growth_identified": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "sinh_difference": 0.0043962158194177274,
+      "sinh_agreement": true
+    },
+    "cylinder_B_25": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": false,
+      "log_difference": 0.0028477334057203318,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": true,
+        "S": true,
+        "M3": true,
+        "M1": false,
+        "M2": true
+      },
+      "rotation": true,
+      "linearity": false,
+      "structure": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": false
+      },
+      "growth_identified": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "sinh_difference": 0.005213233532654608,
+      "sinh_agreement": true
+    },
+    "cylinder_B_50": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": true,
+      "log_difference": 0.0031037935769984244,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": true,
+        "S": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "rotation": true,
+      "linearity": true,
+      "structure": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "growth_identified": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "sinh_difference": 0.003357116574907775,
+      "sinh_agreement": true
+    },
+    "cylinder_N_0": {
+      "phase": true,
+      "overlap": false,
+      "fixed_alignment": false,
+      "half_amplitude": false,
+      "log_difference": 0.0017898014063069238,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "detection": {
+        "C": false,
+        "S": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "rotation": false,
+      "linearity": false
+    },
+    "cylinder_N_25": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": false,
+      "log_difference": 0.003546243702841125,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": false,
+        "S": false,
+        "M3": true,
+        "M1": true,
+        "M2": false
+      },
+      "rotation": true,
+      "linearity": false
+    },
+    "cylinder_N_50": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": true,
+      "log_difference": 0.004163578787226836,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": true,
+        "S": true,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": true,
+        "S": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "rotation": true,
+      "linearity": false
+    },
+    "core_B_0": {
+      "phase": true,
+      "overlap": false,
+      "fixed_alignment": false,
+      "half_amplitude": false,
+      "log_difference": 0.0005581832406037358,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "detection": {
+        "C": false,
+        "S": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "rotation": false,
+      "linearity": false,
+      "structure": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "growth_identified": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "sinh_difference": 0.008054595194131505,
+      "sinh_agreement": true
+    },
+    "core_B_25": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": false,
+      "log_difference": 0.0031311479318966023,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": true,
+        "S": true,
+        "M3": true,
+        "M1": false,
+        "M2": true
+      },
+      "rotation": true,
+      "linearity": false,
+      "structure": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": false
+      },
+      "growth_identified": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "sinh_difference": 0.004720612436509788,
+      "sinh_agreement": true
+    },
+    "core_B_50": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": true,
+      "log_difference": 0.003762101174904736,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": true,
+        "S": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "rotation": true,
+      "linearity": true,
+      "structure": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "growth_identified": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "sinh_difference": 0.00023566672598812938,
+      "sinh_agreement": true
+    },
+    "core_N_0": {
+      "phase": true,
+      "overlap": false,
+      "fixed_alignment": false,
+      "half_amplitude": false,
+      "log_difference": 0.0005878126725579095,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "detection": {
+        "C": false,
+        "S": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "rotation": false,
+      "linearity": false
+    },
+    "core_N_25": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": false,
+      "log_difference": 0.0026281970329735047,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": false,
+        "S": false,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": false,
+        "S": false,
+        "M3": true,
+        "M1": true,
+        "M2": false
+      },
+      "rotation": true,
+      "linearity": false
+    },
+    "core_N_50": {
+      "phase": true,
+      "overlap": true,
+      "fixed_alignment": true,
+      "half_amplitude": true,
+      "log_difference": 0.0029815518674108856,
+      "log_agreement": true,
+      "historical": false,
+      "contamination": {
+        "C": true,
+        "S": true,
+        "half": false,
+        "M3": false,
+        "M1": false,
+        "M2": false
+      },
+      "parity": {
+        "C": true,
+        "S": true,
+        "half": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "detection": {
+        "C": true,
+        "S": true,
+        "M3": true,
+        "M1": true,
+        "M2": true
+      },
+      "rotation": true,
+      "linearity": false
+    }
+  },
+  "compact_bytes": {
+    "C0": 606587,
+    "C1": 672207,
+    "C2": 742613,
+    "C3": 812528,
+    "C4": 882531,
+    "C5": 952661,
+    "C6": 1021745,
+    "M3p": 1091119,
+    "M3m": 1160356,
+    "M1p": 1229481,
+    "M1m": 1299738,
+    "M2p": 1368304,
+    "M2m": 1437452
+  }
+}

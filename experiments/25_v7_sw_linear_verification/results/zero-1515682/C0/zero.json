@@ -1,0 +1,68 @@
+{
+  "count": 87490560,
+  "weight": 6.156247718044254e+20,
+  "loader": "pec7_drift",
+  "stage": "zero",
+  "grid": [
+    128,
+    128,
+    160
+  ],
+  "dx": 0.01,
+  "gs_max": 8.300055087673286e-11,
+  "guard_max_u": -2.2172606710904894,
+  "blocks": {
+    "block_000.bin": "e4336034fbb18526fe9c06b8729037375a23d3ecc630ac5a28f57f58f5d81f47",
+    "block_001.bin": "d3010e3642e858cb34b746003a3ac713e9cf5de90e95433e5465a2c2605a2067",
+    "block_010.bin": "5d45915fd0974fe8e1aeb61110c09d3d5783272fa1a22bdca4a254663d301c7a",
+    "block_011.bin": "8879f57ac09105392444cec45e320b021a2406f6cd1da153989f7be7c3554842",
+    "block_100.bin": "c24bac27f32f633418914565013bcaca5264c7045889826845f3724fd1a532fc",
+    "block_101.bin": "441171fb65b593e22ac0379b47ffbb76d2f5db59ba8aa70407105291881c11ab",
+    "block_110.bin": "34f94c5c5a8425b6b3b52cc04884f271bcabcbcf1355678e41836d10f03ec747",
+    "block_111.bin": "72f9584ecbb0570f01a09fa5ff53a7a81c10a661aba6a4440dce68e73c8ccf26"
+  },
+  "errors_bg": {
+    "gs_nodes": 0.0,
+    "gs_sites": 0.0,
+    "tsc_operator": 5.24288e-15,
+    "gs_to_tsc": 5.24288e-15,
+    "tsc_to_warpx": 1.8219008e-13
+  },
+  "rw_m": 0.521894377364455,
+  "phi_mWb": 94.42089289300749,
+  "abi": "PEC7_DRIFT_V1",
+  "seed": {
+    "case": "C0",
+    "n": 0,
+    "parity": "even",
+    "kind": "zero",
+    "epsilon": 0.0,
+    "polarity": 0,
+    "alpha_deg": 0.0,
+    "fit_path": ""
+  },
+  "fit_table": null,
+  "drift": {
+    "C_F": 0.0,
+    "va_m_s": 338956.8439910174,
+    "rms_m_s": 0.0,
+    "closed_rms_m_s": 0.0,
+    "sol_energy_fraction": 0.0
+  },
+  "audit": true,
+  "Et": 0.0,
+  "force_rel": 0.013565503303515997,
+  "weight_error": 6.661338147750939e-16,
+  "phi_error": 0.001582937512635163,
+  "passed": true,
+  "drift_audit": {
+    "velocity_error_m_s": 0.0,
+    "rms_m_s": 0.0,
+    "rms_rel": 0.0,
+    "phase_error_deg": 0.0,
+    "energy": 0.0,
+    "thermal_trace_rel": 1.1102230246251565e-15,
+    "relative_to_C0": {},
+    "passed": true
+  }
+}
