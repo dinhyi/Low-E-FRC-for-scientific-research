@@ -5,7 +5,7 @@
 > **当前正式主线版本：`v7.0.0`（光滑 SOL 柱壁 FRC 基准平台，位于 `main`）**
 > - 自 `v7.0.0` 起，全部新实验（`Exp 25+`）统一基于 **[v7/baselines/](v7/baselines/README.md) 正式工程基准库**中的三组光滑刮削层（Smooth-SOL）严格二维 Grad–Shafranov 柱壁基准开展：**`V7-CW`**（近壁 0.460 m，原实验代号 `P18`）、**`V7-SW`**（标准壁 0.522 m，默认主力，原 `P15`）、**`V7-FW`**（远壁收敛 0.720 m，原 `F18`），均采用 $E=1.5,\,b=0.70$。
 > - **历史 Hill 涡旋版本归档声明**：`v1–v6` 与 `Exp 01–22` 中受 Git 管理的历史代码、文档与诊断结果（27 个子树、1,786 个文件）已冻结归档于 Git 标签 **`v6.0.0`**（`da7f7a3`；GB 级原始三维场不在 Git 仓库中），永久保留为只读历史对照，不再作为后续实验的默认起点。
-> - **核心入口**：[V7 正式基准库](v7/baselines/README.md) · [V7 技术报告](v7/V7_TECHNICAL_REPORT.md) · [V7 共享平台说明](v7/README.md) · [实验总索引（Exp 01–24）](experiments/README.md) · [Exp 23 二维与线性 MHD 标定](experiments/23_v7_gs_sol_linear_benchmark/README.md) · [Exp 24 超算 4 µs 三维标定](experiments/24_v7_warpx_3d_calibration/README.md) · [V4–Exp 22 历史总结报告](experiments/SUMMARY_V4_TO_EXP20.md)
+> - **核心入口**：[V7 正式基准库](v7/baselines/README.md) · [基准可视化解析](v7/baselines/VISUALIZATION.md) · [V7 技术报告](v7/V7_TECHNICAL_REPORT.md) · [V7 共享平台说明](v7/README.md) · [实验总索引（Exp 01–24）](experiments/README.md) · [Exp 23 二维与线性 MHD 标定](experiments/23_v7_gs_sol_linear_benchmark/README.md) · [Exp 24 超算 4 µs 三维标定](experiments/24_v7_warpx_3d_calibration/README.md) · [V4–Exp 22 历史总结报告](experiments/SUMMARY_V4_TO_EXP20.md)
 
 ---
 

@@ -12,7 +12,7 @@
 | **`V7-SW`** *(默认主力)* | 标准壁距 PEC 基准 | `P15` (`P15_fixed_shaped_b70`) | 0.522 m / 1.30 | [V7-SW.npz](V7-SW.npz) (`d14cce1ca83e`) | `pec14` / $128^2\times 160$ | 99.860% | 51 / 64 | 3.17% |
 | **`V7-FW`** | 远壁收敛 PEC 基准 | `F18` (`F18_fixed_shaped_b70`) | 0.720 m / 1.80 | [V7-FW.npz](V7-FW.npz) (`fe07fdacf972`) | `pec7` / $176^2\times 160$ | 99.827% | 49 / 64 | 3.82% |
 
-完整标量元数据、二维平衡参数、线性 MHD 主谱与三维标定指标见 [registry.json](registry.json)；详细物理分析与适用边界见 [V7 技术报告](../V7_TECHNICAL_REPORT.md)。
+完整标量元数据、二维平衡参数、线性 MHD 主谱与三维标定指标见 [registry.json](registry.json)；0–4.0 µs 切片演化与数值健康度图文解析见 **[可视化解析文档](VISUALIZATION.md)**；详细物理分析与适用边界见 [V7 技术报告](../V7_TECHNICAL_REPORT.md)。
 
 ## 二、标准调用方式
 

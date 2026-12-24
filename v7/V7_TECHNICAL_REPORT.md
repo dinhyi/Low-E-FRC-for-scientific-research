@@ -2,7 +2,7 @@
 
 - **版本与归档状态**：计算基准对应已合并至 `main` 的 **`v7.0.0`**（提交 `a2d58f1`）；本技术报告及配套文档勘误在 `v7.0.0` 之后作为独立文档提交归档于 `main`（不移动既有发布标签）。历史 Hill 涡旋系列（`v1–v6`、`Exp 01–22` 中受 Git 管理的 27 个子树、1,786 个代码/文档/诊断文件）已冻结归档于 **`v6.0.0`**（`da7f7a3`；GB 级原始三维场不入 Git 仓库）。
 - **适用定位**：面向工程设计阶段低拉长比场反位形（FRC）装置的**统一不稳定性与致稳控制 Benchmark 平台**；自 `v7.0.0` 起，全部新实验（`Exp 25+`）均基于本平台的光滑 SOL 平衡开展。
-- **核心关联文档**：[正式基准库（V7-CW / V7-SW / V7-FW）](baselines/README.md) · [共享包说明](README.md) · [物理与数据接口契约](CONTRACT.md) · [存储红线](STORAGE.md) · [超算部署规范](hpc/README.md) · [Exp 23 本地二维与线性标定](../experiments/23_v7_gs_sol_linear_benchmark/README.md) · [Exp 24 超算三维标定](../experiments/24_v7_warpx_3d_calibration/README.md) · [实验总索引](../experiments/README.md)
+- **核心关联文档**：[正式基准库（V7-CW / V7-SW / V7-FW）](baselines/README.md) · [基准可视化解析](baselines/VISUALIZATION.md) · [共享包说明](README.md) · [物理与数据接口契约](CONTRACT.md) · [存储红线](STORAGE.md) · [超算部署规范](hpc/README.md) · [Exp 23 本地二维与线性标定](../experiments/23_v7_gs_sol_linear_benchmark/README.md) · [Exp 24 超算三维标定](../experiments/24_v7_warpx_3d_calibration/README.md) · [实验总索引](../experiments/README.md)
 
 > **正式基准命名对照**：经 `Exp 23 / 24` 标定通过的三组构型已正式提取归档至 [v7/baselines/](baselines/README.md)，对外统一采用物理壁距命名，并与实验期代号严格一一对应（`Exp 23 / 24` 原始归档文件保留原实验期代号不动以保障审计溯源）：
 > - **`V7-CW`**（Close-Wall，近壁磁镜 $R_w = 0.460\ \mathrm{m}$）$\leftrightarrow$ 实验期代号 `P18`（`P18_fixed_shaped_b70`）
